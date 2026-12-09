@@ -297,7 +297,7 @@ a{color:var(--gold);}
 
     <!-- SOURCES: the Instagram accounts and Facebook pages the robot watches -->
     <div class="view" id="view-sources">
-      <p class="hint">The Instagram accounts and Facebook pages the import robot reads every morning. Pausing one keeps it on the list but stops it being read; removing takes it off entirely. ⚙ sets details that are always the same for an account — its address, or "Free".</p>
+      <p class="hint">The Instagram accounts and Facebook pages the import robot reads every morning. Pausing one keeps it on the list but stops it being read; removing takes it off entirely. ⚙ sets details that are always the same for an account — its address, or "Free". <b>⚡ Auto-publish</b> trusts an account: its event posts go live without review when they have everything (name, date, time, place, town, type), and Telegram tells you what went up.</p>
       <div class="addsrc">
         <input id="srcInput" placeholder="instagram account, or a Facebook page link" autocapitalize="none" autocorrect="off" spellcheck="false">
         <button class="btn small" onclick="runBtn(this,()=>addSource(),'Adding…')">➕ Add</button>
@@ -311,6 +311,7 @@ a{color:var(--gold);}
       </div>
       <p class="hint" id="scanNote">The robot reads these accounts every morning around 7. Scanning now reads them again — about 130 records of your monthly 4,500.</p>
       <input id="srcFilter" class="srcfilter" placeholder="🔍 find an account" oninput="renderSources()" autocapitalize="none" autocorrect="off">
+      <div class="chiprow" id="srcAutoRow"></div>
       <div id="srcList"><span class="spin"></span> Loading…</div>
     </div>
 
@@ -351,8 +352,8 @@ a{color:var(--gold);}
 const API_URL = 'https://script.google.com/macros/s/AKfycbyCsVTwsBMazq5vn5ZOzE4BEmW2QdiGbyjUtIXPgrmevkUGd-fN1etI2GHeGC0cf3UvsA/exec';
 const PW_KEY = 'yerevent_admin_pw';
 /* Bump both of these on every edit, so the page always says which version it is. */
-const APP_VERSION = 'v4.2';
-const APP_DATE = '18 Nov 2026';
+const APP_VERSION = 'v4.3';
+const APP_DATE = '9 Dec 2026';
 const TYPES = ['festival','concert','nightlife','social','dining','educational','art','exhibition','film','sports','activities','expo','market'];
 const CITIES = ['Yerevan','Gyumri','Vanadzor','Meghri','Kapan','Near Yerevan','Other'];
 const TYPE_COLOR = {festival:'#ff6b6b',concert:'#75FF73',nightlife:'#f472b6',social:'#fb923c',dining:'#facc15',educational:'#60a5fa',art:'#a78bfa',exhibition:'#f5e6c8',film:'#2dd4bf',sports:'#38bdf8',activities:'#d9f99d',expo:'#c084fc',market:'#fda4af'};
@@ -476,6 +477,7 @@ async function doLogin(){
 function enterApp(){
   document.getElementById('loginView').style.display='none';
   document.getElementById('appView').style.display='block';
+  if(_linkWant)setTimeout(()=>showTab('pending'),0);   /* opened from a Telegram link */
   /* anything left mid-publish from a previous visit is settled straight away */
   setTimeout(()=>{if(apprList().some(a=>a.state!=='live'))syncApproved(true);},1500);
   updateBadge();
@@ -1785,7 +1787,7 @@ function renderPending(){
       if(showUndated)html+=undated.map(ev=>cardHTML(ev,'pending')).join('');
     }
   }
-  el.innerHTML=html;
+  el.innerHTML=linkFocusHTML()+html;
   renderPendingFooter();
 }
 /* The "published" and "not interested" lists live in their own box so a single
@@ -1803,6 +1805,25 @@ function renderPendingFooter(){
     }
   }
   el.innerHTML=html;
+}
+/* A link from the Telegram bot (…?find=<name>&d=<yyyy-mm-dd>) opens the
+   Database with that event in a box at the top, ready to edit or publish. */
+let _linkWant=(()=>{const q=new URLSearchParams(location.search),n=q.get('find');return n?{name:n,day:q.get('d')||''}:null;})();
+function linkFocusEvent(){
+  if(!_linkWant)return null;
+  const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9\u0400-\u04ff\u0530-\u058f]/g,'');
+  const want=norm(_linkWant.name),day=_linkWant.day;
+  const sameDay=r=>!day||r.dateStr===day;
+  return pendingRows.find(r=>norm(r.name)===want&&sameDay(r))
+    ||pendingRows.find(r=>want.length>=8&&norm(r.name).startsWith(want.slice(0,30))&&sameDay(r))
+    ||null;
+}
+function linkFocusHTML(){
+  if(!_linkWant||pendingWhen==='reads')return'';
+  const ev=linkFocusEvent();
+  const close=`<button class="btn ghost small" style="margin-left:auto" onclick="_linkWant=null;history.replaceState({},'',location.pathname);renderPending()">✕ Close</button>`;
+  if(!ev)return `<div class="card" style="border-color:var(--gold)"><div style="display:flex;align-items:center;gap:8px"><b>🔗 “${esc(_linkWant.name)}”</b>${close}</div><p class="hint" style="margin:6px 0 0">Not in the Database any more — it has probably been published already.</p></div>`;
+  return `<div style="border:2px solid var(--gold);border-radius:14px;padding:8px;margin-bottom:14px"><div style="display:flex;align-items:center;gap:8px;margin:2px 4px 8px"><b style="color:var(--gold)">🔗 From your Telegram link</b>${close}</div>${cardHTML(ev,'pending')}</div>`;
 }
 async function loadPending(){
   const el=document.getElementById('pendingList');
@@ -1948,12 +1969,19 @@ function renderSources(){
   const q=(document.getElementById('srcFilter').value||'').trim().toLowerCase();
   const on=srcRows.filter(s=>s.active).length;
   const posting=srcRows.filter(s=>s.posts>0).length;
+  const nAuto=srcRows.filter(s=>s.auto).length;
   document.getElementById('srcCount').textContent=
-    srcRows.length+' accounts · '+on+' being read · '+posting+' have posted';
+    srcRows.length+' accounts · '+on+' being read · '+posting+' have posted'+(nAuto?' · '+nAuto+' auto-publish':'');
+  /* the automated list: trusted accounts whose events go live on their own */
+  document.getElementById('srcAutoRow').innerHTML=
+    `<button class="chip ${srcAutoOnly?'':'on'}" onclick="srcAutoOnly=false;renderSources()">All accounts (${srcRows.length})</button>`+
+    `<button class="chip ${srcAutoOnly?'on':''}" onclick="srcAutoOnly=true;renderSources()">⚡ Auto-publish (${nAuto})</button>`;
   const list=srcRows
     .filter(s=>!q||s.handle.includes(q)||String(s.notes||'').toLowerCase().includes(q))
+    .filter(s=>!srcAutoOnly||s.auto)
     .slice()
-    .sort((a,b)=>(b.active-a.active)||(b.events-a.events)||(b.posts-a.posts)||a.handle.localeCompare(b.handle));
+    .sort((a,b)=>(b.active-a.active)||(b.auto-a.auto)||(b.events-a.events)||(b.posts-a.posts)||a.handle.localeCompare(b.handle));
+  if(srcAutoOnly&&!list.length){el.innerHTML='<p class="hint">No account is trusted yet. Tap ⚡ on an account you trust: its complete event posts will then go live without review.</p>';return;}
   if(!list.length){el.innerHTML='<p class="hint">Nothing matches.</p>';return;}
   el.innerHTML=list.map(s=>{
     const bits=[];
@@ -1968,7 +1996,9 @@ function renderSources(){
         <div class="handle">${srcName(s)}</div>
         <div class="stat">${bits.join(' · ')}</div>
         ${rules?`<div class="stat" style="color:var(--gold)">⚙ ${esc(rules)}</div>`:''}
+        ${s.auto?`<div class="stat" style="color:#5BE3A6">⚡ Events go live without review</div>`:''}
       </div>
+      <button class="btn ${s.auto?'green':'ghost'} small" onclick="runBtn(this,()=>toggleAuto(${s.row},${s.auto?'false':'true'}),'…')" title="Publish this account's complete event posts without review">⚡${s.auto?' On':''}</button>
       <button class="btn ghost small" onclick="editRules('${esc(s.handle)}')" title="Details fixed for every post from this account">⚙${rules?'':' Rules'}</button>
       <button class="btn ghost small" onclick="runBtn(this,()=>toggleSource(${s.row},${s.active?'false':'true'}),'…')">${s.active?'⏸ Pause':'▶ Watch'}</button>
       <button class="btn red small" onclick="removeSource(${s.row},'${esc(s.handle)}',this)">🗑</button>
@@ -2047,6 +2077,17 @@ async function addSource(){
       : 'Added '+srcShort((out.added&&out.added.handle)||handle)+' — it will be read tomorrow morning.');
     await loadSources();
   }catch(e){status('Could not add it: '+e.message,'err');}
+}
+let srcAutoOnly=false;
+async function toggleAuto(row,auto){
+  const s=srcRows.find(r=>r.row===row);
+  if(auto&&!confirm('Trust '+srcShort(s?s.handle:'this account')+'?\n\nIts event posts will go live on the website without you checking them, as long as they have a name, date, time, place, town and type. Telegram tells you each time.'))return;
+  try{
+    await api({action:'setSourceAuto', row, auto});
+    if(s)s.auto=auto;
+    renderSources();
+    status(auto?'⚡ Trusted — its complete event posts now go live on their own.':'Back to normal — its events wait for your review again.');
+  }catch(e){status('Could not change it: '+e.message,'err');loadSources();}
 }
 async function toggleSource(row,active){
   try{
