@@ -417,6 +417,17 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
 .stage-actions a:hover,.stage-actions button:hover{border-color:var(--apricot);color:var(--apricot);}
 .guide-foot{font-size:0.74rem;color:var(--text-muted);margin-top:22px;line-height:1.6;}
 .guide-foot a{color:var(--text-soft);}
+/* ── SKI & SNOW: the resorts' events, off the main calendar ── */
+.ski-banner{display:flex;align-items:center;gap:16px;width:100%;text-align:left;cursor:pointer;margin-bottom:16px;padding:16px 20px;border-radius:var(--radius);border:none;font-family:'Outfit',sans-serif;background:linear-gradient(160deg,#F4EADF 0%,#dbe8f4 100%);color:#1C0B12;box-shadow:0 8px 30px rgba(0,0,0,0.3);transition:transform .15s;}
+.ski-banner:hover{transform:translateY(-2px);}
+.ski-flake{flex-shrink:0;width:46px;height:46px;border-radius:50%;background:#7A1E5C;color:#fff;font-size:1.6rem;display:flex;align-items:center;justify-content:center;}
+.ski-hero{background:linear-gradient(160deg,#F4EADF 0%,#dbe8f4 100%);}
+.ski-hero svg{right:18px;width:260px;}
+.ski-dot{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#dbe8f4;color:#7A1E5C;font-size:0.85rem;display:inline-flex;align-items:center;justify-content:center;}
+.ski-pin{background:#dbe8f4!important;color:#7A1E5C;}
+#skiMap{height:320px;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;}
+.day-ski-link{background:linear-gradient(160deg,#F4EADF,#dbe8f4);}
+@media(max-width:768px){.ski-banner{padding:14px 16px;gap:12px;}.ski-flake{width:38px;height:38px;font-size:1.3rem;}#skiMap{height:260px;}}
 /* ── ON VIEW: exhibitions in museums, galleries and pop-ups, one by one ──
    A gallery-wall look (cream, framed) so it reads apart from the sunset
    festival guides, in the same type and colours. */
@@ -569,6 +580,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
 <div class="wrapper">
   <div id="guideBanner"></div>
   <div id="exBanner"></div>
+  <div id="skiBanner"></div>
   <div class="filters-section">
     <div class="filters-row">
       <div class="filter-group">
@@ -623,6 +635,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
       <button class="view-tab active" id="tabCalendar" onclick="switchView('calendar')">📅 Calendar</button>
       <button class="view-tab" id="tabList" onclick="switchView('list')">☰ List</button>
       <button class="view-tab" id="tabEx" onclick="openExhibitions()">🖼 On view</button>
+      <button class="view-tab" id="tabSki" onclick="openSki()">❄ Ski</button>
     </div>
     <div id="resultCount"></div>
   </div>
@@ -700,6 +713,19 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
   </div>
 </div>
 
+<div class="overlay guide-overlay" id="skiOverlay">
+  <div class="modal guide-modal">
+    <div class="modal-header">
+      <div class="modal-header-left"><span class="modal-title">❄ Ski &amp; snow</span></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="btn-back" onclick="shareSki()">↗ Share</button>
+        <button class="modal-close" onclick="closeSki()">&times;</button>
+      </div>
+    </div>
+    <div class="guide-body" id="skiBody"></div>
+  </div>
+</div>
+
 <div class="overlay guide-overlay" id="exOverlay">
   <div class="modal guide-modal">
     <div class="modal-header">
@@ -768,7 +794,7 @@ const TYPE_STYLE={
   festival:{color:'#ff6b6b',bg:'rgba(255,107,107,0.15)'},concert:{color:'#75FF73',bg:'rgba(117,255,115,0.15)'},
   nightlife:{color:'#f472b6',bg:'rgba(244,114,182,0.15)'},social:{color:'#fb923c',bg:'rgba(251,146,60,0.15)'},
   dining:{color:'#facc15',bg:'rgba(250,204,21,0.15)'},educational:{color:'#60a5fa',bg:'rgba(96,165,250,0.15)'},
-  art:{color:'#a78bfa',bg:'rgba(167,139,250,0.15)'},exhibition:{color:'#f5e6c8',bg:'rgba(245,230,200,0.13)'},film:{color:'#2dd4bf',bg:'rgba(45,212,191,0.15)'},
+  art:{color:'#a78bfa',bg:'rgba(167,139,250,0.15)'},exhibition:{color:'#f5e6c8',bg:'rgba(245,230,200,0.13)'},ski:{color:'#bae6fd',bg:'rgba(186,230,253,0.13)'},film:{color:'#2dd4bf',bg:'rgba(45,212,191,0.15)'},
   sports:{color:'#38bdf8',bg:'rgba(56,189,248,0.15)'},activities:{color:'#d9f99d',bg:'rgba(217,249,157,0.15)'},
   expo:{color:'#c084fc',bg:'rgba(192,132,252,0.15)'},market:{color:'#fda4af',bg:'rgba(253,164,175,0.15)'},
 };
@@ -860,6 +886,7 @@ function clearEventUrl(){
   /* closing an event opened from a guide lands back on the guide's address */
   if(openGuideSlug){try{history.pushState({g:openGuideSlug},'',guideUrl(openGuideSlug));}catch(_){}return;}
   if(exOpen){try{history.pushState({p:'exhibitions'},'',exUrl());}catch(_){}return;}
+  if(skiOpen){try{history.pushState({p:'ski'},'',skiUrl());}catch(_){}return;}
   try{if(location.search)history.pushState({},'',location.pathname);}catch(_){}
 }
 let _wantSlug=new URLSearchParams(location.search).get('e')||'';
@@ -885,6 +912,8 @@ window.addEventListener('popstate',()=>{
   else if(openGuideSlug)closeGuide(true);
   if(pg==='exhibitions'){if(!exOpen)openExhibitions(true);}
   else if(exOpen)closeExhibitions(true);
+  if(pg==='ski'){if(!skiOpen)openSki(true);}
+  else if(skiOpen)closeSki(true);
 });
 let _spanSeq=0;
 function expandEvents(events){
@@ -990,13 +1019,14 @@ function clearFilters(){
 }
 function applyFilters(){
   filteredEvents=allEvents.filter(ev=>{
+    if(ev.type==='ski')return false;   /* on the Ski & snow page instead */
     const typeOk=activeFilters.type.length===0||activeFilters.type.includes(ev.type);
     const cityOk=activeFilters.city.length===0||activeFilters.city.includes(ev.city);
     return typeOk&&cityOk;
   });
   const n=filteredEvents.length;
   document.getElementById('resultCount').textContent=`${n} event${n!==1?'s':''} found`;
-  renderCalendar();renderList();renderExBanner();
+  renderCalendar();renderList();renderExBanner();renderSkiBanner();
   openPendingSlug();   /* someone arrived on a shared link */
 }
 
@@ -1215,6 +1245,13 @@ function openDayModal(dateStr){
     });
   }
   /* exhibitions run for weeks, so every day says how many are on view */
+  const skiDay=skiOn(dateStr);
+  if(skiDay.length){
+    const b=document.createElement('button');b.className='day-ex-link day-ski-link';
+    b.innerHTML=`❄ <b>${skiDay.length} ski event${skiDay.length!==1?'s':''}</b> this day<span>See them →</span>`;
+    b.addEventListener('click',()=>{closeDayModal();openSki();});
+    body.insertBefore(b,body.firstChild);
+  }
   const exDay=exhibitionsOn(dateStr);
   if(exDay.length){
     const b=document.createElement('button');b.className='day-ex-link';
@@ -1269,7 +1306,7 @@ function navigateDay(direction){
   if(d.getMonth()!==calMonth||d.getFullYear()!==calYear){calMonth=d.getMonth();calYear=d.getFullYear();renderCalendar();}
   openDayModal(newStr);
 }
-function backToDayModal(){closeDetail();if(!openGuideSlug&&!exOpen&&lastDayDateStr)openDayModal(lastDayDateStr);}
+function backToDayModal(){closeDetail();if(!openGuideSlug&&!exOpen&&!skiOpen&&lastDayDateStr)openDayModal(lastDayDateStr);}
 
 function openDetail(ev,fromUrl){
   currentEvent=ev;const[y,m,d]=ev.date.split('-');
@@ -1909,6 +1946,151 @@ function exDetailRun(ev){
   return `<div class="detail-run"><span class="ex-badge ${st.cls}">${esc(st.txt)}</span><button class="stage-actions" style="all:unset;cursor:pointer;font-size:0.78rem;font-weight:600;color:var(--apricot);" onclick="exGoToList()">🖼 All exhibitions on view →</button></div>`;
 }
 
+/* ---------- Ski & snow ----------
+   Events of type "ski" (openings, parties, races, opera on skis at MyLer and
+   Tsaghkadzor) are kept off the main calendar and listed on their own page,
+   by date, with the resorts below. Resorts are venues.json entries of kind
+   "Ski resort". */
+let skiOpen=false,skiMap=null,skiFilter='all';
+function skiUrl(){return location.origin+location.pathname+'?p=ski';}
+function skiResorts(){return VENUES.filter(v=>v.kind==='Ski resort');}
+function skiAll(){
+  const seen=new Set(),out=[];
+  allEvents.forEach(ev=>{
+    if(ev.type!=='ski')return;
+    const start=ev.span?ev.span.start:ev.date,end=ev.span?ev.span.end:ev.date;
+    const k=(ev.name+'|'+start).toLowerCase();if(seen.has(k))return;seen.add(k);
+    out.push({ev,start,end,venue:venueOf(ev)});
+  });
+  return out;
+}
+function skiNow(){
+  const today=toDateStr(new Date()),ahead=addDays(today,120);
+  return skiAll().filter(x=>x.end>=today&&x.start<=ahead)
+    .sort((a,b)=>a.start.localeCompare(b.start)||(startHour(a.ev)-startHour(b.ev))||a.ev.name.localeCompare(b.ev.name));
+}
+function skiOn(ds){return skiAll().filter(x=>x.start<=ds&&x.end>=ds);}
+function skiWhen(x){
+  const t=toDateStr(new Date());
+  if(x.start<=t&&x.end>=t)return{cls:'closing',txt:x.start===x.end?'Today':'On now'};
+  const n=daysBetween(t,x.start);
+  if(n===1)return{cls:'opening',txt:'Tomorrow'};
+  return{cls:'opening',txt:dayLabel(x.start)};
+}
+function skiWeekend(x){
+  const t=new Date(),dow=t.getDay();          /* this coming Friday to Sunday */
+  const fri=new Date(t);fri.setDate(t.getDate()+(dow===6?-1:dow===0?-2:5-dow));
+  const f=toDateStr(fri),s=addDays(f,2);
+  return x.start<=s&&x.end>=f;
+}
+function skiShown(x){
+  if(skiFilter==='weekend')return skiWeekend(x);
+  if(skiFilter.indexOf('v:')===0)return x.venue&&x.venue.id===skiFilter.slice(2);
+  return true;
+}
+function renderSkiBanner(){
+  const box=document.getElementById('skiBanner');if(!box)return;
+  const list=skiNow();
+  if(!list.length){box.innerHTML='';return;}
+  const names=skiResorts().map(v=>v.name.replace(/ (Mountain|Ski) Resort$/,'')).join(' & ');
+  box.innerHTML=`<button class="ski-banner" onclick="openSki()"><span class="ski-flake">❄</span><div style="min-width:0;"><div class="ex-banner-when">Ski season</div><div class="ex-banner-title">Ski &amp; snow</div><div class="ex-banner-sub">${list.length} event${list.length!==1?'s':''} on the slopes${names?' · '+esc(names):''}</div></div><span class="ex-banner-go">See them →</span></button>`;
+}
+function openSki(fromUrl){
+  skiOpen=true;skiFilter='all';
+  if(!fromUrl){try{history.pushState({p:'ski'},'',skiUrl());}catch(_){}}
+  renderSki();
+  document.getElementById('skiOverlay').classList.add('open');
+  document.getElementById('skiBody').scrollTop=0;
+}
+function closeSki(fromUrl){
+  if(!skiOpen)return;
+  skiOpen=false;
+  document.getElementById('skiOverlay').classList.remove('open');
+  if(skiMap){skiMap.remove();skiMap=null;}
+  if(!fromUrl){try{history.pushState({},'',location.pathname);}catch(_){}}
+}
+function shareSki(){
+  const url=skiUrl(),text='Ski & snow in Armenia: openings, parties and races at the resorts';
+  if(navigator.share){navigator.share({title:'Ski & snow · yer.event',text,url}).catch(()=>{});return;}
+  const done=()=>toast('Link copied — paste it anywhere');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(()=>fallbackCopy(url,done));
+  else fallbackCopy(url,done);
+}
+function renderSki(){
+  const list=skiNow(),resorts=skiResorts();
+  window._skiList=list;
+  const nWeek=list.filter(skiWeekend).length;
+  const peaks=`<svg viewBox="0 0 260 150" fill="none" aria-hidden="true"><path d="M0 150 L70 52 L98 84 L150 14 L260 150Z" fill="#7A1E5C"/><path d="M130 40 L150 14 L172 44 L160 38 L150 48 L140 37Z" fill="#fff"/><path d="M52 76 L70 52 L86 74 L76 70 L70 78 L62 70Z" fill="#fff"/><path d="M0 150 L120 96 L200 150Z" fill="#F04A5A" opacity=".55"/><g fill="#fff" opacity=".9"><circle cx="30" cy="30" r="2.5"/><circle cx="60" cy="18" r="1.8"/><circle cx="210" cy="40" r="2.5"/><circle cx="235" cy="70" r="1.8"/><circle cx="190" cy="16" r="1.8"/><circle cx="100" cy="30" r="1.6"/></g></svg>`;
+  document.getElementById('skiBody').innerHTML=`
+    <div class="ex-hero ski-hero">${peaks}
+      <div class="guide-inner" style="padding:0;position:relative;">
+        <div class="guide-hero-kicker">${esc(resorts.map(v=>v.name.replace(/ (Mountain|Ski) Resort$/,'')).join(' · ')||'The ski resorts')} · this season</div>
+        <h2>Ski &amp; snow</h2>
+        <p>Openings, parties, races and everything else on the slopes. Kept here, off the main calendar.</p>
+        <div class="guide-stats">${[`${list.length} event${list.length!==1?'s':''}`,nWeek?`${nWeek} this weekend`:'',`${resorts.length} resort${resorts.length!==1?'s':''}`].filter(Boolean).map(s=>`<span class="guide-stat">${esc(s)}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="guide-inner">
+      ${list.length?`<div class="guide-filter ex-filter" id="skiFilter">
+        <button data-f="all" class="active">Everything</button>
+        ${nWeek?`<button data-f="weekend">This weekend (${nWeek})</button>`:''}
+        ${resorts.map(v=>{const n=list.filter(x=>x.venue&&x.venue.id===v.id).length;return n?`<button data-f="v:${esc(v.id)}">${esc(v.name.replace(/ (Mountain|Ski) Resort$/,''))} (${n})</button>`:'';}).join('')}
+      </div>`:''}
+      <div id="skiSections"></div>
+      <div class="guide-h"><span>The resorts</span></div>
+      <div id="skiMap"></div>
+      <div class="ex-venues" id="skiResorts" style="margin-top:12px;"></div>
+      <div class="guide-foot">From the resorts' own posts. Lifts and slopes depend on the snow, so check the resort before you go. Know an event we're missing? <a href="https://ig.me/m/yer.event" target="_blank" rel="noopener">Tell us</a>.</div>
+    </div>`;
+  const filt=document.getElementById('skiFilter');
+  if(filt)filt.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    skiFilter=b.dataset.f;filt.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderSkiSections();
+  });
+  renderSkiSections();
+  renderSkiResorts();
+  setTimeout(renderSkiMap,80);
+}
+function skiCardHTML(x,i){
+  const st=skiWhen(x),v=x.venue;
+  const where=v?`<b>${esc(v.kind)}</b>${esc(v.name)}`:esc(x.ev.location||'Place to be announced');
+  const when=(x.start===x.end?shortDate(x.start):`${shortDate(x.start)} – ${shortDate(x.end)}`)+(x.ev.time?' · '+x.ev.time:'');
+  const blurb=String(x.ev.description||'').replace(/\s+/g,' ').trim().slice(0,200);
+  const free=accessOf({price:x.ev.price},{})==='free';
+  return `<div class="ex-card" data-i="${i}"><div class="ex-card-top"><span class="ski-dot">❄</span><div class="ex-venue">${where}</div><span class="ex-badge ${st.cls}">${esc(st.txt)}</span></div><div class="ex-title">${esc(x.ev.name)}</div><div class="ex-dates">${esc(when)}${free?' <span class="acc-badge free">Free</span>':(x.ev.price&&x.ev.price!=='Check website'?' <span class="acc-badge ticket">'+esc(x.ev.price)+'</span>':'')}</div>${blurb?`<div class="ex-blurb">${esc(blurb)}</div>`:''}</div>`;
+}
+function renderSkiSections(){
+  const list=window._skiList||[],box=document.getElementById('skiSections');if(!box)return;
+  const shown=list.map((x,i)=>({x,i})).filter(o=>skiShown(o.x));
+  if(!list.length){box.innerHTML=`<div class="ex-empty" style="margin-top:20px;">No ski events listed yet. The resorts' posts are read every morning, so they'll appear here as the season gets going.</div>`;return;}
+  if(!shown.length){box.innerHTML=`<div class="ex-empty" style="margin-top:20px;">Nothing for that right now.</div>`;return;}
+  const byMonth={};shown.forEach(o=>{const k=o.x.start.slice(0,7);(byMonth[k]=byMonth[k]||[]).push(o);});
+  box.innerHTML=Object.entries(byMonth).map(([k,items])=>{const[y,m]=k.split('-');
+    return `<div class="guide-h"><span>${MONTHS_LONG[parseInt(m)-1]} ${y}</span></div><div class="ex-list">${items.map(o=>skiCardHTML(o.x,o.i)).join('')}</div>`;}).join('');
+  box.querySelectorAll('.ex-card').forEach(c=>c.addEventListener('click',()=>openExDetail(list[+c.dataset.i].ev)));
+}
+function renderSkiResorts(){
+  const box=document.getElementById('skiResorts');if(!box)return;
+  const list=window._skiList||[];
+  box.innerHTML=skiResorts().map(v=>{
+    const next=list.filter(x=>x.venue&&x.venue.id===v.id).slice(0,4);
+    return `<div class="venue-box"><div class="venue-kind">${esc(v.kind)}</div><div class="venue-name">${esc(v.name)}</div>${v.about?`<p>${esc(v.about)}</p>`:''}<div class="venue-addr">📍 ${esc(v.address)}</div>${next.length?`<div class="venue-also"><b>Coming up here</b>${next.map(x=>`<button data-si="${list.indexOf(x)}">${esc(x.ev.name)}<small>${esc(skiWhen(x).txt)}</small></button>`).join('')}</div>`:''}<div class="stage-actions"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name+', '+v.address+', Armenia')}" target="_blank" rel="noopener">📍 Directions &amp; opening hours</a></div></div>`;
+  }).join('');
+  box.querySelectorAll('[data-si]').forEach(b=>b.addEventListener('click',()=>{const x=list[+b.dataset.si];if(x)openExDetail(x.ev);}));
+}
+function renderSkiMap(){
+  if(!skiOpen||!document.getElementById('skiMap')||typeof L==='undefined')return;
+  if(skiMap){skiMap.remove();skiMap=null;}
+  skiMap=L.map('skiMap',{scrollWheelZoom:false,zoomSnap:0.25,center:[40.45,44.55],zoom:9});
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_3ttc_1_7980370ddda10f4b903a6478',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(skiMap);
+  const pts=[[40.1811,44.5136]];   /* Yerevan, for scale */
+  L.marker([40.1811,44.5136],{icon:L.divIcon({className:'',html:`<div class="guide-pin-label" style="display:block;position:static;">Yerevan</div>`,iconSize:[60,20],iconAnchor:[30,10]})}).addTo(skiMap);
+  skiResorts().forEach(v=>{
+    const icon=L.divIcon({className:'',html:`<div style="position:relative;"><div class="guide-pin ski-pin">❄</div><div class="guide-pin-label" style="display:block;">${esc(v.name)}</div></div>`,iconSize:[30,30],iconAnchor:[15,15]});
+    L.marker([v.lat,v.lng],{icon}).addTo(skiMap);pts.push([v.lat,v.lng]);
+  });
+  if(pts.length>1)skiMap.fitBounds(pts,{padding:[40,40]});
+}
+
 function renderList(){
   const section=document.getElementById('listSection');
   if(!filteredEvents.length){section.innerHTML=`<div class="state-box"><span class="icon">🔍</span><h3>No events found</h3><p>Try adjusting your filters.</p></div>`;return;}
@@ -1953,7 +2135,9 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
   if(document.getElementById('detailOverlay').classList.contains('open')){closeDetail();return;}
   if(openGuideSlug){closeGuide();return;}
   if(exOpen){closeExhibitions();return;}
+  if(skiOpen){closeSki();return;}
   closeDayModal();});
+document.getElementById('skiOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeSki();});
 document.getElementById('exOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeExhibitions();});
 
 /* guides first (a small file on the same site), then the events they bundle */
@@ -1963,7 +2147,9 @@ Promise.all([loadGuides(),loadVenues()]).then(()=>{
   if(g)openGuide(g,true);
 }).finally(()=>fetchEvents().then(()=>{
   /* yerevent.club/exhibitions lands here; the page needs the events first */
-  if(new URLSearchParams(location.search).get('p')==='exhibitions')openExhibitions(true);
+  const pg=new URLSearchParams(location.search).get('p');
+  if(pg==='exhibitions')openExhibitions(true);
+  if(pg==='ski')openSki(true);
 }));
 </script>
 <script>

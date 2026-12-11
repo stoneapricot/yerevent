@@ -40,5 +40,9 @@
  {"id":"komitas","name":"Komitas Museum-Institute","kind":"Museum","match":["komitas museum"],"address":"28 Arshakunyats Ave, Yerevan","lat":40.16241,"lng":44.50245,
   "about":"Museum and research centre for the composer Komitas, in the Komitas Park pantheon area."},
  {"id":"academy-fine-arts","name":"State Academy of Fine Arts of Armenia","kind":"Art school","match":["academy of fine arts"],"address":"36 Isahakyan St, Yerevan","lat":40.18942,"lng":44.51667,
-  "about":"Armenia's art academy. Its halls show student and teacher exhibitions."}
+  "about":"Armenia's art academy. Its halls show student and teacher exhibitions."},
+ {"id":"myler","name":"MyLer Mountain Resort","kind":"Ski resort","match":["myler"],"address":"Yeghipatrush, Aragatsotn","lat":40.53409,"lng":44.47189,"far":true,
+  "about":"Ski resort with a cable car from Yeghipatrush village, on the slopes between 1,950 and 2,850 m."},
+ {"id":"tsaghkadzor","name":"Tsaghkadzor Ski Resort","kind":"Ski resort","match":["tsaghkadzor ski","tsakhkadzor ski","tsaghkadzor ropeway","ropeway","teghenis"],"address":"Tsaghkadzor, Kotayk","lat":40.53016,"lng":44.67016,"far":true,
+  "about":"Armenia's best-known ski resort, on Mount Teghenis above the town of Tsaghkadzor, with a chain of chairlifts."}
 ]
