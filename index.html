@@ -117,8 +117,15 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 @keyframes spin{to{transform:rotate(360deg);}}
 .view-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;}
 .view-tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:4px;}
+/* five tabs don't fit a phone: there they wrap onto a second line, all visible */
+.view-tab{white-space:nowrap;}
+@media(max-width:600px){.view-tabs{flex-wrap:wrap;border-radius:18px;max-width:100%;}.view-tab{padding:7px 12px;}}
 .view-tab{font-family:'Outfit',sans-serif;font-size:0.82rem;font-weight:600;padding:7px 18px;border-radius:100px;border:none;cursor:pointer;background:transparent;color:var(--text-muted);transition:all 0.2s;}
 .view-tab.active{background:var(--accent);color:#fff;}
+/* a tab that opens our sister site AllHikes in a new tab */
+.view-tab-link{text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.view-tab-link:hover{color:var(--gold);}
+.beta-pill{font-size:0.58rem;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;padding:2px 6px;border-radius:100px;background:rgba(252,204,132,0.16);color:var(--gold);border:1px solid rgba(252,204,132,0.35);}
 #resultCount{font-size:0.78rem;color:var(--text-muted);}
 
 /* ── CALENDAR ── */
@@ -636,6 +643,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
       <button class="view-tab" id="tabList" onclick="switchView('list')">☰ List</button>
       <button class="view-tab" id="tabEx" onclick="openExhibitions()">🖼 On view</button>
       <button class="view-tab" id="tabSki" onclick="openSki()">❄ Ski</button>
+      <a class="view-tab view-tab-link" id="tabHikes" href="https://stoneapricot.github.io/allhikes/" target="_blank" rel="noopener" title="Every group hike in Armenia, on our sister site AllHikes (in beta)">🥾 Hikes <span class="beta-pill">beta</span></a>
     </div>
     <div id="resultCount"></div>
   </div>
