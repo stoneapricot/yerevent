@@ -100,3 +100,14 @@ line about each. Rules, kept in the backend too:
 - Look: cream "gallery wall" (`--cream`) with framed pictures, so it reads
   apart from the sunset festival guides.
 
+
+## Ski season page
+
+Events of type `ski` (openings, parties, races at the ski resorts) are **kept
+off the main calendar and list** and shown only on `?p=ski` (redirect folder
+`ski/`): cards by month with resort filters, the resorts (venues.json entries
+with `kind: "Ski resort"`, currently MyLer and Tsaghkadzor) on a map, a home
+banner while any are upcoming, and a "❄ N ski events this day" line in the day
+popup. The resorts' Instagram accounts (@mylermountainresort,
+@tsaghkadzor_ropeway, @ropeway_tsaghkadzor) are Sources with the rule
+type `ski`, so everything they post lands in this category.

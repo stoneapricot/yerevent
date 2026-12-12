@@ -352,14 +352,14 @@ a{color:var(--gold);}
 const API_URL = 'https://script.google.com/macros/s/AKfycbyCsVTwsBMazq5vn5ZOzE4BEmW2QdiGbyjUtIXPgrmevkUGd-fN1etI2GHeGC0cf3UvsA/exec';
 const PW_KEY = 'yerevent_admin_pw';
 /* Bump both of these on every edit, so the page always says which version it is. */
-const APP_VERSION = 'v4.3';
-const APP_DATE = '9 Dec 2026';
-const TYPES = ['festival','concert','nightlife','social','dining','educational','art','exhibition','film','sports','activities','expo','market'];
+const APP_VERSION = 'v4.4';
+const APP_DATE = '11 Dec 2026';
+const TYPES = ['festival','concert','nightlife','social','dining','educational','art','exhibition','ski','film','sports','activities','expo','market'];
 const CITIES = ['Yerevan','Gyumri','Vanadzor','Meghri','Kapan','Near Yerevan','Other'];
-const TYPE_COLOR = {festival:'#ff6b6b',concert:'#75FF73',nightlife:'#f472b6',social:'#fb923c',dining:'#facc15',educational:'#60a5fa',art:'#a78bfa',exhibition:'#f5e6c8',film:'#2dd4bf',sports:'#38bdf8',activities:'#d9f99d',expo:'#c084fc',market:'#fda4af'};
+const TYPE_COLOR = {festival:'#ff6b6b',concert:'#75FF73',nightlife:'#f472b6',social:'#fb923c',dining:'#facc15',educational:'#60a5fa',art:'#a78bfa',exhibition:'#f5e6c8',ski:'#bae6fd',film:'#2dd4bf',sports:'#38bdf8',activities:'#d9f99d',expo:'#c084fc',market:'#fda4af'};
 /* the website's type colours: coloured text on a faint tint, a solid fill when
    a filter is on (dark or white text, whichever reads better on that colour) */
-const TYPE_DARK_TEXT=new Set(['exhibition','concert','social','dining','educational','film','sports','activities','market']);
+const TYPE_DARK_TEXT=new Set(['exhibition','ski','concert','social','dining','educational','film','sports','activities','market']);
 function typeStyle(t,on){
   const c=TYPE_COLOR[String(t||'').toLowerCase()]||'#8b93a7';
   return on?`background:${c};border-color:${c};color:${TYPE_DARK_TEXT.has(t)?'#0b0d12':'#fff'}`
