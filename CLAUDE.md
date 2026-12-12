@@ -101,7 +101,7 @@ line about each. Rules, kept in the backend too:
   apart from the sunset festival guides.
 
 
-## Ski & snow page
+## Ski season page
 
 Events of type `ski` (openings, parties, races at the ski resorts) are **kept
 off the main calendar and list** and shown only on `?p=ski` (redirect folder

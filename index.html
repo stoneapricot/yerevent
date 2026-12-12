@@ -716,7 +716,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
 <div class="overlay guide-overlay" id="skiOverlay">
   <div class="modal guide-modal">
     <div class="modal-header">
-      <div class="modal-header-left"><span class="modal-title">❄ Ski &amp; snow</span></div>
+      <div class="modal-header-left"><span class="modal-title">❄ Ski season</span></div>
       <div style="display:flex;align-items:center;gap:10px;">
         <button class="btn-back" onclick="shareSki()">↗ Share</button>
         <button class="modal-close" onclick="closeSki()">&times;</button>
@@ -1019,7 +1019,7 @@ function clearFilters(){
 }
 function applyFilters(){
   filteredEvents=allEvents.filter(ev=>{
-    if(ev.type==='ski')return false;   /* on the Ski & snow page instead */
+    if(ev.type==='ski')return false;   /* on the Ski season page instead */
     const typeOk=activeFilters.type.length===0||activeFilters.type.includes(ev.type);
     const cityOk=activeFilters.city.length===0||activeFilters.city.includes(ev.city);
     return typeOk&&cityOk;
@@ -1946,7 +1946,7 @@ function exDetailRun(ev){
   return `<div class="detail-run"><span class="ex-badge ${st.cls}">${esc(st.txt)}</span><button class="stage-actions" style="all:unset;cursor:pointer;font-size:0.78rem;font-weight:600;color:var(--apricot);" onclick="exGoToList()">🖼 All exhibitions on view →</button></div>`;
 }
 
-/* ---------- Ski & snow ----------
+/* ---------- Ski season ----------
    Events of type "ski" (openings, parties, races, opera on skis at MyLer and
    Tsaghkadzor) are kept off the main calendar and listed on their own page,
    by date, with the resorts below. Resorts are venues.json entries of kind
@@ -1993,7 +1993,7 @@ function renderSkiBanner(){
   const list=skiNow();
   if(!list.length){box.innerHTML='';return;}
   const names=skiResorts().map(v=>v.name.replace(/ (Mountain|Ski) Resort$/,'')).join(' & ');
-  box.innerHTML=`<button class="ski-banner" onclick="openSki()"><span class="ski-flake">❄</span><div style="min-width:0;"><div class="ex-banner-when">Ski season</div><div class="ex-banner-title">Ski &amp; snow</div><div class="ex-banner-sub">${list.length} event${list.length!==1?'s':''} on the slopes${names?' · '+esc(names):''}</div></div><span class="ex-banner-go">See them →</span></button>`;
+  box.innerHTML=`<button class="ski-banner" onclick="openSki()"><span class="ski-flake">❄</span><div style="min-width:0;"><div class="ex-banner-when">On the slopes</div><div class="ex-banner-title">Ski season</div><div class="ex-banner-sub">${list.length} event${list.length!==1?'s':''} on the slopes${names?' · '+esc(names):''}</div></div><span class="ex-banner-go">See them →</span></button>`;
 }
 function openSki(fromUrl){
   skiOpen=true;skiFilter='all';
@@ -2010,8 +2010,8 @@ function closeSki(fromUrl){
   if(!fromUrl){try{history.pushState({},'',location.pathname);}catch(_){}}
 }
 function shareSki(){
-  const url=skiUrl(),text='Ski & snow in Armenia: openings, parties and races at the resorts';
-  if(navigator.share){navigator.share({title:'Ski & snow · yer.event',text,url}).catch(()=>{});return;}
+  const url=skiUrl(),text='Ski season in Armenia: openings, parties and races at the resorts';
+  if(navigator.share){navigator.share({title:'Ski season · yer.event',text,url}).catch(()=>{});return;}
   const done=()=>toast('Link copied — paste it anywhere');
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(()=>fallbackCopy(url,done));
   else fallbackCopy(url,done);
@@ -2024,8 +2024,8 @@ function renderSki(){
   document.getElementById('skiBody').innerHTML=`
     <div class="ex-hero ski-hero">${peaks}
       <div class="guide-inner" style="padding:0;position:relative;">
-        <div class="guide-hero-kicker">${esc(resorts.map(v=>v.name.replace(/ (Mountain|Ski) Resort$/,'')).join(' · ')||'The ski resorts')} · this season</div>
-        <h2>Ski &amp; snow</h2>
+        <div class="guide-hero-kicker">${esc(resorts.map(v=>v.name.replace(/ (Mountain|Ski) Resort$/,'')).join(' · ')||'The ski resorts')}</div>
+        <h2>Ski season</h2>
         <p>Openings, parties, races and everything else on the slopes. Kept here, off the main calendar.</p>
         <div class="guide-stats">${[`${list.length} event${list.length!==1?'s':''}`,nWeek?`${nWeek} this weekend`:'',`${resorts.length} resort${resorts.length!==1?'s':''}`].filter(Boolean).map(s=>`<span class="guide-stat">${esc(s)}</span>`).join('')}</div>
       </div>
