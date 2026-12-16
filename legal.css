@@ -1,0 +1,16 @@
+/* the privacy and terms pages: plain reading pages in the site's colours */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Outfit:wght@400;500;600&display=swap');
+*{box-sizing:border-box;}
+body{margin:0;background:#2b101a;color:#fdf5ec;font-family:'Outfit',system-ui,sans-serif;line-height:1.65;}
+main{max-width:720px;margin:0 auto;padding:28px 16px 70px;}
+h1{font-family:'Playfair Display',Georgia,serif;color:#fccc84;font-size:clamp(1.8rem,6vw,2.4rem);margin:18px 0 4px;}
+h2{font-family:'Playfair Display',Georgia,serif;color:#fccc84;font-size:1.2rem;margin:30px 0 6px;}
+h3{font-size:1rem;margin:18px 0 4px;color:#fdf5ec;}
+p,li{font-size:0.98rem;color:rgba(253,245,236,0.9);}
+ul{padding-left:20px;}
+a{color:#fccc84;}
+a:focus-visible{outline:2px solid #fccc84;outline-offset:2px;border-radius:3px;}
+code{background:rgba(252,204,132,0.12);padding:1px 6px;border-radius:5px;font-size:0.9em;}
+.back{display:inline-block;text-decoration:none;font-weight:600;font-size:0.9rem;}
+.updated{color:rgba(252,204,132,0.75);font-size:0.86rem;margin-top:0;}
+.also{margin-top:36px;padding-top:16px;border-top:1px solid rgba(252,204,132,0.18);}

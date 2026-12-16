@@ -5,13 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="yerevent.png" type="image/png">
 <title> yerevent </title>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-C998B8RD5Z"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-C998B8RD5Z');
-</script>
+<!-- Google Analytics loads only after the visitor accepts it on the cookie bar -->
+<script src="consent.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:ital,wght@1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -23,7 +18,7 @@
   --border: rgba(252,204,132,0.12);
   --text: #fdf5ec;
   --text-soft: #fccc84;
-  --text-muted: rgba(252,204,132,0.45);
+  --text-muted: rgba(252,204,132,0.62);   /* 0.45 was too faint to read (contrast below 4.5:1) */
   --accent: #c9526c;
   --gold: #fccc84;
   --radius: 14px;
@@ -304,9 +299,13 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
 .footer-link{display:flex;align-items:center;gap:8px;color:rgba(252,204,132,0.65);text-decoration:none;font-size:0.87rem;font-weight:500;transition:color 0.15s;}
 .footer-link:hover{color:#fccc84;}
 .footer-nudge{font-size:0.87rem;line-height:1.6;color:rgba(252,204,132,0.45);}
+.footer-legal a{color:inherit;}
+.footer-legal a:hover{color:var(--gold);}
+/* keyboard users see where they are */
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .footer-tell{display:inline-flex;margin-top:6px;color:#c9526c;font-weight:600;}
 .footer-tell:hover{color:#fccc84;}
-.footer-bottom{border-top:1px solid rgba(252,204,132,0.08);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:0.75rem;color:rgba(252,204,132,0.2);}
+.footer-bottom{border-top:1px solid rgba(252,204,132,0.08);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:0.75rem;color:rgba(252,204,132,0.62);}
 
 /* ── GUIDES: several events bundled into one festival-style page ── */
 :root{--sunset:linear-gradient(155deg,#FFB15C 0%,#F04A5A 52%,#7A1E5C 100%);--apricot:#FFB15C;--pome:#F04A5A;--plum:#7A1E5C;--cream:#F4EADF;}
@@ -702,7 +701,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
         <button class="btn-back" id="backBtn" onclick="backToDayModal()" style="display:none;">← Back</button>
         <span class="modal-title">Event Details</span>
       </div>
-      <button class="modal-close" onclick="closeDetail()">&times;</button>
+      <button class="modal-close" aria-label="Close" onclick="closeDetail()">&times;</button>
     </div>
     <div class="modal-body" id="detailBody"></div>
   </div>
@@ -714,7 +713,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
       <div class="modal-header-left"><span class="modal-title" id="guideHeadTitle">Guide</span></div>
       <div style="display:flex;align-items:center;gap:10px;">
         <button class="btn-back" onclick="shareGuide()">↗ Share</button>
-        <button class="modal-close" onclick="closeGuide()">&times;</button>
+        <button class="modal-close" aria-label="Close" onclick="closeGuide()">&times;</button>
       </div>
     </div>
     <div class="guide-body" id="guideBody"></div>
@@ -727,7 +726,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
       <div class="modal-header-left"><span class="modal-title">❄ Ski season</span></div>
       <div style="display:flex;align-items:center;gap:10px;">
         <button class="btn-back" onclick="shareSki()">↗ Share</button>
-        <button class="modal-close" onclick="closeSki()">&times;</button>
+        <button class="modal-close" aria-label="Close" onclick="closeSki()">&times;</button>
       </div>
     </div>
     <div class="guide-body" id="skiBody"></div>
@@ -740,7 +739,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
       <div class="modal-header-left"><span class="modal-title">🖼 On view</span></div>
       <div style="display:flex;align-items:center;gap:10px;">
         <button class="btn-back" onclick="shareExhibitions()">↗ Share</button>
-        <button class="modal-close" onclick="closeExhibitions()">&times;</button>
+        <button class="modal-close" aria-label="Close" onclick="closeExhibitions()">&times;</button>
       </div>
     </div>
     <div class="guide-body" id="exBody"></div>
@@ -752,7 +751,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
     <div class="footer-blurb-section">
       <p class="footer-blurb-text">
         Tired of finding out about the best events after they've already happened?
-        We track every concert, rave, festival and night out in Armenia —
+        We gather concerts, raves, festivals and nights out from across Armenia —
         <em>so you don't have to.</em>
       </p>
     </div>
@@ -777,7 +776,8 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 yer.event</span>
+      <span>© 2025–2026 yer.event · Yerevan, Armenia · a free event listing; we don't sell tickets</span>
+      <span class="footer-legal"><a href="/privacy/">Privacy &amp; cookies</a> · <a href="/terms/">Terms of use</a> · <a href="#" onclick="ykConsentReset();return false;">Cookie settings</a></span>
       <span>Made with love in Yerevan 🇦🇲</span>
     </div>
   </div>
@@ -1331,7 +1331,7 @@ function openDetail(ev,fromUrl){
 
   const g=ev.guide?guideBySlug(ev.guide):null;
   const guideLink=g?`<button class="detail-guide-link" id="detailGuideBtn">✦ Part of ${esc(g.title)} · see every stage on one map →</button>`:'';
-  document.getElementById('detailBody').innerHTML=`<div class="modal-body-left">${guideLink}${ev.image?`<img class="detail-poster" src="${esc(ev.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div class="detail-event-name">${esc(ev.name)}</div><div class="detail-tags">${tagHTML(ev.type,TYPE_STYLE)}${tagHTML(ev.price,PRICE_STYLE)}${tagHTML(ev.city,CITY_STYLE)}</div><div class="detail-meta"><div class="detail-meta-row"><span class="detail-meta-icon">📅</span> ${esc(displayDate)}</div>${ev.time?`<div class="detail-meta-row"><span class="detail-meta-icon">🕐</span> ${esc(ev.time)}</div>`:''}${ev.location?`<div class="detail-meta-row"><span class="detail-meta-icon">📍</span> <a href="${esc(gmapsUrl)}" target="_blank" rel="noopener" class="detail-address-link">${esc(ev.location)}</a></div>`:''}</div>${exDetailRun(ev)}${ev.description?`<div class="detail-desc">${esc(ev.description).replace(/\n/g,'<br>')}</div>`:''}${venueBoxHTML(ev)}<a href="#" class="detail-report-link" id="reportBtn">Found a mistake? Tell us</a></div><div class="modal-body-right">${mapHTML}<div class="detail-actions"><button class="btn-gcal-big" id="gcalBtn">📆 Add to Google Calendar</button><button class="btn-gcal-big btn-more" id="shareBtn">↗ Share</button>${ev.link?`<a href="${esc(ev.link)}" target="_blank" rel="noopener" class="btn-gcal-big btn-more" style="text-decoration:none;">🔗 More Info</a>`:''}</div></div>`;
+  document.getElementById('detailBody').innerHTML=`<div class="modal-body-left">${guideLink}${ev.image?`<img class="detail-poster" src="${esc(ev.image)}" alt="Poster for ${esc(ev.name)}" loading="lazy" onerror="this.remove()">`:''}<div class="detail-event-name">${esc(ev.name)}</div><div class="detail-tags">${tagHTML(ev.type,TYPE_STYLE)}${tagHTML(ev.price,PRICE_STYLE)}${tagHTML(ev.city,CITY_STYLE)}</div><div class="detail-meta"><div class="detail-meta-row"><span class="detail-meta-icon">📅</span> ${esc(displayDate)}</div>${ev.time?`<div class="detail-meta-row"><span class="detail-meta-icon">🕐</span> ${esc(ev.time)}</div>`:''}${ev.location?`<div class="detail-meta-row"><span class="detail-meta-icon">📍</span> <a href="${esc(gmapsUrl)}" target="_blank" rel="noopener" class="detail-address-link">${esc(ev.location)}</a></div>`:''}</div>${exDetailRun(ev)}${ev.description?`<div class="detail-desc">${esc(ev.description).replace(/\n/g,'<br>')}</div>`:''}${venueBoxHTML(ev)}<a href="#" class="detail-report-link" id="reportBtn">Found a mistake? Tell us</a></div><div class="modal-body-right">${mapHTML}<div class="detail-actions"><button class="btn-gcal-big" id="gcalBtn">📆 Add to Google Calendar</button><button class="btn-gcal-big btn-more" id="shareBtn">↗ Share</button>${ev.link?`<a href="${esc(ev.link)}" target="_blank" rel="noopener" class="btn-gcal-big btn-more" style="text-decoration:none;">🔗 More Info</a>`:''}</div></div>`;
   document.getElementById('gcalBtn').addEventListener('click',()=>addToGCal(currentEvent));
   wireVenueBox(ev);
   document.getElementById('shareBtn').addEventListener('click',()=>shareEvent(currentEvent));
@@ -1384,13 +1384,14 @@ function reportBox(){
     <div style="background:#1f0d15;border:1px solid rgba(252,204,132,0.18);border-radius:16px;max-width:460px;width:100%;padding:22px;font-family:'Futura','Century Gothic','Trebuchet MS',sans-serif;">
       <div style="font-size:1.15rem;color:#fccc84;margin-bottom:6px;">Found a mistake?</div>
       <p id="reportAbout" style="font-size:0.82rem;color:rgba(252,204,132,0.55);margin:0 0 14px;"></p>
-      <textarea id="reportText" rows="4" placeholder="What's wrong? Wrong date, price, venue, cancelled…" style="width:100%;padding:11px;border-radius:10px;border:1px solid rgba(252,204,132,0.18);background:#2a1020;color:#fdf5ec;font-family:inherit;font-size:0.92rem;resize:vertical;"></textarea>
-      <input id="reportContact" placeholder="Your email or @instagram (optional)" style="width:100%;margin-top:9px;padding:10px 11px;border-radius:10px;border:1px solid rgba(252,204,132,0.18);background:#2a1020;color:#fdf5ec;font-family:inherit;font-size:0.86rem;">
+      <textarea id="reportText" rows="4" aria-label="What's wrong" placeholder="What's wrong? Wrong date, price, venue, cancelled…" style="width:100%;padding:11px;border-radius:10px;border:1px solid rgba(252,204,132,0.18);background:#2a1020;color:#fdf5ec;font-family:inherit;font-size:0.92rem;resize:vertical;"></textarea>
+      <input id="reportContact" aria-label="Your email or Instagram, optional" placeholder="Your email or @instagram (optional)" style="width:100%;margin-top:9px;padding:10px 11px;border-radius:10px;border:1px solid rgba(252,204,132,0.18);background:#2a1020;color:#fdf5ec;font-family:inherit;font-size:0.86rem;">
       <input id="reportWebsite" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
       <div style="display:flex;gap:9px;margin-top:14px;">
         <button id="reportSend" style="flex:1;border:none;border-radius:100px;padding:11px;background:#c9526c;color:#fff;font-family:inherit;font-size:0.9rem;font-weight:600;cursor:pointer;">Send</button>
         <button id="reportCancel" style="border:1px solid rgba(252,204,132,0.25);border-radius:100px;padding:11px 18px;background:transparent;color:rgba(252,204,132,0.8);font-family:inherit;font-size:0.9rem;cursor:pointer;">Cancel</button>
       </div>
+      <p style="font-size:0.74rem;color:rgba(252,204,132,0.7);margin:10px 0 0;line-height:1.5;">We use this only to fix the listing and, if you leave a contact, to reply. <a href="/privacy/" target="_blank" rel="noopener" style="color:#fccc84;">Privacy</a></p>
       <p id="reportMsg" style="font-size:0.8rem;color:rgba(252,204,132,0.6);margin:11px 0 0;min-height:1em;"></p>
     </div>`;
   document.body.appendChild(el);
@@ -2169,6 +2170,22 @@ Promise.all([loadGuides(),loadVenues()]).then(()=>{
   addEventListener('scroll',update,{passive:true});
   addEventListener('resize',update);
   update();
+})();
+</script>
+<script>
+/* Keyboard: everything you can tap (calendar days, event cards, list rows)
+   can also be reached with Tab and opened with Enter or Space. */
+(function(){
+  const SEL='.cal-cell:not(.other-month),.event-card,.ex-card,.day-event-row,.stage-ev-name,.tl-row,.day-guide-head';
+  const tag=el=>{if(!el.hasAttribute('tabindex')){el.setAttribute('tabindex','0');el.setAttribute('role','button');}};
+  const mark=root=>{if(root.matches&&root.matches(SEL))tag(root);if(root.querySelectorAll)root.querySelectorAll(SEL).forEach(tag);};
+  mark(document);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)mark(n);}))).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches(SEL)){e.preventDefault();e.target.click();}
+  });
+  /* the privacy and terms pages link here with ?report=1 to open the form */
+  if(new URLSearchParams(location.search).get('report'))setTimeout(()=>openReport(''),300);
 })();
 </script>
 </body>

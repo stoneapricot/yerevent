@@ -111,3 +111,15 @@ banner while any are upcoming, and a "❄ N ski events this day" line in the day
 popup. The resorts' Instagram accounts (@mylermountainresort,
 @tsaghkadzor_ropeway, @ropeway_tsaghkadzor) are Sources with the rule
 type `ski`, so everything they post lands in this category.
+
+## Privacy, cookies and terms
+
+- Google Analytics loads **only after "Accept"** on the cookie bar
+  (`consent.js`, choice in localStorage `yerevent_consent`; footer "Cookie
+  settings" asks again). Never add the gtag snippet straight into a page.
+- `privacy/` (privacy + cookies) and `terms/` are plain pages styled by
+  `legal.css`. If the site starts collecting something new, or loads a new
+  outside service, add it to `privacy/` and change its date.
+- Keep copy honest: no "every event", no reviews or ratings we didn't collect.
+- Keyboard: tappable divs get tabindex/role and open with Enter (script at the
+  end of `index.html`); give new icon-only buttons an `aria-label`.
