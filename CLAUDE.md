@@ -118,8 +118,10 @@ type `ski`, so everything they post lands in this category.
   (`consent.js`, choice in localStorage `yerevent_consent`; footer "Cookie
   settings" asks again). Never add the gtag snippet straight into a page.
 - `privacy/` (privacy + cookies) and `terms/` are plain pages styled by
-  `legal.css`. If the site starts collecting something new, or loads a new
-  outside service, add it to `privacy/` and change its date.
+  `legal.css`. Keep them short, bland, standard-template wording: no
+  explanations, no lists of every service, no friendly asides. If the site
+  starts collecting a new kind of data, add a line in that style and change
+  the date.
 - Keep copy honest: no "every event", no reviews or ratings we didn't collect.
 - Keyboard: tappable divs get tabindex/role and open with Enter (script at the
   end of `index.html`); give new icon-only buttons an `aria-label`.
