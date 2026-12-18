@@ -1,0 +1,29 @@
+name: Auto-approve events
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # every 10 minutes
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only report what would be published'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-approve
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish ski events and likely approvals
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: node scripts/auto-approve.js

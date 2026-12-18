@@ -112,6 +112,16 @@ popup. The resorts' Instagram accounts (@mylermountainresort,
 @tsaghkadzor_ropeway, @ropeway_tsaghkadzor) are Sources with the rule
 type `ski`, so everything they post lands in this category.
 
+## Auto-approve robot
+
+`scripts/auto-approve.js` runs every 10 minutes (`.github/workflows/auto-approve.yml`,
+admin password in the `ADMIN_PASSWORD` repo secret) and publishes from the
+Database without review: every upcoming `ski` event, and "likely yes" events,
+meaning complete events whose type and venue are nearly always approved
+(learned each run from events.json vs. Database events whose day passed
+unpublished). It skips anything already on the site at that place and day.
+Run it by hand with "dry run" from the Actions tab to see what it would do.
+
 ## Privacy, cookies and terms
 
 - Google Analytics loads **only after "Accept"** on the cookie bar
