@@ -135,3 +135,15 @@ Run it by hand with "dry run" from the Actions tab to see what it would do.
 - Keep copy honest: no "every event", no reviews or ratings we didn't collect.
 - Keyboard: tappable divs get tabindex/role and open with Enter (script at the
   end of `index.html`); give new icon-only buttons an `aria-label`.
+
+## Reading posts (backend, Apps Script)
+
+- `claudeExtract` uses the cheapest current model (`CLAUDE_MODEL`), low effort,
+  with the instructions cached. Keep it cheap: Anna pays per post.
+- Every answer is compared with the post by plain code (`ykUnsupported_`): a
+  date, time or price that isn't in the text is read once more; a price still
+  unconfirmed becomes "Check website", and an unconfirmed date or time gets the
+  flag `check: ...`. Flagged events are never published automatically.
+- No credits or Claude unreachable: posts stay `new` and are read later.
+- Sources in the group `regional` are paused. `scanRegional` reads their last
+  7 days, run by hand when Anna asks for it.

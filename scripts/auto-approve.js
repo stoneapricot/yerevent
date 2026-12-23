@@ -88,6 +88,8 @@ function learn(live, pending, today) {
 function decide(ev, model) {
   if (!filled(ev.name) || !ev.dateStr) return null;
   if (model.onSite(ev)) return null;
+  // a lineup, or a detail the reader couldn't confirm from the post: a person decides
+  if (filled(ev.flag)) return null;
   if (typeOf(ev.type) === 'ski') return 'ski season';
   const complete = ['time', 'place', 'city', 'type'].every(k => filled(ev[k]));
   if (!complete) return null;

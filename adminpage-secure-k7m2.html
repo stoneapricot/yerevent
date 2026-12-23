@@ -352,8 +352,8 @@ a{color:var(--gold);}
 const API_URL = 'https://script.google.com/macros/s/AKfycbyCsVTwsBMazq5vn5ZOzE4BEmW2QdiGbyjUtIXPgrmevkUGd-fN1etI2GHeGC0cf3UvsA/exec';
 const PW_KEY = 'yerevent_admin_pw';
 /* Bump both of these on every edit, so the page always says which version it is. */
-const APP_VERSION = 'v4.4';
-const APP_DATE = '11 Dec 2026';
+const APP_VERSION = 'v4.5';
+const APP_DATE = '23 Dec 2026';
 const TYPES = ['festival','concert','nightlife','social','dining','educational','art','exhibition','ski','film','sports','activities','expo','market'];
 const CITIES = ['Yerevan','Gyumri','Vanadzor','Meghri','Kapan','Near Yerevan','Other'];
 const TYPE_COLOR = {festival:'#ff6b6b',concert:'#75FF73',nightlife:'#f472b6',social:'#fb923c',dining:'#facc15',educational:'#60a5fa',art:'#a78bfa',exhibition:'#f5e6c8',ski:'#bae6fd',film:'#2dd4bf',sports:'#38bdf8',activities:'#d9f99d',expo:'#c084fc',market:'#fda4af'};
@@ -629,6 +629,7 @@ function cardHTML(ev, kind){
     (ev.price?`<span class="tag" style="color:#ff9966;background:#ff996622">${esc(ev.price)}</span>`:'')+
     linkTag(ev)+onSiteTag(ev,kind)+
     (kind!=='live'&&ev.added?`<span class="tag" style="color:#9fd8ff;background:#60a5fa1c;text-transform:none">🆕 added ${esc(ago(ev.added))}</span>`:'')+
+    (kind!=='live'&&/^check:/.test(ev.flag||'')?`<span class="tag" style="color:#ffb84d;background:#ffb84d22;text-transform:none">⚠ ${esc(ev.flag.replace(/^check:\s*/,'check the '))} — not confirmed by the post</span>`:'')+
     (kind!=='live'&&ev.flag==='lineup'?`<span class="tag" style="color:#60a5fa;background:#60a5fa22">📋 several events — check the pictures</span>`:'')+
     (kind!=='live'&&festName(ev)?`<span class="tag" style="color:#ff8a7a;background:#F04A5A22;text-transform:none">✦ ${esc(festName(ev))}</span>`:'');
   const meta=[fmtDate(ev.date)+(ev.until?' → until '+fmtUntil(ev.until):''), fmtTime(ev.time), ev.place?('📍 '+esc(ev.place)):''].filter(Boolean).join(' · ');
