@@ -434,6 +434,21 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
 #skiMap{height:320px;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;}
 .day-ski-link{background:linear-gradient(160deg,#F4EADF,#dbe8f4);}
 @media(max-width:768px){.ski-banner{padding:14px 16px;gap:12px;}.ski-flake{width:38px;height:38px;font-size:1.3rem;}#skiMap{height:260px;}}
+/* ── HOLIDAY SEASON: Christmas and New Year's, on the calendar and on their own page ── */
+.pill[data-type="christmas"]{--c:#86efac;--bg:rgba(134,239,172,0.13);--bd:rgba(134,239,172,0.3);}
+.pill[data-type="new year"]{--c:#fde68a;--bg:rgba(253,230,138,0.13);--bd:rgba(253,230,138,0.3);}
+.hol-banner{display:flex;align-items:center;gap:16px;width:100%;text-align:left;cursor:pointer;margin-bottom:16px;padding:20px 20px 16px;border-radius:var(--radius);border:1px solid rgba(253,230,138,0.35);font-family:'Outfit',sans-serif;background:linear-gradient(120deg,#123c2c 0%,#1d5a41 60%,#7A1E5C 130%);color:var(--cream);box-shadow:0 8px 30px rgba(0,0,0,0.3);transition:transform .15s;position:relative;overflow:hidden;}
+.hol-banner:hover{transform:translateY(-2px);}
+.hol-lights{position:absolute;left:0;right:0;top:0;height:12px;background:radial-gradient(circle at 12px 5px,#FFB15C 0 3px,transparent 4px),radial-gradient(circle at 36px 7px,#F04A5A 0 3px,transparent 4px),radial-gradient(circle at 60px 5px,#fde68a 0 3px,transparent 4px);background-size:72px 12px;}
+.hol-tree{flex-shrink:0;width:46px;height:46px;border-radius:50%;background:#fde68a;font-size:1.5rem;display:flex;align-items:center;justify-content:center;}
+.hol-banner .ex-banner-title{color:#fde68a;}
+.hol-banner .ex-banner-go{background:#fde68a;color:#1C0B12;}
+.ex-hero.hol-hero{background:linear-gradient(120deg,#123c2c 0%,#1d5a41 60%,#7A1E5C 130%);color:var(--cream);}
+.ex-hero.hol-hero .guide-hero-kicker,.ex-hero.hol-hero h2{color:#fde68a;}
+.hol-dot{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#1d5a41;font-size:0.8rem;display:inline-flex;align-items:center;justify-content:center;}
+.hol-dot.ny{background:#7A1E5C;}
+.day-ex-link.day-hol-link{background:linear-gradient(120deg,#123c2c,#1d5a41);color:var(--cream);}
+@media(max-width:768px){.hol-banner{padding:18px 16px 14px;gap:12px;}.hol-tree{width:38px;height:38px;font-size:1.2rem;}}
 /* ── ON VIEW: exhibitions in museums, galleries and pop-ups, one by one ──
    A gallery-wall look (cream, framed) so it reads apart from the sunset
    festival guides, in the same type and colours. */
@@ -586,6 +601,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
 <div class="wrapper">
   <div id="guideBanner"></div>
   <div id="exBanner"></div>
+  <div id="holBanner"></div>
   <div id="skiBanner"></div>
   <div class="filters-section">
     <div class="filters-row">
@@ -601,6 +617,8 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
           <button class="pill" data-group="type" data-type="educational" data-value="educational">📚 Educational</button>
           <button class="pill" data-group="type" data-type="art"         data-value="art">🎨 Art</button>
           <button class="pill" data-group="type" data-type="exhibition"  data-value="exhibition">🖼 Exhibition</button>
+          <button class="pill" data-group="type" data-type="christmas"   data-value="christmas">🎄 Christmas</button>
+          <button class="pill" data-group="type" data-type="new year"    data-value="new year">🎆 New Year's</button>
           <button class="pill" data-group="type" data-type="film"        data-value="film">🎬 Film</button>
           <button class="pill" data-group="type" data-type="sports"      data-value="sports">⚽ Sports</button>
           <button class="pill" data-group="type" data-type="activities"  data-value="activities">🏃 Activities</button>
@@ -641,6 +659,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
       <button class="view-tab active" id="tabCalendar" onclick="switchView('calendar')">📅 Calendar</button>
       <button class="view-tab" id="tabList" onclick="switchView('list')">☰ List</button>
       <button class="view-tab" id="tabEx" onclick="openExhibitions()">🖼 On view</button>
+      <button class="view-tab" id="tabHol" onclick="openHolidays()">🎄 Holidays</button>
       <button class="view-tab" id="tabSki" onclick="openSki()">❄ Ski</button>
       <a class="view-tab view-tab-link" id="tabHikes" href="https://stoneapricot.github.io/allhikes/" target="_blank" rel="noopener" title="Every group hike in Armenia, on our sister site AllHikes (in beta)">🥾 Hikes <span class="beta-pill">beta</span></a>
     </div>
@@ -720,6 +739,18 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
   </div>
 </div>
 
+<div class="overlay guide-overlay" id="holOverlay">
+  <div class="modal guide-modal" role="dialog" aria-label="Holiday season">
+    <div class="modal-header">
+      <div class="modal-header-left"><span class="modal-title">🎄 Holiday season</span></div>
+      <div class="modal-header-right">
+        <button class="btn-back" onclick="shareHolidays()">↗ Share</button>
+        <button class="modal-close" aria-label="Close" onclick="closeHolidays()">&times;</button>
+      </div>
+    </div>
+    <div class="guide-body" id="holBody"></div>
+  </div>
+</div>
 <div class="overlay guide-overlay" id="skiOverlay">
   <div class="modal guide-modal">
     <div class="modal-header">
@@ -802,7 +833,7 @@ const TYPE_STYLE={
   festival:{color:'#ff6b6b',bg:'rgba(255,107,107,0.15)'},concert:{color:'#75FF73',bg:'rgba(117,255,115,0.15)'},
   nightlife:{color:'#f472b6',bg:'rgba(244,114,182,0.15)'},social:{color:'#fb923c',bg:'rgba(251,146,60,0.15)'},
   dining:{color:'#facc15',bg:'rgba(250,204,21,0.15)'},educational:{color:'#60a5fa',bg:'rgba(96,165,250,0.15)'},
-  art:{color:'#a78bfa',bg:'rgba(167,139,250,0.15)'},exhibition:{color:'#f5e6c8',bg:'rgba(245,230,200,0.13)'},ski:{color:'#bae6fd',bg:'rgba(186,230,253,0.13)'},film:{color:'#2dd4bf',bg:'rgba(45,212,191,0.15)'},
+  art:{color:'#a78bfa',bg:'rgba(167,139,250,0.15)'},exhibition:{color:'#f5e6c8',bg:'rgba(245,230,200,0.13)'},ski:{color:'#bae6fd',bg:'rgba(186,230,253,0.13)'},christmas:{color:'#86efac',bg:'rgba(134,239,172,0.13)'},'new year':{color:'#fde68a',bg:'rgba(253,230,138,0.13)'},film:{color:'#2dd4bf',bg:'rgba(45,212,191,0.15)'},
   sports:{color:'#38bdf8',bg:'rgba(56,189,248,0.15)'},activities:{color:'#d9f99d',bg:'rgba(217,249,157,0.15)'},
   expo:{color:'#c084fc',bg:'rgba(192,132,252,0.15)'},market:{color:'#fda4af',bg:'rgba(253,164,175,0.15)'},
 };
@@ -818,7 +849,7 @@ function tagHTML(value,styleMap){
   if(!value)return'';
   const key=String(value).toLowerCase();
   const s=styleMap[key]||styleMap[value]||styleMap['_default']||{color:'#6b7280',bg:'rgba(107,114,128,0.15)'};
-  const display=String(value).charAt(0).toUpperCase()+String(value).slice(1);
+  const display=key==='new year'?"New Year's":String(value).charAt(0).toUpperCase()+String(value).slice(1);
   return`<span class="tag" style="color:${s.color};background:${s.bg};">${display}</span>`;
 }
 function toDateStr(d){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
@@ -894,6 +925,7 @@ function clearEventUrl(){
   /* closing an event opened from a guide lands back on the guide's address */
   if(openGuideSlug){try{history.pushState({g:openGuideSlug},'',guideUrl(openGuideSlug));}catch(_){}return;}
   if(exOpen){try{history.pushState({p:'exhibitions'},'',exUrl());}catch(_){}return;}
+  if(holOpen){try{history.pushState({p:'holidays'},'',holUrl());}catch(_){}return;}
   if(skiOpen){try{history.pushState({p:'ski'},'',skiUrl());}catch(_){}return;}
   try{if(location.search)history.pushState({},'',location.pathname);}catch(_){}
 }
@@ -920,6 +952,8 @@ window.addEventListener('popstate',()=>{
   else if(openGuideSlug)closeGuide(true);
   if(pg==='exhibitions'){if(!exOpen)openExhibitions(true);}
   else if(exOpen)closeExhibitions(true);
+  if(pg==='holidays'){if(!holOpen)openHolidays(true);}
+  else if(holOpen)closeHolidays(true);
   if(pg==='ski'){if(!skiOpen)openSki(true);}
   else if(skiOpen)closeSki(true);
 });
@@ -1034,7 +1068,7 @@ function applyFilters(){
   });
   const n=filteredEvents.length;
   document.getElementById('resultCount').textContent=`${n} event${n!==1?'s':''} found`;
-  renderCalendar();renderList();renderExBanner();renderSkiBanner();
+  renderCalendar();renderList();renderExBanner();renderHolBanner();renderSkiBanner();
   openPendingSlug();   /* someone arrived on a shared link */
 }
 
@@ -1260,6 +1294,13 @@ function openDayModal(dateStr){
     b.addEventListener('click',()=>{closeDayModal();openSki();});
     body.insertBefore(b,body.firstChild);
   }
+  const holDay=holidaysOn(dateStr);
+  if(holDay.length){
+    const b=document.createElement('button');b.className='day-ex-link day-hol-link';
+    b.innerHTML=`🎄 <b>${holDay.length} holiday event${holDay.length!==1?'s':''}</b> this day<span>See the season →</span>`;
+    b.addEventListener('click',()=>{closeDayModal();openHolidays();});
+    body.insertBefore(b,body.firstChild);
+  }
   const exDay=exhibitionsOn(dateStr);
   if(exDay.length){
     const b=document.createElement('button');b.className='day-ex-link';
@@ -1314,13 +1355,13 @@ function navigateDay(direction){
   if(d.getMonth()!==calMonth||d.getFullYear()!==calYear){calMonth=d.getMonth();calYear=d.getFullYear();renderCalendar();}
   openDayModal(newStr);
 }
-function backToDayModal(){closeDetail();if(!openGuideSlug&&!exOpen&&!skiOpen&&lastDayDateStr)openDayModal(lastDayDateStr);}
+function backToDayModal(){closeDetail();if(!openGuideSlug&&!exOpen&&!skiOpen&&!holOpen&&lastDayDateStr)openDayModal(lastDayDateStr);}
 
 function openDetail(ev,fromUrl){
   currentEvent=ev;const[y,m,d]=ev.date.split('-');
   if(!fromUrl)setUrlForEvent(ev);   /* the address bar now points at this event */
   let displayDate=ev.rawDate||`${MONTHS_LONG[parseInt(m)-1]} ${parseInt(d)}, ${y}`;
-  if(ev.type==='exhibition'&&ev.until&&ev.until>ev.date){const f=ds=>{const[a,b,c]=ds.split('-');return`${MONTHS_LONG[parseInt(b)-1]} ${parseInt(c)}, ${a}`;};displayDate=`${f(ev.span?ev.span.start:ev.date)} – ${f(ev.until)}`;}
+  if((ev.type==='exhibition'||isHoliday(ev))&&ev.until&&ev.until>ev.date){const f=ds=>{const[a,b,c]=ds.split('-');return`${MONTHS_LONG[parseInt(b)-1]} ${parseInt(c)}, ${a}`;};displayDate=`${f(ev.span?ev.span.start:ev.date)} – ${f(ev.until)}`;}
   const gmapsUrl=ev.location?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.location+(ev.city?', '+ev.city:'')+', Armenia')}`:'';
   const mapHTML=ev.location
     ?`<div class="detail-map-full" id="detailMapWrap" style="cursor:pointer;" title="Open in Google Maps">
@@ -2100,6 +2141,111 @@ function renderSkiMap(){
   if(pts.length>1)skiMap.fitBounds(pts,{padding:[40,40]});
 }
 
+/* ---------- Holiday season ----------
+   Events of type "christmas" and "new year". They stay on the calendar like
+   any other event and are also gathered here, in two parts. One that runs for
+   weeks (a market, a fair) keeps its last day in "until". */
+let holOpen=false,holFilter='all';
+const HOL_AHEAD_DAYS=60;
+function isHoliday(ev){return ev.type==='christmas'||ev.type==='new year';}
+function holUrl(){return location.origin+location.pathname+'?p=holidays';}
+function holidaysAll(){
+  const seen=new Set(),out=[];
+  allEvents.forEach(ev=>{
+    if(!isHoliday(ev))return;
+    const start=ev.span?ev.span.start:ev.date,end=ev.until&&ev.until>start?ev.until:(ev.span?ev.span.end:start);
+    const k=(ev.name+'|'+start).toLowerCase();if(seen.has(k))return;seen.add(k);
+    out.push({ev,start,end,venue:venueOf(ev)});
+  });
+  return out;
+}
+function holidaysNow(){
+  const today=toDateStr(new Date()),ahead=addDays(today,HOL_AHEAD_DAYS);
+  const from=x=>x.start<today?today:x.start;
+  return holidaysAll().filter(x=>x.end>=today&&x.start<=ahead)
+    .sort((a,b)=>from(a).localeCompare(from(b))||(startHour(a.ev)-startHour(b.ev))||a.ev.name.localeCompare(b.ev.name));
+}
+function holidaysOn(ds){return holidaysAll().filter(x=>x.start<=ds&&x.end>=ds);}
+function holFree(x){return accessOf({price:x.ev.price},{})==='free';}
+function holShown(x){
+  if(holFilter==='christmas'||holFilter==='new year')return x.ev.type===holFilter;
+  if(holFilter==='free')return holFree(x);
+  return true;
+}
+function renderHolBanner(){
+  const box=document.getElementById('holBanner'),tab=document.getElementById('tabHol');if(!box)return;
+  const list=holidaysNow();
+  if(tab)tab.style.display=list.length?'':'none';   /* out of season there is nothing to open */
+  if(!list.length){box.innerHTML='';return;}
+  const c=list.filter(x=>x.ev.type==='christmas').length,n=list.length-c;
+  box.innerHTML=`<button class="hol-banner" onclick="openHolidays()"><span class="hol-lights"></span><span class="hol-tree">🎄</span><div style="min-width:0;"><div class="ex-banner-when">Christmas &amp; New Year's</div><div class="ex-banner-title">Holiday season</div><div class="ex-banner-sub">${[c?`${c} for Christmas`:'',n?`${n} for New Year's`:''].filter(Boolean).join(' · ')}</div></div><span class="ex-banner-go">See them →</span></button>`;
+}
+function openHolidays(fromUrl){
+  holOpen=true;holFilter='all';
+  if(!fromUrl){try{history.pushState({p:'holidays'},'',holUrl());}catch(_){}}
+  renderHolidays();
+  document.getElementById('holOverlay').classList.add('open');
+  document.getElementById('holBody').scrollTop=0;
+}
+function closeHolidays(fromUrl){
+  if(!holOpen)return;
+  holOpen=false;
+  document.getElementById('holOverlay').classList.remove('open');
+  if(!fromUrl){try{history.pushState({},'',location.pathname);}catch(_){}}
+}
+function shareHolidays(){
+  const url=holUrl(),text="Christmas and New Year's events in Armenia";
+  if(navigator.share){navigator.share({title:'Holiday season · yer.event',text,url}).catch(()=>{});return;}
+  const done=()=>toast('Link copied — paste it anywhere');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(()=>fallbackCopy(url,done));
+  else fallbackCopy(url,done);
+}
+function renderHolidays(){
+  const list=holidaysNow();window._holList=list;
+  const c=list.filter(x=>x.ev.type==='christmas').length,n=list.length-c,f=list.filter(holFree).length;
+  document.getElementById('holBody').innerHTML=`
+    <div class="ex-hero hol-hero"><span class="hol-lights"></span>
+      <div class="guide-inner" style="padding:0;position:relative;">
+        <div class="guide-hero-kicker">Christmas &amp; New Year's</div>
+        <h2>Holiday season</h2>
+        <p>Markets, concerts and parties. Armenia celebrates New Year's on December 31 and Christmas on January 6, and plenty happens on December 25 too.</p>
+        <div class="guide-stats">${[c?`${c} for Christmas`:'',n?`${n} for New Year's`:'',f?`${f} free`:''].filter(Boolean).map(s=>`<span class="guide-stat">${esc(s)}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="guide-inner">
+      ${list.length?`<div class="guide-filter ex-filter" id="holFilter">
+        <button data-f="all" class="active">Everything</button>
+        ${c?`<button data-f="christmas">🎄 Christmas (${c})</button>`:''}
+        ${n?`<button data-f="new year">🎆 New Year's (${n})</button>`:''}
+        ${f?`<button data-f="free">Free (${f})</button>`:''}
+      </div>`:''}
+      <div id="holSections"></div>
+      <div class="guide-foot">Places fill up on New Year's Eve, so check with the venue before you go. Know an event we're missing? <a href="https://ig.me/m/yer.event" target="_blank" rel="noopener">Tell us</a>.</div>
+    </div>`;
+  const filt=document.getElementById('holFilter');
+  if(filt)filt.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    holFilter=b.dataset.f;filt.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderHolSections();
+  });
+  renderHolSections();
+}
+function holCardHTML(x,i){
+  const v=x.venue,ny=x.ev.type==='new year',t=toDateStr(new Date());
+  const st=x.start<t&&x.end>x.start?{cls:'on',txt:'Until '+shortDate(x.end)}:skiWhen(x);
+  const where=v?`<b>${esc(v.kind)}</b>${esc(v.name)}`:esc(x.ev.location||'Place to be announced');
+  const when=(x.start===x.end?shortDate(x.start):`${shortDate(x.start)} – ${shortDate(x.end)}`)+(x.ev.time?' · '+x.ev.time:'');
+  const blurb=String(x.ev.description||'').replace(/\s+/g,' ').trim().slice(0,200);
+  return `<div class="ex-card" data-i="${i}"><div class="ex-card-top"><span class="hol-dot${ny?' ny':''}">${ny?'🎆':'🎄'}</span><div class="ex-venue">${where}</div><span class="ex-badge ${st.cls}">${esc(st.txt)}</span></div><div class="ex-title">${esc(x.ev.name)}</div><div class="ex-dates">${esc(when)}${holFree(x)?' <span class="acc-badge free">Free</span>':(x.ev.price&&x.ev.price!=='Check website'?' <span class="acc-badge ticket">'+esc(x.ev.price)+'</span>':'')}</div>${blurb?`<div class="ex-blurb">${esc(blurb)}</div>`:''}</div>`;
+}
+function renderHolSections(){
+  const list=window._holList||[],box=document.getElementById('holSections');if(!box)return;
+  const shown=list.map((x,i)=>({x,i})).filter(o=>holShown(o.x));
+  if(!shown.length){box.innerHTML=`<div class="ex-empty" style="margin-top:20px;">${list.length?'Nothing for that right now.':'No holiday events listed right now. They come back in December.'}</div>`;return;}
+  box.innerHTML=[['christmas','🎄 Christmas'],['new year',"🎆 New Year's"]].map(([t,title])=>{
+    const items=shown.filter(o=>o.x.ev.type===t);
+    return items.length?`<div class="guide-h"><span>${title}</span></div><div class="ex-list">${items.map(o=>holCardHTML(o.x,o.i)).join('')}</div>`:'';}).join('');
+  box.querySelectorAll('.ex-card').forEach(c=>c.addEventListener('click',()=>openExDetail(list[+c.dataset.i].ev)));
+}
+
 function renderList(){
   const section=document.getElementById('listSection');
   if(!filteredEvents.length){section.innerHTML=`<div class="state-box"><span class="icon">🔍</span><h3>No events found</h3><p>Try adjusting your filters.</p></div>`;return;}
@@ -2144,8 +2290,10 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
   if(document.getElementById('detailOverlay').classList.contains('open')){closeDetail();return;}
   if(openGuideSlug){closeGuide();return;}
   if(exOpen){closeExhibitions();return;}
+  if(holOpen){closeHolidays();return;}
   if(skiOpen){closeSki();return;}
   closeDayModal();});
+document.getElementById('holOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeHolidays();});
 document.getElementById('skiOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeSki();});
 document.getElementById('exOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeExhibitions();});
 
@@ -2158,6 +2306,7 @@ Promise.all([loadGuides(),loadVenues()]).then(()=>{
   /* yerevent.club/exhibitions lands here; the page needs the events first */
   const pg=new URLSearchParams(location.search).get('p');
   if(pg==='exhibitions')openExhibitions(true);
+  if(pg==='holidays')openHolidays(true);
   if(pg==='ski')openSki(true);
 }));
 </script>

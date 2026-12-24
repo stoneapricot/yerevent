@@ -112,15 +112,34 @@ popup. The resorts' Instagram accounts (@mylermountainresort,
 @tsaghkadzor_ropeway, @ropeway_tsaghkadzor) are Sources with the rule
 type `ski`, so everything they post lands in this category.
 
-## Auto-approve robot
+## Holiday season page
 
-`scripts/auto-approve.js` runs every 10 minutes (`.github/workflows/auto-approve.yml`,
-admin password in the `ADMIN_PASSWORD` repo secret) and publishes from the
-Database without review: every upcoming `ski` event, and "likely yes" events,
-meaning complete events whose type and venue are nearly always approved
-(learned each run from events.json vs. Database events whose day passed
-unpublished). It skips anything already on the site at that place and day.
-Run it by hand with "dry run" from the Actions tab to see what it would do.
+Events of type `christmas` and `new year` stay **on the calendar** and are also
+gathered on `?p=holidays` (redirect folder `holidays/`), split into Christmas
+and New Year's. A market or fair keeps its last day in `until`. The banner, the
+"Holidays" tab and the "🎄 N holiday events this day" line in the day popup
+show only while there is something coming up. Look: fir green with gold and a
+string of lights (classes `hol-*`).
+
+## The vetting agent (backend, Apps Script, "auto tools.gs")
+
+`vetRun` runs around 10:00, 14:00 and 18:00 and publishes from the Database without
+Anna. `/agent off` and `/agent on` in Telegram stop and start it.
+
+- It learns from the last three months: what Anna published against what she
+  let pass, per venue and per type, plus examples of both in the prompt.
+- Every new waiting event is scored once from 0 to 10 (tab `Picks`). Published:
+  score 6+ (5+ for the holidays, 7+ when more than four weeks away), trusted sources from 4, up to
+  4 events on a weekday and 7 on Friday/Saturday, more on the holidays.
+- **No empty days:** for the next four weeks a day with nothing on it gets its
+  best event, if one scores at least 3.
+- **English only for events built on words** (stand-up, talks, films, plays,
+  quizzes, clubs): others are never published by the agent and carry the flag
+  `language: ...`. Music, parties, exhibitions, markets and sport are fine.
+- Weekly line-up posts are split into separate events first.
+- An event Anna deletes is never added again. Rows flagged `check`, `language`
+  or `lineup`, and saved ones, are left for her.
+- It replaced the GitHub "auto-approve" robot.
 
 ## Privacy, cookies and terms
 
