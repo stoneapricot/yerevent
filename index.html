@@ -861,7 +861,7 @@ function parseSheetDate(raw){
   if(dm){let[_,d,m,y]=dm;if(y.length===2)y='20'+y;return`${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;}
   const sm=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
   if(sm){let[_,d,m,y]=sm;if(y.length===2)y='20'+y;return`${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;}
-  const cleaned=s.replace(/[–—]\d+/,'');const d=new Date(cleaned);if(!isNaN(d))return toDateStr(d);return'';
+  const cleaned=s.replace(/(\d)\s*[-–—]\s*(?:[A-Za-z]+\s+)?\d{1,2}(?!\d)/,'$1');/* a range starts on its first day */const d=new Date(cleaned);if(!isNaN(d))return toDateStr(d);return'';
 }
 function parseSheetTime(raw){
   if(raw==null)return'';let s=String(raw).trim();if(!s)return'';
