@@ -66,11 +66,15 @@ until it ends ("Coming up" / "Happening now"), with "Open the guide →".
   rule and a count pill, also sorted by start time.
 
 **Picture for the chat:** a button at the top of the day popup draws the day's
-events as a PNG in the browser (`drawDayPicture`, canvas, no library):
-"Where are we going tonight?" (or "on Saturday?") over a sunset with mountains,
-then numbered cream cards in the popup's order. A bundle is one card. The
-visitor can untick events; unknown prices are left out. Phones get Share,
-other browsers Save.
+events as a PNG in the browser (canvas, no library): "Where are we going
+tonight?" (or "on Saturday?"), then the events numbered in the popup's order. A
+bundle is one line. The visitor picks one of four looks (`PIC_DRAW`: City night,
+Gold, Colours, Receipt; City night comes first) and can untick events; unknown
+prices are left out. Phones get Share, other browsers Save. Every look shows the
+type as a tag (no emojis), the logo, `yerevent.club` and @yer.event with the
+Instagram icon. Anna's own flat Canva style: Jost, Anton or DM Mono, brand
+colours, no gradients or drawn scenery. Images: `picture-logo.png` (cut-out,
+tinted in code), `picture-night.jpg` (header of City night).
 
 **Bundle page (`?g=slug`):** sunset hero with mountain silhouette, stat
 pills, a "Free only" filter when free and paid events are mixed (green = free,

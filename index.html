@@ -7,7 +7,7 @@
 <title> yerevent </title>
 <!-- Google Analytics loads only after the visitor accepts it on the cookie bar -->
 <script src="consent.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:ital,wght@1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:ital,wght@1,600&family=Outfit:wght@300;400;500;600&family=Jost:wght@300;400;500;600&family=Anton&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -242,6 +242,10 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 .pic-overlay.open{display:flex;}
 .pic-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:100%;max-width:460px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;}
 .pic-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:600;color:var(--gold);flex-shrink:0;}
+.pic-looks{display:flex;gap:6px;padding:0 16px 12px;flex-shrink:0;}
+.pic-looks button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-family:'Outfit',sans-serif;font-size:0.74rem;cursor:pointer;white-space:nowrap;}
+.pic-looks button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);}
+.pic-looks i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(252,204,132,0.35);}
 .pic-scroll{overflow-y:auto;flex:1;min-height:0;padding:0 16px 12px;}
 .pic-scroll img{display:block;margin:0 auto;max-width:100%;max-height:52vh;border-radius:10px;}
 .pic-hint{font-size:0.8rem;color:var(--text-muted);margin:12px 0 4px;line-height:1.45;}
@@ -734,6 +738,7 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
 <div class="pic-overlay" id="picOverlay" role="dialog" aria-modal="true" aria-label="Picture for the chat">
   <div class="pic-box">
     <div class="pic-head"><span>Picture for the chat</span><button class="day-popup-close" id="picClose" onclick="closeDayPicture()">✕ Close</button></div>
+    <div class="pic-looks" id="picLooks" role="group" aria-label="Choose a look"></div>
     <div class="pic-scroll">
       <img id="picImg" alt="Preview of the picture">
       <p class="pic-hint" id="picHint"></p>
@@ -1382,17 +1387,25 @@ function openDayModal(dateStr){
    Drawn on a canvas in the visitor's browser: a poster listing the day's
    events, numbered so friends can answer with a number. A bundle is one line. */
 let dayPicEvs=[],picItems=[],picFile=null,picUrl='',picRun=0;
-const PIC_ICON={festival:'🎪',concert:'🎵',nightlife:'🪩',social:'💬',dining:'🍷',educational:'📚',art:'🎨',exhibition:'🖼️',film:'🎬',sports:'🏃',activities:'🧩',expo:'🏛️',market:'🛍️',christmas:'🎄','new year':'🎆'};
+const PIC_STYLES=[['night','City night','#2D1018'],['gold','Gold','#FCCC84'],['blocks','Colours','#FFACC0'],['receipt','Receipt','#FBF6EE']];
+let picStyle='night';   /* the last look picked, kept while the page is open */
 function openDayPicture(){
   picItems=[];
   dayPicEvs.forEach(ev=>{
     if(!ev.guide){
-      picItems.push({name:ev.name,time:ev.time||'Time TBA',place:ev.location,price:ev.price==='Check website'?'':ev.price,icon:PIC_ICON[ev.type]||'✨',on:true});
+      picItems.push({name:ev.name,time:ev.time||'Time TBA',place:ev.location,price:ev.price==='Check website'?'':ev.price,type:ev.type,on:true});
       return;
     }
     let it=picItems.find(x=>x.guide===ev.guide);
-    if(!it){const g=guideBySlug(ev.guide);it={guide:ev.guide,name:'✦ '+(g?g.title:'Festival'),place:g?g.subtitle||'':'',price:'',icon:'🎪',k:0,on:true};picItems.push(it);}
+    if(!it){const g=guideBySlug(ev.guide);it={guide:ev.guide,name:'✦ '+(g?g.title:'Festival'),place:g?g.subtitle||'':'',price:'',type:'festival',k:0,on:true};picItems.push(it);}
     it.k++;it.time=`${it.k} event${it.k!==1?'s':''}`;
+  });
+  const looks=document.getElementById('picLooks');looks.innerHTML='';
+  PIC_STYLES.forEach(([id,label,colour])=>{
+    const b=document.createElement('button');b.innerHTML=`<i style="background:${colour}"></i>${label}`;
+    b.setAttribute('aria-pressed',id===picStyle);
+    b.addEventListener('click',()=>{picStyle=id;[...looks.children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderDayPicture();});
+    looks.appendChild(b);
   });
   const list=document.getElementById('picList');list.innerHTML='';
   if(picItems.length>1)picItems.forEach(it=>{
@@ -1422,7 +1435,7 @@ async function renderDayPicture(){
   hint.textContent=picItems.length>8?'A busy day. Untick what you are not considering to keep the picture short.':picItems.length>1?'Untick anything you want to leave out.':'';
   let blob=null;
   try{
-    const canvas=await drawDayPicture(items,lastDayDateStr);
+    const canvas=await drawDayPicture(items,lastDayDateStr,picStyle);
     blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
   }catch(e){console.error(e);}
   if(run!==picRun)return;   /* another tick, or closed, while drawing */
@@ -1448,7 +1461,7 @@ function shareDayPicture(){
 function picWrap(c,text,w,max){
   const lines=[];let line='';
   const cut=t=>{const a=Array.from(t);while(a.length&&c.measureText(a.join('')+'…').width>w)a.pop();return a.join('').trimEnd()+'…';};
-  const words=String(text||'').trim().split(/\s+/);
+  const words=String(text||'').trim().split(/[ \t\n]+/);   /* a no-break space keeps "3000 AMD" together */
   for(const word of words){
     const next=line?line+' '+word:word;
     if(!line||c.measureText(next).width<=w)line=next;
@@ -1459,67 +1472,182 @@ function picWrap(c,text,w,max){
   if(lines.length>max)out[max-1]=cut(out[max-1]+' '+lines[max]);
   return out.map(l=>c.measureText(l).width>w?cut(l):l);
 }
-async function drawDayPicture(items,ds){
-  const W=1080,P=56,INK='#1C0B12',F={title:"900 112px 'Playfair Display',serif",date:"600 42px Outfit,sans-serif",time:"600 34px Outfit,sans-serif",name:"600 43px Outfit,sans-serif",guide:"italic 600 56px 'Cormorant Garamond',serif",meta:"400 33px Outfit,sans-serif",num:"600 42px Outfit,sans-serif"};
-  /* a canvas doesn't wait for web fonts by itself; give up after 3 s on a bad connection */
-  if(document.fonts)await Promise.race([Promise.all(Object.values(F).map(f=>document.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,3000))]);
-  const cv=document.createElement('canvas');cv.width=W;cv.height=10;
-  let c=cv.getContext('2d');
-  const TX=P+124,TW=W-P-TX-104,HEAD=560,GAP=16;
-  const rows=items.map(it=>{
-    c.font=it.guide?F.guide:F.name;const name=picWrap(c,it.name,TW,2);
-    c.font=F.meta;const place=it.place?picWrap(c,it.place,TW,1)[0]:'';
-    return{it,name,place,h:24+44+name.length*52+(place?46:0)+20};
-  });
-  const H=HEAD+rows.reduce((t,r)=>t+r.h+GAP,0)+116;
-  cv.height=H;c=cv.getContext('2d');c.textBaseline='alphabetic';
-  /* sunset sky, mountains, and the dark ground the list stands on */
-  c.fillStyle='#2b101a';c.fillRect(0,0,W,H);
-  const g=c.createLinearGradient(0,0,W*0.12,HEAD);
-  g.addColorStop(0,'#FFB15C');g.addColorStop(0.7,'#F04A5A');g.addColorStop(1,'#7A1E5C');
-  c.fillStyle=g;c.fillRect(0,0,W,HEAD+20);
-  const poly=(col,pts)=>{c.fillStyle=col;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();};
-  const B=HEAD+21;
-  poly('rgba(122,30,92,0.75)',[[0,B],[0,500],[150,440],[280,500],[420,430],[560,505],[W,470],[W,B]]);
-  poly('#2b101a',[[0,B],[0,540],[330,520],[560,545],[700,440],[748,470],[860,372],[W,505],[W,B]]);
-  poly('#F4EADF',[[812,414],[860,372],[908,418],[884,408],[862,428],[840,406]]);
-  /* heading */
-  const today=ds===toDateStr(new Date()),d=new Date(ds+'T12:00:00');
-  c.fillStyle=INK;c.font=F.title;
-  c.fillText('Where are we',P,160);
-  const l2=today?'going tonight?':`going on ${d.toLocaleDateString('en-GB',{weekday:'long'})}?`;
-  const tw=c.measureText(l2).width;
-  if(tw>W-2*P)c.font=F.title.replace('112',Math.floor(112*(W-2*P)/tw));
-  c.fillText(l2,P,284);
-  c.font=F.date;c.fillText(dayLabel(ds,true),P+4,366);
-  /* the events */
-  let y=HEAD;
-  rows.forEach((r,i)=>{
-    c.fillStyle='#F4EADF';c.beginPath();
-    if(c.roundRect)c.roundRect(P,y,W-2*P,r.h,26);else c.rect(P,y,W-2*P,r.h);
-    c.fill();
-    const cy=y+r.h/2,sg=c.createLinearGradient(P+24,cy-38,P+100,cy+38);
-    sg.addColorStop(0,'#FFB15C');sg.addColorStop(1,'#F04A5A');
-    c.fillStyle=sg;c.beginPath();c.arc(P+64,cy,38,0,7);c.fill();
-    c.textAlign='center';c.fillStyle=INK;c.font=F.num;c.fillText(i+1,P+64,cy+15);
-    c.font='54px sans-serif';c.fillText(r.it.icon,W-P-58,cy+19);
-    c.textAlign='left';
-    let ty=y+24+30;
-    c.fillStyle='#7A1E5C';c.font=F.time;c.fillText(r.it.time,TX,ty);
-    if(r.it.price){
-      const x=TX+c.measureText(r.it.time+'  ·  ').width;
-      c.fillText('·',TX+c.measureText(r.it.time+'  ').width,ty);
-      c.fillStyle=r.it.price==='Free'?'#17703a':'#5a3a48';c.fillText(r.it.price,x,ty);
+const picImgs={};
+function picLoad(src){
+  return picImgs[src]||(picImgs[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{delete picImgs[src];r(null);};i.src=src;}));
+}
+function picRound(c,x,y,w,h,r){
+  c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
+}
+/* draws lines of text from the top edge y down; returns where the next thing starts */
+function picText(c,lines,x,y,size,lh){lines.forEach((l,i)=>c.fillText(l,x,y+size*0.82+i*lh));return y+lines.length*lh;}
+/* the biggest title that fits in `max` lines */
+function picTitle(c,text,font,size,w,max){
+  for(;;size-=4){
+    c.font=font.replace('$',size);const lines=picWrap(c,text,w,99);
+    if(size<60||(lines.length<=max&&!lines.some(l=>l.endsWith('…'))))return{lines,size};
+  }
+}
+function picTagName(type){return type==='new year'?"New Year's":type?type.charAt(0).toUpperCase()+type.slice(1):'Event';}
+/* a tag pill; measures only when x is null */
+function picTag(c,type,x,y,o){
+  c.font=`500 ${o.size}px ${o.font}`;
+  const label=picTagName(type),w=c.measureText(label).width+40,h=o.size+19;
+  if(x!=null){
+    if(o.right)x-=w;
+    picRound(c,x,y,w,h,h/2);
+    if(o.line){c.strokeStyle=o.ink;c.lineWidth=2.5;c.stroke();}else{c.fillStyle=o.bg;c.fill();}
+    c.fillStyle=o.ink;c.fillText(label,x+20,y+h/2+o.size*0.34);
+  }
+  return w;
+}
+/* our Instagram name with the camera icon, left edge at x */
+function picInsta(c,x,base,size,ink){
+  const s=size*0.92,y=base-size*0.78;
+  c.strokeStyle=c.fillStyle=ink;c.lineWidth=size*0.085;
+  picRound(c,x,y,s,s,s*0.27);c.stroke();
+  c.beginPath();c.arc(x+s/2,y+s/2,s*0.22,0,7);c.stroke();
+  c.beginPath();c.arc(x+s*0.76,y+s*0.24,s*0.06,0,7);c.fill();
+  c.fillText('@yer.event',x+s+size*0.32,base);
+}
+function picInstaWidth(c,size){return size*1.24+c.measureText('@yer.event').width;}
+function picLogo(c,img,x,y,w,ink){
+  if(!img)return;
+  const t=document.createElement('canvas');t.width=img.width;t.height=img.height;
+  const k=t.getContext('2d');k.drawImage(img,0,0);k.globalCompositeOperation='source-in';k.fillStyle=ink;k.fillRect(0,0,t.width,t.height);
+  c.drawImage(t,x,y,w,w*img.height/img.width);
+}
+/* logo on the left, address and Instagram on the right */
+function picFooter(c,a,P,y,ink){
+  picLogo(c,a.logo,P,y+14,300,ink);
+  c.font='400 36px Jost,sans-serif';c.fillStyle=ink;
+  c.textAlign='right';c.fillText('yerevent.club',1080-P,y+34);c.textAlign='left';
+  picInsta(c,1080-P-picInstaWidth(c,36),y+86,36,ink);
+}
+/* Each look draws from the top down and returns the height it needs. It runs
+   twice: first with H=0 to measure, then on a canvas of that height. */
+const PIC_DRAW={
+  night(c,H,a){
+    const P=48,J='Jost,sans-serif',HEAD=430;
+    c.fillStyle='#2D1018';c.fillRect(0,0,1080,H);
+    if(a.night){
+      c.drawImage(a.night,0,0,1080,1080*a.night.height/a.night.width);
+      const g=c.createLinearGradient(0,0,0,HEAD);
+      g.addColorStop(0,'rgba(45,16,24,0.1)');g.addColorStop(0.6,'rgba(45,16,24,0.25)');g.addColorStop(1,'#2D1018');
+      c.fillStyle=g;c.fillRect(0,0,1080,HEAD);c.fillStyle='#2D1018';c.fillRect(0,HEAD,1080,60);
     }
-    ty+=50;
-    c.fillStyle=INK;c.font=r.it.guide?F.guide:F.name;
-    r.name.forEach(l=>{c.fillText(l,TX,ty);ty+=52;});
-    ty-=4;c.font=F.meta;c.fillStyle='#5a3a48';
-    if(r.place)c.fillText(r.place,TX,ty);
-    y+=r.h+GAP;
-  });
-  c.fillStyle='#fccc84';c.font=F.meta;c.fillText(rows.length>1?'Pick a number':'Who’s in?',P+4,H-50);
-  c.textAlign='right';c.font=F.time;c.fillText('yerevent.club',W-P-4,H-50);
+    const t=picTitle(c,a.title,'300 $px '+J,124,790,2);   /* stops short of the TV tower */
+    c.fillStyle='#FFE9C9';let y=picText(c,t.lines,P,54,t.size,t.size);
+    c.fillStyle='#FCCC84';c.font='400 44px '+J;y=picText(c,[a.date],P+4,y+22,44,44)+38;
+    a.items.forEach((it,i)=>{
+      const col=(TYPE_STYLE[it.type]||{color:'#FCCC84'}).color,tag={size:27,font:J,ink:col,bg:col+'26',right:true};
+      const x=P+98,tw=picTag(c,it.type,null,0,tag);
+      c.font='500 43px '+J;const name=picWrap(c,it.name,1080-P-28-tw-24-x,3);
+      c.font='400 34px '+J;const meta=picWrap(c,[it.time,it.place,it.price].filter(Boolean).join(', '),1080-P-28-x,2);
+      const h=22+name.length*49+6+meta.length*42+18;
+      c.fillStyle='#3A1822';picRound(c,P,y,1080-2*P,h,12);c.fill();
+      c.fillStyle='#FFACC0';c.font='400 43px '+J;picText(c,[i+1],P+30,y+22,43,49);
+      c.fillStyle='#FFF1E0';c.font='500 43px '+J;const m=picText(c,name,x,y+22,43,49);
+      c.fillStyle='#FCCC84';c.font='400 34px '+J;picText(c,meta,x,m+6,34,42);
+      picTag(c,it.type,1080-P-28,y+20,tag);
+      y+=h+12;
+    });
+    picFooter(c,a,P+4,y+34,'#FCCC84');
+    return y+34+140;
+  },
+  gold(c,H,a){
+    const P=64,INK='#5A0A12',J='Jost,sans-serif',R=1080-P;
+    c.fillStyle='#FCCC84';c.fillRect(0,0,1080,H);
+    const t=picTitle(c,a.title.toUpperCase(),'400 $px '+J,124,R-P,3);
+    c.fillStyle=INK;let y=picText(c,t.lines,P,74,t.size,t.size);
+    c.font='400 44px '+J;y=picText(c,[a.date],P,y+22,44,44)+36;
+    const tag={size:27,font:J,ink:'#FCCC84',bg:INK,right:true};
+    a.items.forEach((it,i)=>{
+      c.fillStyle=INK;c.fillRect(P,y,R-P,3);
+      const x=P+216,tw=picTag(c,it.type,null,0,tag);
+      c.fillStyle=INK;c.font='400 38px '+J;const l=picText(c,picWrap(c,it.time.replace('Time ',''),200,3),P,y+26,38,46);
+      c.font='500 43px '+J;const m=picText(c,picWrap(c,`${i+1}.\u00a0${it.name}`,R-tw-20-x,3),x,y+24,43,48);
+      c.font='400 33px '+J;const b=picText(c,picWrap(c,[it.place,it.price].filter(Boolean).join(', '),R-x,2),x,m+5,33,42);
+      picTag(c,it.type,R,y+26,tag);
+      y=Math.max(l,b)+20;
+    });
+    c.fillStyle=INK;c.fillRect(P,y,R-P,3);
+    picFooter(c,a,P,y+42,INK);
+    return y+42+146;
+  },
+  blocks(c,H,a){
+    const P=56,INK='#2D1018',J='Jost,sans-serif',LOOK=[['#C9526C','#FFF6EA'],['#FCCC84',INK],[INK,'#FCCC84'],['#FFACC0',INK]];
+    c.fillStyle='#FFACC0';c.fillRect(0,0,1080,H);
+    const t=picTitle(c,a.title.toUpperCase(),'400 $px Anton,Impact,sans-serif',200,1080-2*P,3);
+    c.fillStyle=INK;let y=picText(c,t.lines,P,74,t.size*1.06,t.size*1.04);
+    c.font='500 44px '+J;y=picText(c,[a.date],P,y+18,44,44)+48;
+    a.items.forEach((it,i)=>{
+      const[bg,ink]=LOOK[i%4],x=P+104,tag={size:27,font:J,ink,line:true};
+      c.font='600 45px '+J;const name=picWrap(c,it.name,1080-P-x,3);
+      const tw=picTag(c,it.type,null,0,tag);
+      c.font='400 33px '+J;const meta=picWrap(c,[it.time,it.place,it.price].filter(Boolean).join(', '),1080-P-x,2);
+      const last=c.measureText(meta[meta.length-1]).width,same=x+last+18+tw<=1080-P;
+      const h=24+name.length*50+8+meta.length*46+(same?0:54)+22;
+      c.fillStyle=bg;c.fillRect(0,y,1080,h+1);
+      c.fillStyle=ink;c.font='400 82px Anton,Impact,sans-serif';c.fillText(i+1,P,y+h/2+36);
+      c.font='600 45px '+J;let m=picText(c,name,x,y+24,45,50)+8;
+      c.font='400 33px '+J;m=picText(c,meta,x,m+5,33,46);
+      picTag(c,it.type,same?x+last+18:x,same?m-52:m,tag);
+      y+=h;
+    });
+    c.fillStyle=INK;c.fillRect(0,y,1080,H-y);
+    if(a.items.length%4===3){c.fillStyle='#FFACC0';c.fillRect(0,y,1080,4);}
+    picFooter(c,a,P,y+44,'#FFACC0');
+    return y+44+150;
+  },
+  receipt(c,H,a){
+    const E=80,P=136,R=1080-P,INK='#1D1114',M="'DM Mono',monospace",Z=24;
+    c.fillStyle='#C9526C';c.fillRect(0,0,1080,H);
+    /* paper with a torn edge */
+    c.fillStyle='#FBF6EE';c.beginPath();c.moveTo(E,64);c.lineTo(1080-E,64);c.lineTo(1080-E,H-64-Z);
+    const n=Math.round((1080-2*E)/(2*Z)),s=(1080-2*E)/n;
+    for(let i=0;i<n;i++){c.lineTo(1080-E-(i+0.5)*s,H-64);c.lineTo(1080-E-(i+1)*s,H-64-Z);}
+    c.closePath();c.fill();
+    const dash=(y,w,al)=>{c.save();c.globalAlpha=al;c.strokeStyle=INK;c.lineWidth=w;c.setLineDash([12,8]);c.beginPath();c.moveTo(P,y);c.lineTo(R,y);c.stroke();c.restore();};
+    picLogo(c,a.logo,330,132,420,INK);
+    const t=picTitle(c,a.title.toUpperCase(),'500 $px '+M,64,R-P,2);
+    c.fillStyle=INK;c.textAlign='center';let y=picText(c,t.lines,540,278,t.size,t.size*1.15);
+    c.font='400 34px '+M;y=picText(c,[a.date],540,y+18,34,34)+36;c.textAlign='left';
+    dash(y,4,1);
+    const tag={size:25,font:M,ink:'#FBF6EE',bg:INK,right:true};
+    a.items.forEach((it,i)=>{
+      c.fillStyle=INK;c.font='500 35px '+M;
+      const time=it.time.replace('Time ',''),w=c.measureText(time).width;
+      c.fillText(time,R-w,y+26+29);
+      const m=picText(c,picWrap(c,`${i+1}.\u00a0${it.name}`,R-P-w-26,4),P,y+26,35,43);
+      const tw=picTag(c,it.type,null,0,tag);
+      c.font='400 29px '+M;const b=picText(c,picWrap(c,[it.place,it.price].filter(Boolean).join(', '),R-P-tw-22,3),P,m+12,29,38);
+      picTag(c,it.type,R,m+6,tag);
+      y=Math.max(b,m+52)+20;
+      if(i<a.items.length-1)dash(y,2,0.45);
+    });
+    dash(y,4,1);
+    c.fillStyle=INK;c.font='400 34px '+M;c.textAlign='center';c.fillText('yerevent.club',540,y+74);c.textAlign='left';
+    picInsta(c,540-picInstaWidth(c,34)/2,y+130,34,INK);
+    return y+130+72+Z+64;
+  }
+};
+async function drawDayPicture(items,ds,style){
+  const d=new Date(ds+'T12:00:00'),nb=s=>String(s||'').replace(/(\d) (AM|PM|AMD)\b/g,'$1\u00a0$2');
+  const a={
+    title:ds===toDateStr(new Date())?'Where are we going tonight?':`Where are we going on ${d.toLocaleDateString('en-GB',{weekday:'long'})}?`,
+    date:dayLabel(ds,true),
+    items:items.map(x=>({...x,time:nb(x.time),price:nb(x.price)}))
+  };
+  /* a canvas doesn't wait for web fonts by itself; give up after 3 s on a bad connection */
+  const text=a.title+a.date+items.map(x=>x.name+x.place).join('');
+  const fonts={night:['300 9px Jost','400 9px Jost','500 9px Jost'],gold:['400 9px Jost','500 9px Jost'],blocks:['400 9px Anton','400 9px Jost','500 9px Jost','600 9px Jost'],receipt:["400 9px 'DM Mono'","500 9px 'DM Mono'"]}[style];
+  const load=Promise.all(fonts.map(f=>document.fonts.load(f,text).catch(()=>{})));
+  await Promise.race([load,new Promise(r=>setTimeout(r,3000))]);
+  [a.logo,a.night]=await Promise.all([picLoad('picture-logo.png'),style==='night'?picLoad('picture-night.jpg'):null]);
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1;
+  const H=Math.ceil(PIC_DRAW[style](cv.getContext('2d'),0,a));
+  cv.height=H;PIC_DRAW[style](cv.getContext('2d'),H,a);
   return cv;
 }
 
