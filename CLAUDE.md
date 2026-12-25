@@ -149,10 +149,34 @@ Anna. `/agent off` and `/agent on` in Telegram stop and start it.
 - **English only for events built on words** (stand-up, talks, films, plays,
   quizzes, clubs): others are never published by the agent and carry the flag
   `language: ...`. Music, parties, exhibitions, markets and sport are fine.
-- Weekly line-up posts are split into separate events first.
+- Publishing comes first; then up to 4 weekly line-up posts are split into separate
+  events, which are judged on the next run (keeps a run under the 6-minute limit).
 - An event Anna deletes is never added again. Rows flagged `check`, `language`
   or `lineup`, and saved ones, are left for her.
 - It replaced the GitHub "auto-approve" robot.
+
+## Missing details, later posts and Telegram (backend, end of "auto tools.gs")
+
+- `needs_(e)` decides what an event lacks (date, time, place, town, type, price,
+  link, description; an exhibition needs its closing day, not an hour). "Check
+  website" counts as no price. The admin and Telegram both use its answer
+  (`missing` on every row): never work it out a second time elsewhere.
+- Admin **🤖 Agent** tab: everything that went live without Anna (status
+  `published` in `Picks`, trusted pages included). Incomplete ones first, in a
+  solid red box with fields to fill. "Can't be found" and notes are kept in the
+  sheet tab `Attention`. The Database shows a red tag and a "Missing details" filter.
+- Live events are edited and deleted by name and day (`liveFind_`), never by row
+  number alone: rows move whenever something is published.
+- **Later posts complete earlier ones** (`bdMergeInto_`): same day and name, same
+  day and venue (`bdSameVenue_`), a post that names the event but not its date
+  (`bdFindUndated_`), line-ups, and waiting listings (`fillLive_`). Blanks are
+  filled, unconfirmed details never copied. Names like "New Year's Eve Party"
+  prove nothing, so the places must agree (`sameSpot_`). A different hour, or a
+  doubtful match, becomes a note for Anna instead of a change.
+- **Telegram:** only messages that need Anna make a sound ("🔴 NEEDS YOU",
+  `needYou_`, after each agent run; each gap is told once, and again within two
+  days of the event). Everything else is counted (`dayCount_`) and comes once, in
+  the evening, silently (`tgDigest_`). Don't add other automatic messages.
 
 ## Privacy, cookies and terms
 

@@ -97,6 +97,19 @@ h1::before{content:'y';vertical-align:top;margin-right:9px;}
 .fest h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;font-weight:700;}
 .fest-body{margin-top:10px;padding-left:10px;border-left:2px solid rgba(240,74,90,.4);}
 .fest-body .card{background:var(--surface2);}
+/* something is missing and a person has to look for it */
+.need{color:#fff;background:#e11d2e;font-weight:700;text-transform:none;}
+.alarm{border:3px solid #ff2d43;box-shadow:0 0 0 4px rgba(255,45,67,.22);background:#2a0d13;}
+.needbox{background:#ff2d43;color:#fff;border-radius:8px;padding:11px 12px;margin:0 0 11px;}
+.needbox b.t{display:block;font-size:1.02rem;font-weight:800;letter-spacing:.01em;margin-bottom:8px;}
+.needbox label{display:block;font-size:.72rem;font-weight:700;text-transform:capitalize;margin:7px 0 3px;}
+.needbox input{width:100%;padding:10px 11px;border:none;border-radius:7px;background:#fff;color:#111;font:inherit;font-size:.92rem;}
+.needbox .cardbtns .btn{background:#fff;color:#b3101f;border-color:#fff;}
+.needbox .cardbtns .btn.quiet{background:transparent;color:#fff;border-color:rgba(255,255,255,.65);}
+.needbox.note{background:#ffb020;color:#1b1200;}
+.needbox.note .cardbtns .btn{background:#1b1200;color:#ffd58a;border-color:#1b1200;}
+.form .lack{border:2px solid #ff2d43;background:#2a0d13;}
+@media (max-width:480px){.tab{font-size:.58rem;}}
 .view{display:none;}
 .view.active{display:block;}
 
@@ -267,6 +280,18 @@ a{color:var(--gold);}
       <div id="liveList"><span class="spin"></span> Loading…</div>
     </div>
 
+    <!-- AGENT: what went live without you, and what it still lacks -->
+    <div class="view" id="view-agent">
+      <p class="hint">Events that went on the website without you: picked by the agent, or posted by a page you trust (⚡). <b style="color:#ff6b81">Red</b> means something is missing that the post didn't say. Type it in here and it goes to the website. Don't want an event? Delete it and it won't come back.</p>
+      <div class="topbtns">
+        <span class="count" id="agentCount"></span>
+        <button class="btn ghost small" onclick="runBtn(this,()=>loadLive(true),'Loading…')">↻ Refresh</button>
+      </div>
+      <div class="chiprow" id="agentChips"></div>
+      <div id="agentFocus"></div>
+      <div id="agentList"><span class="spin"></span> Loading…</div>
+    </div>
+
     <!-- PENDING -->
     <div class="view" id="view-pending">
       <div class="kpis" id="kpis">
@@ -297,7 +322,7 @@ a{color:var(--gold);}
 
     <!-- SOURCES: the Instagram accounts and Facebook pages the robot watches -->
     <div class="view" id="view-sources">
-      <p class="hint">The Instagram accounts and Facebook pages the import robot reads every morning. Pausing one keeps it on the list but stops it being read; removing takes it off entirely. ⚙ sets details that are always the same for an account — its address, or "Free". <b>⚡ Auto-publish</b> trusts an account: its event posts go live without review when they have everything (name, date, time, place, town, type), and Telegram tells you what went up.</p>
+      <p class="hint">The Instagram accounts and Facebook pages the import robot reads every morning. Pausing one keeps it on the list but stops it being read; removing takes it off entirely. ⚙ sets details that are always the same for an account — its address, or "Free". <b>⚡ Auto-publish</b> trusts an account: its event posts go live without review when they have everything (name, date, time, place, town, type), and they are listed under 🤖 Agent.</p>
       <div class="addsrc">
         <input id="srcInput" placeholder="instagram account, or a Facebook page link" autocapitalize="none" autocorrect="off" spellcheck="false">
         <button class="btn small" onclick="runBtn(this,()=>addSource(),'Adding…')">➕ Add</button>
@@ -340,6 +365,7 @@ a{color:var(--gold);}
     <div class="side-brand"><span class="logo">y</span>yerevent <em>admin</em></div>
     <button class="tab active" data-v="add" onclick="showTab('add')"><span class="ic">➕</span>Add</button>
     <button class="tab" data-v="live" onclick="showTab('live')"><span class="ic">📅</span>Live</button>
+    <button class="tab" data-v="agent" onclick="showTab('agent')"><span class="ic">🤖</span>Agent<span class="badge" id="agentBadge"></span></button>
     <button class="tab" data-v="pending" onclick="showTab('pending')"><span class="ic">🗄</span>Database</button>
     <button class="tab" data-v="saved" onclick="showTab('saved')"><span class="ic">🔖</span>Saved</button>
     <button class="tab" data-v="approved" onclick="showTab('approved')"><span class="ic">✅</span>Approved<span class="badge" id="apprBadge"></span></button>
@@ -352,8 +378,8 @@ a{color:var(--gold);}
 const API_URL = 'https://script.google.com/macros/s/AKfycbyCsVTwsBMazq5vn5ZOzE4BEmW2QdiGbyjUtIXPgrmevkUGd-fN1etI2GHeGC0cf3UvsA/exec';
 const PW_KEY = 'yerevent_admin_pw';
 /* Bump both of these on every edit, so the page always says which version it is. */
-const APP_VERSION = 'v4.6';
-const APP_DATE = '23 Dec 2026';
+const APP_VERSION = 'v4.7';
+const APP_DATE = '25 Dec 2026';
 const TYPES = ['festival','concert','nightlife','social','dining','educational','art','exhibition','ski','christmas','new year','film','sports','activities','expo','market'];
 const CITIES = ['Yerevan','Gyumri','Vanadzor','Meghri','Kapan','Near Yerevan','Other'];
 const TYPE_COLOR = {festival:'#ff6b6b',concert:'#75FF73',nightlife:'#f472b6',social:'#fb923c',dining:'#facc15',educational:'#60a5fa',art:'#a78bfa',exhibition:'#f5e6c8',ski:'#bae6fd',christmas:'#86efac','new year':'#fde68a',film:'#2dd4bf',sports:'#38bdf8',activities:'#d9f99d',expo:'#c084fc',market:'#fda4af'};
@@ -428,7 +454,7 @@ async function runBtn(btn,fn,label){
    credit, so a repeat would duplicate the event and pay twice. */
 /* approveEvent and setSaved are safe too: the backend finds the event by name
    and day, so a second try after a lost answer finds it already done. */
-const SAFE_TO_REPEAT=/^(ping|list|extract|approveEvent|setSaved)$|^list/;
+const SAFE_TO_REPEAT=/^(ping|list|extract|approveEvent|setSaved|fillEvent)$|^list/;
 async function api(payload, lasting){
   payload.password = localStorage.getItem(PW_KEY) || '';
   const tries = SAFE_TO_REPEAT.test(payload.action||'') ? 3 : 1;
@@ -477,7 +503,9 @@ async function doLogin(){
 function enterApp(){
   document.getElementById('loginView').style.display='none';
   document.getElementById('appView').style.display='block';
-  if(_linkWant)setTimeout(()=>showTab('pending'),0);   /* opened from a Telegram link */
+  if(_tabWant==='agent')setTimeout(()=>showTab('agent'),0);   /* opened from a Telegram link */
+  else if(_linkWant)setTimeout(()=>showTab('pending'),0);
+  setTimeout(()=>{if(!liveLoaded)loadLive().catch(()=>{});},600);   /* the red number on 🤖 Agent */
   /* anything left mid-publish from a previous visit is settled straight away */
   setTimeout(()=>{if(apprList().some(a=>a.state!=='live'))syncApproved(true);},1500);
   updateBadge();
@@ -507,6 +535,7 @@ function showTab(v){
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.v===v));
   document.getElementById('view-'+v).classList.add('active');
   if(v==='live'&&!liveLoaded)loadLive();
+  if(v==='agent'){if(!liveLoaded||Date.now()-liveLoadedAt>10*60*1000)loadLive();renderAgent();}
   /* a list left open for a while goes stale — the sheet moves under it */
   if((v==='pending'||v==='saved')&&(!pendingLoaded||Date.now()-pendingLoadedAt>10*60*1000))loadPending();
   if(v==='saved')renderSaved();
@@ -619,11 +648,22 @@ function descHTML(ev){
     `<div class="desc" onclick="this.classList.toggle('open')">${esc(text)}</div>`+
     `<div style="margin-top:6px"><a class="btn ghost small" href="${esc(translateUrl(text))}" target="_blank" rel="noopener">🌐 Translate</a></div>`;
 }
+/* what the post didn't say. The backend works it out (needs_), so the admin and
+   Telegram always agree */
+const NEED_LABEL={date:'date',time:'time',place:'place',city:'town',type:'type',price:'price',link:'link',description:'description',until:'closing day'};
+function needWords(ev){return (ev.missing||[]).map(k=>'no '+(NEED_LABEL[k]||k)).join(' · ');}
+function needTag(ev){return (ev.missing||[]).length?`<span class="tag need">❗ ${esc(needWords(ev))}</span>`:'';}
+/* after an edit: a field that now has something in it is no longer missing */
+function needAfter(ev,data){
+  ev.missing=(ev.missing||[]).filter(k=>{const v=data[k];return v===undefined||!String(v).trim()||/^(check website|tba)$/i.test(String(v).trim());});
+}
 function cardHTML(ev, kind){
   const t=(ev.type||'').toLowerCase();
   const c=TYPE_COLOR[t]||'#888';
   const noDesc=!String(ev.description||'').trim();
+  const alarm=kind==='agent'&&((ev.missing||[]).length||ev.note);
   const tags =
+    (alarm?'':needTag(ev))+
     (ev.type?`<span class="tag" style="${typeStyle(t)}">${esc(ev.type)}</span>`:'')+
     (ev.city?`<span class="tag" style="color:#e05c5c;background:#e05c5c22">${esc(ev.city)}</span>`:'')+
     (ev.price?`<span class="tag" style="color:#ff9966;background:#ff996622">${esc(ev.price)}</span>`:'')+
@@ -637,7 +677,7 @@ function cardHTML(ev, kind){
   const desc = descHTML(ev);
   const approve=`<button class="btn green small" onclick="runBtn(this,()=>approveEvent(${ev.row},null),'Publishing…')">✅ Approve &amp; publish</button>
        <button class="btn ghost small" onclick="editPending(${ev.row})">✏️ Edit</button>`;
-  const btns = kind==='live'
+  const btns = kind==='live'||kind==='agent'
     ? `<button class="btn ghost small" onclick="editEvent(${ev.row})">✏️ Edit</button>
        <button class="btn red small" onclick="removeEvent(${ev.row}, this)">🗑 Delete</button>`
     : kind==='saved'
@@ -647,17 +687,87 @@ function cardHTML(ev, kind){
     : `${approve}
        <button class="btn ghost small" onclick="saveForLater(${ev.row},true)">🔖 Save for later</button>
        <button class="btn red small" onclick="dismissEvent(${ev.row})">🗑 Not interested</button>`;
-  return `<div class="card ${noDesc?'nodesc':''}" id="card-${kind}-${ev.row}" data-row="${ev.row}">
+  return `<div class="card ${alarm?'alarm':noDesc?'nodesc':''}" id="card-${kind}-${ev.row}" data-row="${ev.row}">
+    ${kind==='agent'?needBoxHTML(ev):''}
     <h3>${esc(ev.name)}</h3>
     <div class="meta">${meta}</div>
     <div class="tagrow">${tags}</div>
     ${desc}
     ${ev.link?`<div style="margin-top:8px"><a href="${esc(ev.link)}" target="_blank" style="color:var(--gold);font-size:0.78rem">original post ↗</a></div>`:''}
+    ${kind==='agent'&&ev.agent?`<p class="hint" style="margin:8px 0 0">🤖 ${esc(ev.agent.why||'picked by the agent')}${ev.agent.score!==''&&ev.agent.score!=null?' · score '+esc(ev.agent.score):''}${ev.agent.at?' · went up '+esc(ago(ev.agent.at)):''}</p>`:''}
     <div class="cardbtns">${btns}</div>
   </div>`;
 }
 
+/* ---------- the agent's events ----------
+   Everything that went live without a person. The incomplete ones come first,
+   as loud as possible, with boxes to type the missing details into. */
+let agentShow='upcoming';
+const FILLABLE={time:'8 PM',price:'5000 AMD, or Free',place:'the venue',link:'https://www.instagram.com/p/…',until:'January 17, 2027',date:'December 28, 2026',description:'one or two sentences'};
+function agentLast(ev){return ev.until||(ev.days&&ev.days.length?ev.days[ev.days.length-1]:ev.dateStr)||'';}
+function agentSplit(){
+  const today=toDateStr(new Date()),all=liveRows.filter(ev=>ev.agent||ev.note);
+  const upcoming=all.filter(ev=>agentLast(ev)>=today);
+  return {upcoming,need:upcoming.filter(ev=>(ev.missing||[]).length||ev.note),
+          past:all.filter(ev=>ev.agent&&agentLast(ev)<today).reverse()};
+}
+function needBoxHTML(ev){
+  const miss=ev.missing||[],id=ev.row,boxes=miss.filter(k=>FILLABLE[k]);
+  let h='';
+  if(ev.note)h+=`<div class="needbox note"><b class="t">🔔 ${esc(ev.note)}</b><div class="cardbtns"><button class="btn small" onclick="runBtn(this,()=>agentOk(${id},'note'),'…')">✓ Checked, leave it as it is</button></div></div>`;
+  if(miss.length)h+=`<div class="needbox"><b class="t">⚠️ ${esc(needWords(ev).toUpperCase())}</b>
+    ${boxes.map(k=>`<label for="need-${id}-${k}">${NEED_LABEL[k]}</label><input id="need-${id}-${k}" data-k="${k}" placeholder="${FILLABLE[k]}">`).join('')}
+    <div class="cardbtns">${boxes.length?`<button class="btn small" onclick="runBtn(this,()=>agentFill(${id}),'Saving…')">💾 Save to the website</button>`:''}
+      <button class="btn small quiet" onclick="runBtn(this,()=>agentOk(${id},'missing'),'…')">Can't be found, stop flagging</button></div></div>`;
+  return h;
+}
+function agentEvent(row){return liveRows.find(r=>r.row===row);}
+function wasOf(ev){return {name:ev.name,date:ev.date,dateStr:ev.dateStr};}
+async function agentFill(row){
+  const ev=agentEvent(row);if(!ev)return;
+  const data={};
+  document.querySelectorAll('.view.active [id^="need-'+row+'-"]').forEach(i=>{if(i.value.trim())data[i.dataset.k]=i.value.trim();});
+  if(!Object.keys(data).length){status('Type at least one of the missing details first.','err');return;}
+  if(data.date&&!parseSheetDate(data.date)){status('I can’t read that date. Try like December 28, 2026.','err');return;}
+  try{
+    status('Saving…');
+    await api({action:'fillEvent',event:wasOf(ev),data});
+    needAfter(ev,data);Object.assign(ev,data);
+    renderAgent();
+    status(ev.missing.length?'Saved ✔ Still '+needWords(ev)+'.':'Saved ✔ Nothing is missing now. On the website within ~5 min.');
+    if(data.date)loadLive(true);
+  }catch(e){status('Save failed: '+e.message,'err');}
+}
+async function agentOk(row,what){
+  const ev=agentEvent(row);if(!ev)return;
+  const okFields=what==='note'?['note']:(ev.missing||[]).slice();
+  try{
+    await api({action:'fillEvent',event:wasOf(ev),okFields});
+    if(what==='note')ev.note='';else ev.missing=[];
+    renderAgent();status('OK, it won’t be flagged again.');
+  }catch(e){status('Could not save that: '+e.message,'err');}
+}
+function setAgentShow(k){agentShow=k;renderAgent();}
+function renderAgent(){
+  const s=agentSplit(),b=document.getElementById('agentBadge');
+  b.textContent=s.need.length;b.classList.toggle('on',s.need.length>0);
+  if(!liveLoaded)return;
+  document.getElementById('agentCount').textContent=s.need.length?s.need.length+' need you · '+s.upcoming.length+' coming up':s.upcoming.length+' coming up, nothing missing';
+  document.getElementById('agentChips').innerHTML=[['upcoming','All coming up ('+s.upcoming.length+')'],['need','❗ Needs you ('+s.need.length+')'],['past','Past ('+s.past.length+')']]
+    .map(([k,t])=>`<button class="chip ${agentShow===k?'on':''}" onclick="setAgentShow('${k}')">${t}</button>`).join('');
+  const focus=document.getElementById('agentFocus'),want=_tabWant==='agent'&&_linkWant?liveRows.find(r=>pendingLooseName(r.name)===pendingLooseName(_linkWant.name)&&(!_linkWant.day||r.dateStr===_linkWant.day)):null;
+  focus.innerHTML=want?`<div style="border:2px solid var(--gold);border-radius:14px;padding:8px;margin-bottom:14px"><div style="display:flex;align-items:center;margin:2px 4px 8px"><b style="color:var(--gold)">🔗 From your Telegram link</b><button class="btn ghost small" style="margin-left:auto" onclick="_linkWant=null;history.replaceState({},'',location.pathname);renderAgent()">✕ Close</button></div>${cardHTML(want,'agent')}</div>`:'';
+  const card=ev=>want&&ev.row===want.row?'':cardHTML(ev,'agent');
+  const list=s[agentShow]||[],el=document.getElementById('agentList');
+  const urgent=agentShow==='past'?[]:list.filter(ev=>s.need.includes(ev)),rest=list.filter(ev=>!urgent.includes(ev));
+  el.innerHTML=(urgent.length?`<div class="month-heading" style="color:#ff6b81">❗ Needs you, soonest first (${urgent.length})</div>`+urgent.map(card).join(''):'')+
+    (rest.length?`<div class="month-heading">${agentShow==='past'?'Already happened':'Complete'} (${rest.length})</div>`+rest.slice(0,120).map(card).join(''):'')||
+    '<p class="hint">Nothing here right now 🎉</p>';
+}
+function pendingLooseName(x){return String(x||'').toLowerCase().replace(/[^a-z0-9\u0400-\u04ff\u0530-\u058f]/g,'');}
+
 /* ---------- live events ---------- */
+let liveLoadedAt=0;
 let liveRows=[],liveMode='cal',admYear,admMonth,admSelDate=null;
 async function loadLive(force){
   const el=document.getElementById('liveList');
@@ -670,7 +780,7 @@ async function loadLive(force){
     });
     liveRows.sort((a,b)=>(a.dateStr||'9999').localeCompare(b.dateStr||'9999'));
     document.getElementById('liveCount').textContent=liveRows.length+' events on the website';
-    liveLoaded=true;
+    liveLoaded=true;liveLoadedAt=Date.now();renderAgent();
     if(admYear===undefined){const n=new Date();admYear=n.getFullYear();admMonth=n.getMonth();}
     renderLive();
   }catch(e){el.innerHTML='';status('Could not load events: '+e.message,'err');}
@@ -864,16 +974,20 @@ function readForm(){
           lat:v('f-lat'),lng:v('f-lng')};
   function v(id){const el=document.getElementById(id);return el?el.value.trim():'';}
 }
+/* the empty fields stand out in the edit form too */
+function markLack(ev){(ev.missing||[]).forEach(k=>{const el=document.getElementById('f-'+(k==='description'?'desc':k));if(el)el.classList.add('lack');});}
 function editEvent(row){
   const ev=liveRows.find(r=>r.row===row);if(!ev)return;
-  document.querySelectorAll('#view-live .form').forEach(f=>f.remove());
-  const card=document.getElementById('card-live-'+row);
+  document.querySelectorAll('#view-live .form,#view-agent .form').forEach(f=>f.remove());
+  const card=document.querySelector('.view.active .card[data-row="'+row+'"]');
   if(card)card.insertAdjacentHTML('afterend', formHTML(ev,'💾 Save changes',`saveEdit(${row})`));
+  markLack(ev);
 }
 async function saveEdit(row){
   try{
     status('Saving…');
-    await api({action:'updateRow', sheet:'Events', row, event:readForm()});
+    const ev=liveRows.find(r=>r.row===row);
+    await api({action:'updateRow', sheet:'Events', row, was:wasOf(ev), event:readForm()});   /* found by name and day: rows move when something is published */
     status('Saved ✔ — on the website within ~5 min');
     await loadLive(true);
     if(admSelDate&&liveMode==='cal')openAdmDay(admSelDate);
@@ -884,13 +998,12 @@ async function removeEvent(row, btn){
   const ev=liveRows.find(r=>r.row===row);
   if(!confirm('Delete "'+(ev?ev.name:'this event')+'" from the website?'))return;
   btn.disabled=true;
-  const card=document.getElementById('card-live-'+row);
-  if(card)card.remove();
+  document.querySelectorAll('#view-live .card[data-row="'+row+'"],#view-agent .card[data-row="'+row+'"]').forEach(c=>c.remove());
   liveRows=liveRows.filter(r=>r.row!==row);
   document.getElementById('liveCount').textContent=liveRows.length+' events on the website';
   status('Deleting "'+(ev?ev.name:'event')+'"…');
   try{
-    await api({action:'removeEvent', row});
+    await api({action:'removeEvent', row, was:wasOf(ev)});
     status('Deleted ✔ — off the website within ~5 min');
     await loadLive(true);
     if(admSelDate&&liveMode==='cal')openAdmDay(admSelDate);
@@ -977,7 +1090,7 @@ const PENDING_HINTS={
   festivals:'Events that belong to one bigger festival, fashion week or multi-day series, grouped together. They are in Upcoming too. When one deserves its own festival page, ask Claude to make a guide for it.',
   lineups:'Posts that cover several events at once — a weekly lineup, "this week at…". The details are usually in the pictures, so open the post, then edit this listing or add the nights one by one.',
   past:'Everything that has already happened, kept for reference.',
-  reads:'Every post the Instagram robot read, one block per scan, newest first: the same news as the Telegram message. The events it found are ready to approve right here.'
+  reads:'Every post the Instagram robot read, one block per scan, newest first: with the events it found. The events it found are ready to approve right here.'
 };
 function setPendingWhen(w){
   pendingWhen=w;resetDays();
@@ -1096,7 +1209,10 @@ function cityOf(ev){return String(ev.city||'').trim()||'none';}
 function cityFiltered(list){const out=srcFiltered(list);return citySel.size?out.filter(ev=>citySel.has(cityOf(ev))):out;}
 function cityStyle(c,on){const k=CITY_COLOR[c]||'#8b93a7';
   return on?`background:${k};border-color:${k};color:#fff`:`color:${k};background:${k}26;border:1px solid ${k}40`;}
+let missOnly=false;
+function setMissOnly(){missOnly=!missOnly;resetDays();renderPending();}
 function typeFiltered(list){
+  if(missOnly)list=list.filter(ev=>(ev.missing||[]).length);
   const out=cityFiltered(list);
   return typeSel.size?out.filter(ev=>typeSel.has(String(ev.type||'').trim().toLowerCase())):out;
 }
@@ -1474,6 +1590,7 @@ function editPending(row){
   anchor.insertAdjacentHTML('afterend',
     formHTML(ev,'🚀 Save &amp; publish',`savePendingEdit(${row},true)`,
       `<button class="btn ghost" onclick="runBtn(this,()=>savePendingEdit(${row},false),'Saving…')">💾 Save, don't publish yet</button>`));
+  markLack(ev);
 }
 async function savePendingEdit(row,publish){
   const ev=pendingRows.find(r=>r.row===row);
@@ -1484,7 +1601,7 @@ async function savePendingEdit(row,publish){
   try{
     /* found by name and day on Google's side, like publishing */
     await api({action:'updatePending',event:{name:ev.name,date:ev.date,dateStr:ev.dateStr},data});
-    Object.assign(ev,data);
+    needAfter(ev,data);Object.assign(ev,data);
     ev.dateStr=parseSheetDate(ev.date);
     const days=ev.dateStr?getMultiDayDates(String(ev.date||''),ev.dateStr):[];
     ev.endStr=days.length?days[days.length-1]:ev.dateStr;
@@ -1522,7 +1639,7 @@ function versionLine(ev,key,kind){
   return `<div class="version" id="ver-${ev.row}" data-row="${ev.row}">
     <h3 style="font-size:0.92rem">${esc(ev.name)}</h3>
     <div class="meta">${bits||'<i>nothing filled in</i>'}</div>
-    <div class="tagrow">${linkTag(ev)}</div>
+    <div class="tagrow">${needTag(ev)}${linkTag(ev)}</div>
     ${ev.description?descHTML(ev):''}
     <div class="cardbtns">${pick}${ev.link?`<a class="btn ghost small" href="${esc(ev.link)}" target="_blank">the post ↗</a>`:''}</div>
   </div>`;
@@ -1608,7 +1725,8 @@ let sortNewest=false,newestShown=60;
 function setSortNewest(on){sortNewest=on;newestShown=60;renderPending();}
 function sortChipsHTML(){
   return `<button class="chip ${sortNewest?'':'on'}" onclick="setSortNewest(false)">📅 By event date</button>`+
-         `<button class="chip ${sortNewest?'on':''}" onclick="setSortNewest(true)">🆕 Newest added first</button>`;
+         `<button class="chip ${sortNewest?'on':''}" onclick="setSortNewest(true)">🆕 Newest added first</button>`+
+         `<button class="chip ${missOnly?'on':''}" style="${missOnly?'background:#e11d2e;border-color:#e11d2e;color:#fff':'color:#ff8a98;border-color:#7a1f2b'}" onclick="setMissOnly()">❗ Missing details</button>`;
 }
 function addedTime(ev){const t=ev.added?Date.parse(ev.added):NaN;return isNaN(t)?0:t;}
 function ago(iso){
@@ -1810,6 +1928,7 @@ function renderPendingFooter(){
 }
 /* A link from the Telegram bot (…?find=<name>&d=<yyyy-mm-dd>) opens the
    Database with that event in a box at the top, ready to edit or publish. */
+let _tabWant=new URLSearchParams(location.search).get('tab')||'';
 let _linkWant=(()=>{const q=new URLSearchParams(location.search),n=q.get('find');return n?{name:n,day:q.get('d')||''}:null;})();
 function linkFocusEvent(){
   if(!_linkWant)return null;
