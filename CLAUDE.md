@@ -65,6 +65,13 @@ until it ends ("Coming up" / "Happening now"), with "Open the guide →".
 - Other events follow under a gold "More events this day" heading with a
   rule and a count pill, also sorted by start time.
 
+**Picture for the chat:** a button at the top of the day popup draws the day's
+events as a PNG in the browser (`drawDayPicture`, canvas, no library):
+"Where are we going tonight?" (or "on Saturday?") over a sunset with mountains,
+then numbered cream cards in the popup's order. A bundle is one card. The
+visitor can untick events; unknown prices are left out. Phones get Share,
+other browsers Save.
+
 **Bundle page (`?g=slug`):** sunset hero with mountain silhouette, stat
 pills, a "Free only" filter when free and paid events are mixed (green = free,
 apricot outline = ticket, dashed = invite only), a "What's on at the same time"

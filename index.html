@@ -236,6 +236,23 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 .day-popup-sub{font-size:0.75rem;color:var(--text-muted);margin-top:4px;}
 .day-popup-close{background:none;border:1px solid var(--border);color:var(--text-muted);font-size:0.78rem;font-family:'Outfit',sans-serif;cursor:pointer;padding:6px 14px;border-radius:7px;transition:all 0.15s;white-space:nowrap;}
 .day-popup-close:hover{color:var(--gold);border-color:var(--gold);}
+.day-pic-btn{flex-shrink:0;margin:10px 14px;padding:11px 16px;border:none;border-radius:100px;background:var(--sunset);color:#1C0B12;font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;}
+.day-pic-btn[hidden]{display:none;}
+.pic-overlay{display:none;position:fixed;inset:0;background:rgba(10,3,8,0.88);z-index:400;align-items:center;justify-content:center;padding:14px;}
+.pic-overlay.open{display:flex;}
+.pic-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:100%;max-width:460px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;}
+.pic-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:600;color:var(--gold);flex-shrink:0;}
+.pic-scroll{overflow-y:auto;flex:1;min-height:0;padding:0 16px 12px;}
+.pic-scroll img{display:block;margin:0 auto;max-width:100%;max-height:52vh;border-radius:10px;}
+.pic-hint{font-size:0.8rem;color:var(--text-muted);margin:12px 0 4px;line-height:1.45;}
+.pic-row{display:flex;gap:11px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:0.88rem;cursor:pointer;}
+.pic-row input{width:20px;height:20px;flex-shrink:0;accent-color:var(--pome);}
+.pic-row small{display:block;color:var(--text-muted);font-size:0.76rem;}
+.pic-actions{display:flex;gap:9px;padding:12px 16px;border-top:1px solid var(--border);flex-shrink:0;}
+.pic-actions button{flex:1;padding:12px;border-radius:100px;border:1px solid rgba(252,204,132,0.3);background:transparent;color:var(--gold);font-family:'Outfit',sans-serif;font-size:0.92rem;font-weight:600;cursor:pointer;}
+.pic-actions button.main{background:var(--sunset);color:#1C0B12;border:none;}
+.pic-actions button[hidden]{display:none;}
+.pic-actions button:disabled{opacity:0.45;cursor:default;}
 .day-popup-content{display:grid;grid-template-columns:1fr 360px;flex:1;overflow:hidden;min-height:0;}
 .day-map-col{position:relative;border-right:1px solid var(--border);}
 #dayMap{width:100%;height:100%;min-height:300px;}
@@ -703,12 +720,28 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
       </div>
       <button class="day-popup-close" onclick="closeDayModal()">✕ Close</button>
     </div>
+    <button class="day-pic-btn" id="dayPicBtn" onclick="openDayPicture()" hidden>📸 Make a picture for the chat</button>
     <div class="day-popup-content">
       <div class="day-map-col">
         <div id="dayMap"></div>
         <div class="day-map-hint" id="dayMapHint" style="display:none;">⚠️ Some events have no location</div>
       </div>
       <div class="day-list-col" id="dayPopupBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="pic-overlay" id="picOverlay" role="dialog" aria-modal="true" aria-label="Picture for the chat">
+  <div class="pic-box">
+    <div class="pic-head"><span>Picture for the chat</span><button class="day-popup-close" id="picClose" onclick="closeDayPicture()">✕ Close</button></div>
+    <div class="pic-scroll">
+      <img id="picImg" alt="Preview of the picture">
+      <p class="pic-hint" id="picHint"></p>
+      <div id="picList"></div>
+    </div>
+    <div class="pic-actions">
+      <button id="picSave" onclick="saveDayPicture()">Save</button>
+      <button id="picShare" class="main" onclick="shareDayPicture()">Share</button>
     </div>
   </div>
 </div>
@@ -1243,6 +1276,7 @@ function openDayModal(dateStr){
   const displayDate=`${MONTHS_LONG[parseInt(m)-1]} ${parseInt(d)}, ${y}`;
   const holiday=getHoliday(dateStr),cultural=!holiday?getCulturalHoliday(dateStr):null;
   const n=dayEvs.length,holidayName=holiday||cultural||null;
+  dayPicEvs=dayEvs;document.getElementById('dayPicBtn').hidden=!n;
   document.getElementById('dayPopupDate').textContent=displayDate;
   const comm=getCommemorative(dateStr),note=document.getElementById('dayPopupNote');
   note.hidden=!comm;note.textContent=comm?'📜 '+comm:'';
@@ -1344,6 +1378,151 @@ function openDayModal(dateStr){
     document.getElementById('dayMapHint').style.display=hasNoLocation?'block':'none';
   },100);
 }
+/* ---------- a day as a picture for a group chat ----------
+   Drawn on a canvas in the visitor's browser: a poster listing the day's
+   events, numbered so friends can answer with a number. A bundle is one line. */
+let dayPicEvs=[],picItems=[],picFile=null,picUrl='',picRun=0;
+const PIC_ICON={festival:'🎪',concert:'🎵',nightlife:'🪩',social:'💬',dining:'🍷',educational:'📚',art:'🎨',exhibition:'🖼️',film:'🎬',sports:'🏃',activities:'🧩',expo:'🏛️',market:'🛍️',christmas:'🎄','new year':'🎆'};
+function openDayPicture(){
+  picItems=[];
+  dayPicEvs.forEach(ev=>{
+    if(!ev.guide){
+      picItems.push({name:ev.name,time:ev.time||'Time TBA',place:ev.location,price:ev.price==='Check website'?'':ev.price,icon:PIC_ICON[ev.type]||'✨',on:true});
+      return;
+    }
+    let it=picItems.find(x=>x.guide===ev.guide);
+    if(!it){const g=guideBySlug(ev.guide);it={guide:ev.guide,name:'✦ '+(g?g.title:'Festival'),place:g?g.subtitle||'':'',price:'',icon:'🎪',k:0,on:true};picItems.push(it);}
+    it.k++;it.time=`${it.k} event${it.k!==1?'s':''}`;
+  });
+  const list=document.getElementById('picList');list.innerHTML='';
+  if(picItems.length>1)picItems.forEach(it=>{
+    const row=document.createElement('label');row.className='pic-row';
+    row.innerHTML=`<input type="checkbox" checked><span>${esc(it.name)}<small>${esc([it.time,it.place].filter(Boolean).join(' · '))}</small></span>`;
+    row.firstChild.addEventListener('change',e=>{it.on=e.target.checked;renderDayPicture();});
+    list.appendChild(row);
+  });
+  const img=document.getElementById('picImg');img.removeAttribute('src');
+  document.getElementById('picOverlay').classList.add('open');
+  document.getElementById('picClose').focus();
+  renderDayPicture();
+}
+function closeDayPicture(){
+  picRun++;
+  document.getElementById('picOverlay').classList.remove('open');
+  document.getElementById('dayPicBtn').focus();
+}
+function picCanShare(){
+  try{return !!(picFile&&navigator.share&&navigator.canShare&&navigator.canShare({files:[picFile]}));}catch(_){return false;}
+}
+async function renderDayPicture(){
+  const run=++picRun,items=picItems.filter(x=>x.on);
+  const share=document.getElementById('picShare'),save=document.getElementById('picSave'),hint=document.getElementById('picHint'),img=document.getElementById('picImg');
+  share.disabled=save.disabled=true;picFile=null;
+  if(!items.length){img.style.display='none';hint.textContent='Tick at least one event.';return;}
+  hint.textContent=picItems.length>8?'A busy day. Untick what you are not considering to keep the picture short.':picItems.length>1?'Untick anything you want to leave out.':'';
+  let blob=null;
+  try{
+    const canvas=await drawDayPicture(items,lastDayDateStr);
+    blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+  }catch(e){console.error(e);}
+  if(run!==picRun)return;   /* another tick, or closed, while drawing */
+  if(!blob){hint.textContent='Could not make the picture. Please try again.';return;}
+  picFile=new File([blob],`yerevent-${lastDayDateStr}.png`,{type:'image/png'});
+  if(picUrl)URL.revokeObjectURL(picUrl);
+  picUrl=URL.createObjectURL(blob);
+  img.src=picUrl;img.style.display='';
+  const can=picCanShare();
+  share.hidden=!can;save.classList.toggle('main',!can);
+  share.disabled=save.disabled=false;
+}
+function saveDayPicture(){
+  if(!picFile)return;
+  const a=document.createElement('a');a.href=picUrl;a.download=picFile.name;
+  document.body.appendChild(a);a.click();a.remove();
+}
+function shareDayPicture(){
+  if(!picFile)return;
+  navigator.share({files:[picFile]}).catch(e=>{if(e.name!=='AbortError')toast('Could not open sharing. Tap Save instead.');});
+}
+/* splits text into at most `max` lines of width w, ending in … if cut */
+function picWrap(c,text,w,max){
+  const lines=[];let line='';
+  const cut=t=>{const a=Array.from(t);while(a.length&&c.measureText(a.join('')+'…').width>w)a.pop();return a.join('').trimEnd()+'…';};
+  const words=String(text||'').trim().split(/\s+/);
+  for(const word of words){
+    const next=line?line+' '+word:word;
+    if(!line||c.measureText(next).width<=w)line=next;
+    else{lines.push(line);line=word;}
+  }
+  lines.push(line);
+  const out=lines.slice(0,max);
+  if(lines.length>max)out[max-1]=cut(out[max-1]+' '+lines[max]);
+  return out.map(l=>c.measureText(l).width>w?cut(l):l);
+}
+async function drawDayPicture(items,ds){
+  const W=1080,P=56,INK='#1C0B12',F={title:"900 112px 'Playfair Display',serif",date:"600 42px Outfit,sans-serif",time:"600 34px Outfit,sans-serif",name:"600 43px Outfit,sans-serif",guide:"italic 600 56px 'Cormorant Garamond',serif",meta:"400 33px Outfit,sans-serif",num:"600 42px Outfit,sans-serif"};
+  /* a canvas doesn't wait for web fonts by itself; give up after 3 s on a bad connection */
+  if(document.fonts)await Promise.race([Promise.all(Object.values(F).map(f=>document.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,3000))]);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=10;
+  let c=cv.getContext('2d');
+  const TX=P+124,TW=W-P-TX-104,HEAD=560,GAP=16;
+  const rows=items.map(it=>{
+    c.font=it.guide?F.guide:F.name;const name=picWrap(c,it.name,TW,2);
+    c.font=F.meta;const place=it.place?picWrap(c,it.place,TW,1)[0]:'';
+    return{it,name,place,h:24+44+name.length*52+(place?46:0)+20};
+  });
+  const H=HEAD+rows.reduce((t,r)=>t+r.h+GAP,0)+116;
+  cv.height=H;c=cv.getContext('2d');c.textBaseline='alphabetic';
+  /* sunset sky, mountains, and the dark ground the list stands on */
+  c.fillStyle='#2b101a';c.fillRect(0,0,W,H);
+  const g=c.createLinearGradient(0,0,W*0.12,HEAD);
+  g.addColorStop(0,'#FFB15C');g.addColorStop(0.7,'#F04A5A');g.addColorStop(1,'#7A1E5C');
+  c.fillStyle=g;c.fillRect(0,0,W,HEAD+20);
+  const poly=(col,pts)=>{c.fillStyle=col;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();};
+  const B=HEAD+21;
+  poly('rgba(122,30,92,0.75)',[[0,B],[0,500],[150,440],[280,500],[420,430],[560,505],[W,470],[W,B]]);
+  poly('#2b101a',[[0,B],[0,540],[330,520],[560,545],[700,440],[748,470],[860,372],[W,505],[W,B]]);
+  poly('#F4EADF',[[812,414],[860,372],[908,418],[884,408],[862,428],[840,406]]);
+  /* heading */
+  const today=ds===toDateStr(new Date()),d=new Date(ds+'T12:00:00');
+  c.fillStyle=INK;c.font=F.title;
+  c.fillText('Where are we',P,160);
+  const l2=today?'going tonight?':`going on ${d.toLocaleDateString('en-GB',{weekday:'long'})}?`;
+  const tw=c.measureText(l2).width;
+  if(tw>W-2*P)c.font=F.title.replace('112',Math.floor(112*(W-2*P)/tw));
+  c.fillText(l2,P,284);
+  c.font=F.date;c.fillText(dayLabel(ds,true),P+4,366);
+  /* the events */
+  let y=HEAD;
+  rows.forEach((r,i)=>{
+    c.fillStyle='#F4EADF';c.beginPath();
+    if(c.roundRect)c.roundRect(P,y,W-2*P,r.h,26);else c.rect(P,y,W-2*P,r.h);
+    c.fill();
+    const cy=y+r.h/2,sg=c.createLinearGradient(P+24,cy-38,P+100,cy+38);
+    sg.addColorStop(0,'#FFB15C');sg.addColorStop(1,'#F04A5A');
+    c.fillStyle=sg;c.beginPath();c.arc(P+64,cy,38,0,7);c.fill();
+    c.textAlign='center';c.fillStyle=INK;c.font=F.num;c.fillText(i+1,P+64,cy+15);
+    c.font='54px sans-serif';c.fillText(r.it.icon,W-P-58,cy+19);
+    c.textAlign='left';
+    let ty=y+24+30;
+    c.fillStyle='#7A1E5C';c.font=F.time;c.fillText(r.it.time,TX,ty);
+    if(r.it.price){
+      const x=TX+c.measureText(r.it.time+'  ·  ').width;
+      c.fillText('·',TX+c.measureText(r.it.time+'  ').width,ty);
+      c.fillStyle=r.it.price==='Free'?'#17703a':'#5a3a48';c.fillText(r.it.price,x,ty);
+    }
+    ty+=50;
+    c.fillStyle=INK;c.font=r.it.guide?F.guide:F.name;
+    r.name.forEach(l=>{c.fillText(l,TX,ty);ty+=52;});
+    ty-=4;c.font=F.meta;c.fillStyle='#5a3a48';
+    if(r.place)c.fillText(r.place,TX,ty);
+    y+=r.h+GAP;
+  });
+  c.fillStyle='#fccc84';c.font=F.meta;c.fillText(rows.length>1?'Pick a number':'Who’s in?',P+4,H-50);
+  c.textAlign='right';c.font=F.time;c.fillText('yerevent.club',W-P-4,H-50);
+  return cv;
+}
+
 function closeDayModal(){
   document.getElementById('dayOverlay').classList.remove('open');
   document.getElementById('dayNavPrev').style.display='none';
@@ -2285,8 +2464,10 @@ function addToGCal(ev){
 function esc(str){if(!str)return'';return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
 document.getElementById('detailOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeDetail();});
+document.getElementById('picOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeDayPicture();});
 document.getElementById('dayOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeDayModal();});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+  if(document.getElementById('picOverlay').classList.contains('open')){closeDayPicture();return;}
   if(document.getElementById('detailOverlay').classList.contains('open')){closeDetail();return;}
   if(openGuideSlug){closeGuide();return;}
   if(exOpen){closeExhibitions();return;}
