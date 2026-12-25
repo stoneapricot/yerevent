@@ -193,9 +193,15 @@ A second reader that compares events with the posts they came from.
   agrees, and the post is about the same day. Only events published without Anna
   are corrected (blanks are filled everywhere); for Anna's own it leaves a note.
 - Never changed on its own: the date, the name, anything Anna typed (`by_hand`).
-  Wrong dates, cancellations and doubles become a note. It never deletes.
-- Admin: 🔎 on each card of the Agent tab, a "Corrected" filter, and Undo (which
-  counts as typed by hand).
+  Wrong dates and cancellations become a note.
+- **Doubles are deleted without asking** (Anna's rule, 2026-12-25), but only when
+  a separate comparison of both listings (`chkPairs_`) says "yes"; "unsure"
+  becomes a note. The better one stays (`chkKeep_`: Anna's own first, then the
+  one whose place and hour are right, then the fuller one) and takes over what it
+  lacked. The gate does the same with a waiting double of a live event.
+- **Everything it changes or deletes goes into the tab `Checker log`** with what
+  is needed to put it back. Admin: 🤖 Agent > 📜 Log of changes, with Undo. An
+  undone change is never made again (`by_hand`; `nodouble` for a pair).
 
 ## Privacy, cookies and terms
 

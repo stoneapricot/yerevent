@@ -286,7 +286,7 @@ a{color:var(--gold);}
 
     <!-- AGENT: what went live without you, and what it still lacks -->
     <div class="view" id="view-agent">
-      <p class="hint">Events that went on the website without you: picked by the agent, or posted by a page you trust (⚡). <b style="color:#ff6b81">Red</b> means something is missing that the post didn't say. Type it in here and it goes to the website. 🔎 means a second reader compared it with its post; what it corrected is in green, with Undo. Don't want an event? Delete it and it won't come back.</p>
+      <p class="hint">Events that went on the website without you: picked by the agent, or posted by a page you trust (⚡). <b style="color:#ff6b81">Red</b> means something is missing that the post didn't say. Type it in here and it goes to the website. 🔎 means a second reader compared it with its post; what it corrected is in green. Everything it changes or deletes is in the 📜 Log, with Undo. Don't want an event? Delete it and it won't come back.</p>
       <div class="topbtns">
         <span class="count" id="agentCount"></span>
         <button class="btn ghost small" onclick="runBtn(this,()=>loadLive(true),'Loading…')">↻ Refresh</button>
@@ -382,7 +382,7 @@ a{color:var(--gold);}
 const API_URL = 'https://script.google.com/macros/s/AKfycbyCsVTwsBMazq5vn5ZOzE4BEmW2QdiGbyjUtIXPgrmevkUGd-fN1etI2GHeGC0cf3UvsA/exec';
 const PW_KEY = 'yerevent_admin_pw';
 /* Bump both of these on every edit, so the page always says which version it is. */
-const APP_VERSION = 'v4.8';
+const APP_VERSION = 'v4.9';
 const APP_DATE = '25 Dec 2026';
 const TYPES = ['festival','concert','nightlife','social','dining','educational','art','exhibition','ski','christmas','new year','film','sports','activities','expo','market'];
 const CITIES = ['Yerevan','Gyumri','Vanadzor','Meghri','Kapan','Near Yerevan','Other'];
@@ -458,7 +458,7 @@ async function runBtn(btn,fn,label){
    credit, so a repeat would duplicate the event and pay twice. */
 /* approveEvent and setSaved are safe too: the backend finds the event by name
    and day, so a second try after a lost answer finds it already done. */
-const SAFE_TO_REPEAT=/^(ping|list|extract|approveEvent|setSaved|fillEvent)$|^list/;
+const SAFE_TO_REPEAT=/^(ping|list|extract|approveEvent|setSaved|fillEvent|undoCheck)$|^list/;
 async function api(payload, lasting){
   payload.password = localStorage.getItem(PW_KEY) || '';
   const tries = SAFE_TO_REPEAT.test(payload.action||'') ? 3 : 1;
@@ -714,7 +714,6 @@ function agentSplit(){
   const today=toDateStr(new Date()),all=liveRows.filter(ev=>ev.agent||ev.note||fixesOf(ev).length);
   const upcoming=all.filter(ev=>agentLast(ev)>=today);
   return {upcoming,need:upcoming.filter(ev=>(ev.missing||[]).length||ev.note),
-          fixed:upcoming.filter(ev=>fixesOf(ev).length),
           past:all.filter(ev=>ev.agent&&agentLast(ev)<today).reverse()};
 }
 function needBoxHTML(ev){
@@ -770,21 +769,55 @@ async function agentOk(row,what){
     renderAgent();status('OK, it won’t be flagged again.');
   }catch(e){status('Could not save that: '+e.message,'err');}
 }
-function setAgentShow(k){agentShow=k;renderAgent();}
+function setAgentShow(k){agentShow=k;if(k==='log')checkLog=null;renderAgent();}
+/* everything the checker changed or deleted, newest first */
+let checkLog=null;
+function logHTML(o){
+  const short=v=>{const t=String(v||'nothing');return esc(t.length>160?t.slice(0,160)+'…':t);};
+  const day=o.day?fmtUntil(o.day):'';
+  const body=o.what==='deleted'
+    ?`<h3>🗑 ${esc(o.name)}</h3><div class="meta">${[day,esc(o.time),esc(o.place)].filter(Boolean).join(' · ')}</div>
+      <p style="margin:7px 0 0;font-size:.85rem">Deleted as a double of <b>${esc(o.kept)}</b>, which stays.</p>`
+    :`<h3>🔎 ${esc(o.name)}</h3><div class="meta">${day}</div>
+      <p style="margin:7px 0 0;font-size:.85rem">Corrected the ${NEED_LABEL[o.field]||esc(o.field)}: ${short(o.before)} → <b style="color:#7ff0b8">${short(o.after)}</b></p>`;
+  return `<div class="card" style="${o.undone?'opacity:.6':''}">${body}
+    ${o.why?`<p class="hint" style="margin:5px 0 0">${o.what==='deleted'||o.field==='description'||/^taken from/.test(o.why)?'Why: ':'The post says: '}${esc(o.why)}</p>`:''}
+    <p class="hint" style="margin:3px 0 0">${esc(ago(o.at))}</p>
+    <div class="cardbtns">${o.link?`<a class="btn ghost small" href="${esc(o.link)}" target="_blank" rel="noopener">Original post ↗</a>`:''}${o.undone?'<span class="hint">↩ put back or changed by you</span>':`<button class="btn ghost small" onclick="runBtn(this,()=>undoCheck('${esc(o.id)}'),'…')">↩ ${o.what==='deleted'?'Put it back':'Undo'}</button>`}</div></div>`;
+}
+async function renderLog(){
+  const el=document.getElementById('agentList');
+  if(!checkLog){
+    el.innerHTML='<span class="spin"></span> Loading…';
+    try{checkLog=(await api({action:'listChecks'})).rows||[];}
+    catch(e){el.innerHTML='';status('Could not load the log: '+e.message,'err');return;}
+    if(agentShow!=='log')return;
+  }
+  el.innerHTML=checkLog.length?`<div class="month-heading">What the checker changed, newest first (${checkLog.length})</div>`+checkLog.map(logHTML).join(''):'<p class="hint">No changes yet.</p>';
+}
+async function undoCheck(id){
+  try{
+    await api({action:'undoCheck',id});
+    const o=(checkLog||[]).find(x=>x.id===id);if(o)o.undone=new Date().toISOString();
+    status(o&&o.what==='deleted'?'Put back ✔ The checker won’t delete it again.':'Undone ✔ The checker won’t change it again.');
+    renderLog();loadLive(true);
+  }catch(e){status('Could not undo that: '+e.message,'err');}
+}
 function renderAgent(){
   const s=agentSplit(),b=document.getElementById('agentBadge');
   b.textContent=s.need.length;b.classList.toggle('on',s.need.length>0);
   if(!liveLoaded)return;
   document.getElementById('agentCount').textContent=s.need.length?s.need.length+' need you · '+s.upcoming.length+' coming up':s.upcoming.length+' coming up, nothing missing';
-  document.getElementById('agentChips').innerHTML=[['upcoming','All coming up ('+s.upcoming.length+')'],['need','❗ Needs you ('+s.need.length+')'],['fixed','🔎 Corrected ('+s.fixed.length+')'],['past','Past ('+s.past.length+')']]
+  document.getElementById('agentChips').innerHTML=[['upcoming','All coming up ('+s.upcoming.length+')'],['need','❗ Needs you ('+s.need.length+')'],['log','📜 Log of changes'],['past','Past ('+s.past.length+')']]
     .map(([k,t])=>`<button class="chip ${agentShow===k?'on':''}" onclick="setAgentShow('${k}')">${t}</button>`).join('');
   const focus=document.getElementById('agentFocus'),want=_tabWant==='agent'&&_linkWant?liveRows.find(r=>pendingLooseName(r.name)===pendingLooseName(_linkWant.name)&&(!_linkWant.day||r.dateStr===_linkWant.day)):null;
   focus.innerHTML=want?`<div style="border:2px solid var(--gold);border-radius:14px;padding:8px;margin-bottom:14px"><div style="display:flex;align-items:center;margin:2px 4px 8px"><b style="color:var(--gold)">🔗 From your Telegram link</b><button class="btn ghost small" style="margin-left:auto" onclick="_linkWant=null;history.replaceState({},'',location.pathname);renderAgent()">✕ Close</button></div>${cardHTML(want,'agent')}</div>`:'';
   const card=ev=>want&&ev.row===want.row?'':cardHTML(ev,'agent');
+  if(agentShow==='log'){renderLog();return;}
   const list=s[agentShow]||[],el=document.getElementById('agentList');
-  const urgent=agentShow==='past'||agentShow==='fixed'?[]:list.filter(ev=>s.need.includes(ev)),rest=list.filter(ev=>!urgent.includes(ev));
+  const urgent=agentShow==='past'?[]:list.filter(ev=>s.need.includes(ev)),rest=list.filter(ev=>!urgent.includes(ev));
   el.innerHTML=(urgent.length?`<div class="month-heading" style="color:#ff6b81">❗ Needs you, soonest first (${urgent.length})</div>`+urgent.map(card).join(''):'')+
-    (rest.length?`<div class="month-heading">${agentShow==='past'?'Already happened':agentShow==='fixed'?'Corrected by the checker':'Complete'} (${rest.length})</div>`+rest.slice(0,120).map(card).join(''):'')||
+    (rest.length?`<div class="month-heading">${agentShow==='past'?'Already happened':'Complete'} (${rest.length})</div>`+rest.slice(0,120).map(card).join(''):'')||
     '<p class="hint">Nothing here right now 🎉</p>';
 }
 function pendingLooseName(x){return String(x||'').toLowerCase().replace(/[^a-z0-9\u0400-\u04ff\u0530-\u058f]/g,'');}
