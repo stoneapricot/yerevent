@@ -242,12 +242,14 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 .pic-overlay.open{display:flex;}
 .pic-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:100%;max-width:460px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;}
 .pic-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:600;color:var(--gold);flex-shrink:0;}
-.pic-looks{display:flex;gap:6px;padding:0 16px 12px;flex-shrink:0;}
-.pic-looks button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-family:'Outfit',sans-serif;font-size:0.74rem;cursor:pointer;white-space:nowrap;}
+.pic-looks{padding:0 16px 10px;flex-shrink:0;}
+.pic-looks span{display:block;font-size:0.72rem;color:var(--text-muted);margin-bottom:5px;}
+.pic-looks div{display:flex;gap:6px;}
+.pic-looks button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 4px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-family:'Outfit',sans-serif;font-size:0.78rem;cursor:pointer;white-space:nowrap;}
 .pic-looks button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);}
-.pic-looks i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(252,204,132,0.35);}
+.pic-looks i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(252,204,132,0.45);}
 .pic-scroll{overflow-y:auto;flex:1;min-height:0;padding:0 16px 12px;}
-.pic-scroll img{display:block;margin:0 auto;max-width:100%;max-height:52vh;border-radius:10px;}
+.pic-scroll img{display:block;margin:0 auto;max-width:100%;max-height:48vh;border-radius:10px;}
 .pic-hint{font-size:0.8rem;color:var(--text-muted);margin:12px 0 4px;line-height:1.45;}
 .pic-row{display:flex;gap:11px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:0.88rem;cursor:pointer;}
 .pic-row input{width:20px;height:20px;flex-shrink:0;accent-color:var(--pome);}
@@ -738,7 +740,8 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
 <div class="pic-overlay" id="picOverlay" role="dialog" aria-modal="true" aria-label="Picture for the chat">
   <div class="pic-box">
     <div class="pic-head"><span>Picture for the chat</span><button class="day-popup-close" id="picClose" onclick="closeDayPicture()">✕ Close</button></div>
-    <div class="pic-looks" id="picLooks" role="group" aria-label="Choose a look"></div>
+    <div class="pic-looks"><span>Style</span><div id="picStyles" role="group" aria-label="Style"></div></div>
+    <div class="pic-looks"><span>Colour</span><div id="picColours" role="group" aria-label="Colour"></div></div>
     <div class="pic-scroll">
       <img id="picImg" alt="Preview of the picture">
       <p class="pic-hint" id="picHint"></p>
@@ -1387,8 +1390,30 @@ function openDayModal(dateStr){
    Drawn on a canvas in the visitor's browser: a poster listing the day's
    events, numbered so friends can answer with a number. A bundle is one line. */
 let dayPicEvs=[],picItems=[],picFile=null,picUrl='',picRun=0;
-const PIC_STYLES=[['night','City night','#2D1018'],['gold','Gold','#FCCC84'],['blocks','Colours','#FFACC0'],['receipt','Receipt','#FBF6EE']];
-let picStyle='night';   /* the last look picked, kept while the page is open */
+/* id, name, photo, the colour it opens with until the visitor picks one */
+const PIC_STYLES=[['skyline','Skyline','picture-night.jpg','burgundy'],['programme','Programme','picture-square.jpg','gold'],['lineup','Line-up','picture-ball.jpg','pink'],['receipt','Receipt','picture-ararat.jpg','rose']];
+/* the brand colours: ink = names, soft = details, no = numbers, tag = [pill, its text] (none: the site's type colours) */
+const PIC_COLOURS={
+  burgundy:{name:'Burgundy',bg:'#2D1018',ink:'#FFF1E0',soft:'#FCCC84',no:'#FFACC0',box:'#3A1822',duo:['#2D1018','#FCCC84']},
+  gold:{name:'Gold',bg:'#FCCC84',ink:'#5A0A12',soft:'#5A0A12',no:'#A52F4B',box:'#FFDCA6',tag:['#5A0A12','#FCCC84'],duo:['#5A0A12','#FCCC84']},
+  pink:{name:'Pink',bg:'#FFACC0',ink:'#2D1018',soft:'#2D1018',no:'#A52F4B',box:'#FFC1D0',tag:['#2D1018','#FFACC0'],duo:['#2D1018','#FFACC0']},
+  rose:{name:'Rose',bg:'#C9526C',ink:'#FFF6EA',soft:'#FFF0D8',no:'#FCCC84',box:'#B8435D',tag:['#FFF6EA','#7A1E38'],duo:['#4A0F20','#FFC9B8']}
+};
+let picStyle='skyline',picColour='';   /* kept while the page is open */
+function picColourNow(){return picColour||PIC_STYLES.find(x=>x[0]===picStyle)[3];}
+function picLooks(){
+  const draw=(id,items,now,pick)=>{
+    const el=document.getElementById(id);el.innerHTML='';
+    items.forEach(([key,label,dot])=>{
+      const b=document.createElement('button');b.innerHTML=(dot?`<i style="background:${dot}"></i>`:'')+label;
+      b.setAttribute('aria-pressed',key===now);
+      b.addEventListener('click',()=>{pick(key);picLooks();document.querySelector(`#${id} [aria-pressed="true"]`).focus();renderDayPicture();});
+      el.appendChild(b);
+    });
+  };
+  draw('picStyles',PIC_STYLES.map(x=>[x[0],x[1]]),picStyle,k=>{picStyle=k;});
+  draw('picColours',Object.entries(PIC_COLOURS).map(([k,v])=>[k,v.name,v.bg]),picColourNow(),k=>{picColour=k;});
+}
 function openDayPicture(){
   picItems=[];
   dayPicEvs.forEach(ev=>{
@@ -1400,13 +1425,7 @@ function openDayPicture(){
     if(!it){const g=guideBySlug(ev.guide);it={guide:ev.guide,name:'✦ '+(g?g.title:'Festival'),place:g?g.subtitle||'':'',price:'',type:'festival',k:0,on:true};picItems.push(it);}
     it.k++;it.time=`${it.k} event${it.k!==1?'s':''}`;
   });
-  const looks=document.getElementById('picLooks');looks.innerHTML='';
-  PIC_STYLES.forEach(([id,label,colour])=>{
-    const b=document.createElement('button');b.innerHTML=`<i style="background:${colour}"></i>${label}`;
-    b.setAttribute('aria-pressed',id===picStyle);
-    b.addEventListener('click',()=>{picStyle=id;[...looks.children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderDayPicture();});
-    looks.appendChild(b);
-  });
+  picLooks();
   const list=document.getElementById('picList');list.innerHTML='';
   if(picItems.length>1)picItems.forEach(it=>{
     const row=document.createElement('label');row.className='pic-row';
@@ -1435,7 +1454,7 @@ async function renderDayPicture(){
   hint.textContent=picItems.length>8?'A busy day. Untick what you are not considering to keep the picture short.':picItems.length>1?'Untick anything you want to leave out.':'';
   let blob=null;
   try{
-    const canvas=await drawDayPicture(items,lastDayDateStr,picStyle);
+    const canvas=await drawDayPicture(items,lastDayDateStr,picStyle,picColourNow());
     blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
   }catch(e){console.error(e);}
   if(run!==picRun)return;   /* another tick, or closed, while drawing */
@@ -1511,6 +1530,15 @@ function picInsta(c,x,base,size,ink){
   c.fillText('@yer.event',x+s+size*0.32,base);
 }
 function picInstaWidth(c,size){return size*1.24+c.measureText('@yer.event').width;}
+/* a photo printed in two colours: dark parts in the first, light parts in the second */
+function picDuo(img,[dark,light]){
+  const t=document.createElement('canvas');t.width=img.width;t.height=img.height;
+  const k=t.getContext('2d');k.drawImage(img,0,0);
+  const d=k.getImageData(0,0,t.width,t.height),p=d.data,rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=rgb(dark),B=rgb(light);
+  for(let i=0;i<p.length;i+=4){const v=p[i]/255;for(let j=0;j<3;j++)p[i+j]=A[j]+(B[j]-A[j])*v;}
+  k.putImageData(d,0,0);return t;
+}
+/* a cut-out in one colour */
 function picLogo(c,img,x,y,w,ink){
   if(!img)return;
   const t=document.createElement('canvas');t.width=img.width;t.height=img.height;
@@ -1527,41 +1555,45 @@ function picFooter(c,a,P,y,ink){
 /* Each look draws from the top down and returns the height it needs. It runs
    twice: first with H=0 to measure, then on a canvas of that height. */
 const PIC_DRAW={
-  night(c,H,a){
-    const P=48,J='Jost,sans-serif',HEAD=430;
-    c.fillStyle='#2D1018';c.fillRect(0,0,1080,H);
-    if(a.night){
-      c.drawImage(a.night,0,0,1080,1080*a.night.height/a.night.width);
-      const g=c.createLinearGradient(0,0,0,HEAD);
-      g.addColorStop(0,'rgba(45,16,24,0.1)');g.addColorStop(0.6,'rgba(45,16,24,0.25)');g.addColorStop(1,'#2D1018');
-      c.fillStyle=g;c.fillRect(0,0,1080,HEAD);c.fillStyle='#2D1018';c.fillRect(0,HEAD,1080,60);
+  skyline(c,H,a){
+    const P=48,J='Jost,sans-serif',C=a.pal,fade=a.colour==='burgundy',PH=fade?430:392;
+    c.fillStyle=C.bg;c.fillRect(0,0,1080,H);
+    c.fillStyle='#2D1018';c.fillRect(0,0,1080,PH);
+    if(a.photo){
+      c.drawImage(a.photo,0,0,1080,PH,0,0,1080,PH);
+      /* melts into the burgundy; on the lighter colours it ends in a clean edge */
+      const g=c.createLinearGradient(0,0,0,PH);
+      g.addColorStop(0,'rgba(45,16,24,0.1)');g.addColorStop(0.6,'rgba(45,16,24,0.25)');g.addColorStop(1,fade?'#2D1018':'rgba(45,16,24,0.55)');
+      c.fillStyle=g;c.fillRect(0,0,1080,PH);
     }
     const t=picTitle(c,a.title,'300 $px '+J,124,790,2);   /* stops short of the TV tower */
     c.fillStyle='#FFE9C9';let y=picText(c,t.lines,P,54,t.size,t.size);
     c.fillStyle='#FCCC84';c.font='400 44px '+J;y=picText(c,[a.date],P+4,y+22,44,44)+38;
+    if(!fade)y=PH+26;
     a.items.forEach((it,i)=>{
-      const col=(TYPE_STYLE[it.type]||{color:'#FCCC84'}).color,tag={size:27,font:J,ink:col,bg:col+'26',right:true};
+      const col=(TYPE_STYLE[it.type]||{color:'#FCCC84'}).color,tag={size:27,font:J,ink:C.tag?C.tag[1]:col,bg:C.tag?C.tag[0]:col+'26',right:true};
       const x=P+98,tw=picTag(c,it.type,null,0,tag);
       c.font='500 43px '+J;const name=picWrap(c,it.name,1080-P-28-tw-24-x,3);
       c.font='400 34px '+J;const meta=picWrap(c,[it.time,it.place,it.price].filter(Boolean).join(', '),1080-P-28-x,2);
       const h=22+name.length*49+6+meta.length*42+18;
-      c.fillStyle='#3A1822';picRound(c,P,y,1080-2*P,h,12);c.fill();
-      c.fillStyle='#FFACC0';c.font='400 43px '+J;picText(c,[i+1],P+30,y+22,43,49);
-      c.fillStyle='#FFF1E0';c.font='500 43px '+J;const m=picText(c,name,x,y+22,43,49);
-      c.fillStyle='#FCCC84';c.font='400 34px '+J;picText(c,meta,x,m+6,34,42);
+      c.fillStyle=C.box;picRound(c,P,y,1080-2*P,h,12);c.fill();
+      c.fillStyle=C.no;c.font='400 43px '+J;picText(c,[i+1],P+30,y+22,43,49);
+      c.fillStyle=C.ink;c.font='500 43px '+J;const m=picText(c,name,x,y+22,43,49);
+      c.fillStyle=C.soft;c.font='400 34px '+J;picText(c,meta,x,m+6,34,42);
       picTag(c,it.type,1080-P-28,y+20,tag);
       y+=h+12;
     });
-    picFooter(c,a,P+4,y+34,'#FCCC84');
+    picFooter(c,a,P+4,y+34,C.soft);
     return y+34+140;
   },
-  gold(c,H,a){
-    const P=64,INK='#5A0A12',J='Jost,sans-serif',R=1080-P;
-    c.fillStyle='#FCCC84';c.fillRect(0,0,1080,H);
-    const t=picTitle(c,a.title.toUpperCase(),'400 $px '+J,124,R-P,3);
-    c.fillStyle=INK;let y=picText(c,t.lines,P,74,t.size,t.size);
+  programme(c,H,a){
+    const P=64,C=a.pal,INK=C.soft,J='Jost,sans-serif',R=1080-P,PH=a.photo?300:0;
+    c.fillStyle=C.bg;c.fillRect(0,0,1080,H);
+    if(a.photo)c.drawImage(picDuo(a.photo,C.duo),0,0,1080,PH,0,0,1080,PH);
+    const t=picTitle(c,a.title.toUpperCase(),'400 $px '+J,112,R-P,2);
+    c.fillStyle=INK;let y=picText(c,t.lines,P,PH+48,t.size,t.size);
     c.font='400 44px '+J;y=picText(c,[a.date],P,y+22,44,44)+36;
-    const tag={size:27,font:J,ink:'#FCCC84',bg:INK,right:true};
+    const tag={size:27,font:J,ink:C.bg,bg:INK,right:true};
     a.items.forEach((it,i)=>{
       c.fillStyle=INK;c.fillRect(P,y,R-P,3);
       const x=P+216,tw=picTag(c,it.type,null,0,tag);
@@ -1575,14 +1607,20 @@ const PIC_DRAW={
     picFooter(c,a,P,y+42,INK);
     return y+42+146;
   },
-  blocks(c,H,a){
-    const P=56,INK='#2D1018',J='Jost,sans-serif',LOOK=[['#C9526C','#FFF6EA'],['#FCCC84',INK],[INK,'#FCCC84'],['#FFACC0',INK]];
-    c.fillStyle='#FFACC0';c.fillRect(0,0,1080,H);
-    const t=picTitle(c,a.title.toUpperCase(),'400 $px Anton,Impact,sans-serif',200,1080-2*P,3);
-    c.fillStyle=INK;let y=picText(c,t.lines,P,74,t.size*1.06,t.size*1.04);
+  lineup(c,H,a){
+    const P=56,INK='#2D1018',J='Jost,sans-serif',ORDER=['pink','rose','gold','burgundy'],LOOK=[['#FFACC0',INK],['#C9526C','#FFF6EA'],['#FCCC84',INK],[INK,'#FCCC84']];
+    const k=ORDER.indexOf(a.colour),head=LOOK[k][1];   /* the stripes go on from the chosen colour */
+    c.fillStyle=a.pal.bg;c.fillRect(0,0,1080,H);
+    const t=picTitle(c,a.title.toUpperCase(),'400 $px Anton,Impact,sans-serif',200,790,3),TOP=66+t.size*3.12;
+    if(a.photo){
+      /* the disco ball hangs off the right edge, clear of the title */
+      const r=250,x=1080-10,y=TOP*0.52;
+      c.save();c.beginPath();c.arc(x,y,r-3,0,7);c.clip();c.drawImage(picDuo(a.photo,a.pal.duo),x-r,y-r,2*r,2*r);c.restore();
+    }
+    c.fillStyle=head;let y=picText(c,t.lines,P,60,t.size*1.06,t.size*1.04);
     c.font='500 44px '+J;y=picText(c,[a.date],P,y+18,44,44)+48;
     a.items.forEach((it,i)=>{
-      const[bg,ink]=LOOK[i%4],x=P+104,tag={size:27,font:J,ink,line:true};
+      const[bg,ink]=LOOK[(k+1+i)%4],x=P+104,tag={size:27,font:J,ink,line:true};
       c.font='600 45px '+J;const name=picWrap(c,it.name,1080-P-x,3);
       const tw=picTag(c,it.type,null,0,tag);
       c.font='400 33px '+J;const meta=picWrap(c,[it.time,it.place,it.price].filter(Boolean).join(', '),1080-P-x,2);
@@ -1596,22 +1634,25 @@ const PIC_DRAW={
       y+=h;
     });
     c.fillStyle=INK;c.fillRect(0,y,1080,H-y);
-    if(a.items.length%4===3){c.fillStyle='#FFACC0';c.fillRect(0,y,1080,4);}
+    if((k+a.items.length)%4===3){c.fillStyle='#FFACC0';c.fillRect(0,y,1080,4);}
     picFooter(c,a,P,y+44,'#FFACC0');
     return y+44+150;
   },
   receipt(c,H,a){
     const E=80,P=136,R=1080-P,INK='#1D1114',M="'DM Mono',monospace",Z=24;
-    c.fillStyle='#C9526C';c.fillRect(0,0,1080,H);
+    c.fillStyle=a.pal.bg;c.fillRect(0,0,1080,H);
     /* paper with a torn edge */
     c.fillStyle='#FBF6EE';c.beginPath();c.moveTo(E,64);c.lineTo(1080-E,64);c.lineTo(1080-E,H-64-Z);
     const n=Math.round((1080-2*E)/(2*Z)),s=(1080-2*E)/n;
     for(let i=0;i<n;i++){c.lineTo(1080-E-(i+0.5)*s,H-64);c.lineTo(1080-E-(i+1)*s,H-64-Z);}
     c.closePath();c.fill();
     const dash=(y,w,al)=>{c.save();c.globalAlpha=al;c.strokeStyle=INK;c.lineWidth=w;c.setLineDash([12,8]);c.beginPath();c.moveTo(P,y);c.lineTo(R,y);c.stroke();c.restore();};
-    picLogo(c,a.logo,330,132,420,INK);
+    /* Ararat over the city, printed in the receipt's own ink */
+    let top=132;
+    if(a.photo){c.drawImage(picDuo(a.photo,[INK,'#FBF6EE']),P,112,R-P,(R-P)*a.photo.height/a.photo.width);top=112+(R-P)*a.photo.height/a.photo.width+42;}
+    picLogo(c,a.logo,330,top,420,INK);
     const t=picTitle(c,a.title.toUpperCase(),'500 $px '+M,64,R-P,2);
-    c.fillStyle=INK;c.textAlign='center';let y=picText(c,t.lines,540,278,t.size,t.size*1.15);
+    c.fillStyle=INK;c.textAlign='center';let y=picText(c,t.lines,540,top+146,t.size,t.size*1.15);
     c.font='400 34px '+M;y=picText(c,[a.date],540,y+18,34,34)+36;c.textAlign='left';
     dash(y,4,1);
     const tag={size:25,font:M,ink:'#FBF6EE',bg:INK,right:true};
@@ -1632,19 +1673,20 @@ const PIC_DRAW={
     return y+130+72+Z+64;
   }
 };
-async function drawDayPicture(items,ds,style){
+async function drawDayPicture(items,ds,style,colour){
   const d=new Date(ds+'T12:00:00'),nb=s=>String(s||'').replace(/(\d) (AM|PM|AMD)\b/g,'$1\u00a0$2');
   const a={
+    pal:PIC_COLOURS[colour],colour,
     title:ds===toDateStr(new Date())?'Where are we going tonight?':`Where are we going on ${d.toLocaleDateString('en-GB',{weekday:'long'})}?`,
     date:dayLabel(ds,true),
     items:items.map(x=>({...x,time:nb(x.time),price:nb(x.price)}))
   };
   /* a canvas doesn't wait for web fonts by itself; give up after 3 s on a bad connection */
   const text=a.title+a.date+items.map(x=>x.name+x.place).join('');
-  const fonts={night:['300 9px Jost','400 9px Jost','500 9px Jost'],gold:['400 9px Jost','500 9px Jost'],blocks:['400 9px Anton','400 9px Jost','500 9px Jost','600 9px Jost'],receipt:["400 9px 'DM Mono'","500 9px 'DM Mono'"]}[style];
+  const fonts={skyline:['300 9px Jost','400 9px Jost','500 9px Jost'],programme:['400 9px Jost','500 9px Jost'],lineup:['400 9px Anton','400 9px Jost','500 9px Jost','600 9px Jost'],receipt:["400 9px 'DM Mono'","500 9px 'DM Mono'"]}[style];
   const load=Promise.all(fonts.map(f=>document.fonts.load(f,text).catch(()=>{})));
   await Promise.race([load,new Promise(r=>setTimeout(r,3000))]);
-  [a.logo,a.night]=await Promise.all([picLoad('picture-logo.png'),style==='night'?picLoad('picture-night.jpg'):null]);
+  [a.logo,a.photo]=await Promise.all([picLoad('picture-logo.png'),picLoad(PIC_STYLES.find(x=>x[0]===style)[2])]);
   const cv=document.createElement('canvas');cv.width=1080;cv.height=1;
   const H=Math.ceil(PIC_DRAW[style](cv.getContext('2d'),0,a));
   cv.height=H;PIC_DRAW[style](cv.getContext('2d'),H,a);
