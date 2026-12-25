@@ -195,7 +195,7 @@ A second reader that compares events with the posts they came from.
 - Never changed on its own: the date, the name, anything Anna typed (`by_hand`).
   Wrong dates and cancellations become a note.
 - **Doubles are deleted without asking** (Anna's rule, 2026-12-25), but only when
-  two separate comparisons of both listings (`chkPairs_`) say "yes"; "unsure"
+  two separate comparisons of both listings (`chkPairs_`) say "yes" (or neither says "no" and both listings have the same post and hour); "unsure"
   becomes a note. The better one stays (`chkKeep_`: Anna's own first, then the
   one whose place and hour are right, then the fuller one) and takes over what it
   lacked. The gate does the same with a waiting double of a live event.
