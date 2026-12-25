@@ -174,9 +174,28 @@ Anna. `/agent off` and `/agent on` in Telegram stop and start it.
   prove nothing, so the places must agree (`sameSpot_`). A different hour, or a
   doubtful match, becomes a note for Anna instead of a change.
 - **Telegram:** only messages that need Anna make a sound ("🔴 NEEDS YOU",
-  `needYou_`, after each agent run; each gap is told once, and again within two
+  `needYou_`, after each checker run; each gap is told once, and again within two
   days of the event). Everything else is counted (`dayCount_`) and comes once, in
   the evening, silently (`tgDigest_`). Don't add other automatic messages.
+
+## The checker (backend, `chk*` in "auto tools.gs")
+
+A second reader that compares events with the posts they came from.
+
+- `chkGate_` looks at the agent's picks **before** they go up: mistakes are
+  corrected, doubtful ones stay in the Database with the flag `check: ...`.
+- `checkRun` (about 11:00, 15:00, 19:00, an hour after the agent) reads every
+  coming live event that is new or changed (`version` in the tab `Checks`),
+  Anna's own and trusted pages included. It then sends the "NEEDS YOU" message
+  and the evening summary, so those are about checked events.
+- A correction needs all of: the quoted words are really in the post, a second
+  reading that isn't told what was found gives the same answer, `ykUnsupported_`
+  agrees, and the post is about the same day. Only events published without Anna
+  are corrected (blanks are filled everywhere); for Anna's own it leaves a note.
+- Never changed on its own: the date, the name, anything Anna typed (`by_hand`).
+  Wrong dates, cancellations and doubles become a note. It never deletes.
+- Admin: 🔎 on each card of the Agent tab, a "Corrected" filter, and Undo (which
+  counts as typed by hand).
 
 ## Privacy, cookies and terms
 

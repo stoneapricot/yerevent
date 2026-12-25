@@ -97,6 +97,10 @@ h1::before{content:'y';vertical-align:top;margin-right:9px;}
 .fest h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;font-weight:700;}
 .fest-body{margin-top:10px;padding-left:10px;border-left:2px solid rgba(240,74,90,.4);}
 .fest-body .card{background:var(--surface2);}
+/* what the checker corrected by itself */
+.fixbox{background:#10291f;border:1px solid #2f7d5b;color:#c9f2df;border-radius:8px;padding:9px 11px;margin:9px 0 0;font-size:.8rem;line-height:1.45;}
+.fixbox b{color:#7ff0b8;}
+.fixbox .btn{margin-top:6px;}
 /* something is missing and a person has to look for it */
 .need{color:#fff;background:#e11d2e;font-weight:700;text-transform:none;}
 .alarm{border:3px solid #ff2d43;box-shadow:0 0 0 4px rgba(255,45,67,.22);background:#2a0d13;}
@@ -282,7 +286,7 @@ a{color:var(--gold);}
 
     <!-- AGENT: what went live without you, and what it still lacks -->
     <div class="view" id="view-agent">
-      <p class="hint">Events that went on the website without you: picked by the agent, or posted by a page you trust (⚡). <b style="color:#ff6b81">Red</b> means something is missing that the post didn't say. Type it in here and it goes to the website. Don't want an event? Delete it and it won't come back.</p>
+      <p class="hint">Events that went on the website without you: picked by the agent, or posted by a page you trust (⚡). <b style="color:#ff6b81">Red</b> means something is missing that the post didn't say. Type it in here and it goes to the website. 🔎 means a second reader compared it with its post; what it corrected is in green, with Undo. Don't want an event? Delete it and it won't come back.</p>
       <div class="topbtns">
         <span class="count" id="agentCount"></span>
         <button class="btn ghost small" onclick="runBtn(this,()=>loadLive(true),'Loading…')">↻ Refresh</button>
@@ -378,7 +382,7 @@ a{color:var(--gold);}
 const API_URL = 'https://script.google.com/macros/s/AKfycbyCsVTwsBMazq5vn5ZOzE4BEmW2QdiGbyjUtIXPgrmevkUGd-fN1etI2GHeGC0cf3UvsA/exec';
 const PW_KEY = 'yerevent_admin_pw';
 /* Bump both of these on every edit, so the page always says which version it is. */
-const APP_VERSION = 'v4.7';
+const APP_VERSION = 'v4.8';
 const APP_DATE = '25 Dec 2026';
 const TYPES = ['festival','concert','nightlife','social','dining','educational','art','exhibition','ski','christmas','new year','film','sports','activities','expo','market'];
 const CITIES = ['Yerevan','Gyumri','Vanadzor','Meghri','Kapan','Near Yerevan','Other'];
@@ -695,6 +699,7 @@ function cardHTML(ev, kind){
     ${desc}
     ${ev.link?`<div style="margin-top:8px"><a href="${esc(ev.link)}" target="_blank" style="color:var(--gold);font-size:0.78rem">original post ↗</a></div>`:''}
     ${kind==='agent'&&ev.agent?`<p class="hint" style="margin:8px 0 0">🤖 ${esc(ev.agent.why||'picked by the agent')}${ev.agent.score!==''&&ev.agent.score!=null?' · score '+esc(ev.agent.score):''}${ev.agent.at?' · went up '+esc(ago(ev.agent.at)):''}</p>`:''}
+    ${kind==='agent'?checkHTML(ev):''}
     <div class="cardbtns">${btns}</div>
   </div>`;
 }
@@ -706,9 +711,10 @@ let agentShow='upcoming';
 const FILLABLE={time:'8 PM',price:'5000 AMD, or Free',place:'the venue',link:'https://www.instagram.com/p/…',until:'January 17, 2027',date:'December 28, 2026',description:'one or two sentences'};
 function agentLast(ev){return ev.until||(ev.days&&ev.days.length?ev.days[ev.days.length-1]:ev.dateStr)||'';}
 function agentSplit(){
-  const today=toDateStr(new Date()),all=liveRows.filter(ev=>ev.agent||ev.note);
+  const today=toDateStr(new Date()),all=liveRows.filter(ev=>ev.agent||ev.note||fixesOf(ev).length);
   const upcoming=all.filter(ev=>agentLast(ev)>=today);
   return {upcoming,need:upcoming.filter(ev=>(ev.missing||[]).length||ev.note),
+          fixed:upcoming.filter(ev=>fixesOf(ev).length),
           past:all.filter(ev=>ev.agent&&agentLast(ev)<today).reverse()};
 }
 function needBoxHTML(ev){
@@ -720,6 +726,23 @@ function needBoxHTML(ev){
     <div class="cardbtns">${boxes.length?`<button class="btn small" onclick="runBtn(this,()=>agentFill(${id}),'Saving…')">💾 Save to the website</button>`:''}
       <button class="btn small quiet" onclick="runBtn(this,()=>agentOk(${id},'missing'),'…')">Can't be found, stop flagging</button></div></div>`;
   return h;
+}
+/* the checker: a second reading of every event against its post */
+function fixesOf(ev){return (ev.checked&&ev.checked.fixed)||[];}
+function checkHTML(ev){
+  const c=ev.checked;if(!c)return '<p class="hint" style="margin:4px 0 0">🔎 not double-checked yet</p>';
+  const short=v=>{const t=String(v||'nothing');return esc(t.length>90?t.slice(0,90)+'…':t);};
+  return `<p class="hint" style="margin:4px 0 0">🔎 ${c.result==='nothing to compare with'?'no post to compare it with':'double-checked '+esc(ago(c.at))}</p>`+
+    fixesOf(ev).map((f,i)=>`<div class="fixbox">🔎 Corrected the ${NEED_LABEL[f.k]||f.k}: ${short(f.from)} → <b>${short(f.to)}</b>${f.quote?`<br>${f.k==='description'?'Why: ':'The post says: '}“${esc(f.quote)}”`:''}<br><button class="btn ghost small" onclick="runBtn(this,()=>undoFix(${ev.row},${i}),'…')">↩ Undo, it was right before</button></div>`).join('');
+}
+async function undoFix(row,i){
+  const ev=agentEvent(row),f=ev&&fixesOf(ev)[i];if(!f)return;
+  const data={[f.k]:f.from};
+  try{
+    await api({action:'fillEvent',event:wasOf(ev),data});   /* counts as typed by hand: the checker leaves it alone from now on */
+    ev[f.k]=f.from;ev.checked.fixed=fixesOf(ev).filter(x=>x.k!==f.k);
+    renderAgent();status('Put back ✔ The checker won’t change it again.');
+  }catch(e){status('Could not undo that: '+e.message,'err');}
 }
 function agentEvent(row){return liveRows.find(r=>r.row===row);}
 function wasOf(ev){return {name:ev.name,date:ev.date,dateStr:ev.dateStr};}
@@ -753,15 +776,15 @@ function renderAgent(){
   b.textContent=s.need.length;b.classList.toggle('on',s.need.length>0);
   if(!liveLoaded)return;
   document.getElementById('agentCount').textContent=s.need.length?s.need.length+' need you · '+s.upcoming.length+' coming up':s.upcoming.length+' coming up, nothing missing';
-  document.getElementById('agentChips').innerHTML=[['upcoming','All coming up ('+s.upcoming.length+')'],['need','❗ Needs you ('+s.need.length+')'],['past','Past ('+s.past.length+')']]
+  document.getElementById('agentChips').innerHTML=[['upcoming','All coming up ('+s.upcoming.length+')'],['need','❗ Needs you ('+s.need.length+')'],['fixed','🔎 Corrected ('+s.fixed.length+')'],['past','Past ('+s.past.length+')']]
     .map(([k,t])=>`<button class="chip ${agentShow===k?'on':''}" onclick="setAgentShow('${k}')">${t}</button>`).join('');
   const focus=document.getElementById('agentFocus'),want=_tabWant==='agent'&&_linkWant?liveRows.find(r=>pendingLooseName(r.name)===pendingLooseName(_linkWant.name)&&(!_linkWant.day||r.dateStr===_linkWant.day)):null;
   focus.innerHTML=want?`<div style="border:2px solid var(--gold);border-radius:14px;padding:8px;margin-bottom:14px"><div style="display:flex;align-items:center;margin:2px 4px 8px"><b style="color:var(--gold)">🔗 From your Telegram link</b><button class="btn ghost small" style="margin-left:auto" onclick="_linkWant=null;history.replaceState({},'',location.pathname);renderAgent()">✕ Close</button></div>${cardHTML(want,'agent')}</div>`:'';
   const card=ev=>want&&ev.row===want.row?'':cardHTML(ev,'agent');
   const list=s[agentShow]||[],el=document.getElementById('agentList');
-  const urgent=agentShow==='past'?[]:list.filter(ev=>s.need.includes(ev)),rest=list.filter(ev=>!urgent.includes(ev));
+  const urgent=agentShow==='past'||agentShow==='fixed'?[]:list.filter(ev=>s.need.includes(ev)),rest=list.filter(ev=>!urgent.includes(ev));
   el.innerHTML=(urgent.length?`<div class="month-heading" style="color:#ff6b81">❗ Needs you, soonest first (${urgent.length})</div>`+urgent.map(card).join(''):'')+
-    (rest.length?`<div class="month-heading">${agentShow==='past'?'Already happened':'Complete'} (${rest.length})</div>`+rest.slice(0,120).map(card).join(''):'')||
+    (rest.length?`<div class="month-heading">${agentShow==='past'?'Already happened':agentShow==='fixed'?'Corrected by the checker':'Complete'} (${rest.length})</div>`+rest.slice(0,120).map(card).join(''):'')||
     '<p class="hint">Nothing here right now 🎉</p>';
 }
 function pendingLooseName(x){return String(x||'').toLowerCase().replace(/[^a-z0-9\u0400-\u04ff\u0530-\u058f]/g,'');}
