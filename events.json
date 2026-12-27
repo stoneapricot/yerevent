@@ -2,7 +2,7 @@
  {
   "name": "DARK COFFEE",
   "Date": "2026-12-26T20:00:00.000Z",
-  "Time": "",
+  "Time": "12:00-17:30",
   "City": "Other",
   "Place": "Tsaghkadzor Ski Resort",
   "Type": "ski",
@@ -10,7 +10,7 @@
   "Link": "https://www.instagram.com/p/DhaxG1fNc4p/",
   "Description": "Enjoy your Sunday with DARK COFFEE at Winter Club. Good music, mountain views & après-ski vibes 🗻🎧",
   "Status": "✅ Live",
-  "Completeness": "⚠️ Missing: Time",
+  "Completeness": "✅ Complete",
   "source": "",
   "": "",
   "until": ""
@@ -2134,7 +2134,7 @@
   "City": "Yerevan",
   "Place": "PanProjekt Art Studio & Multidisciplinary Art Centre",
   "Type": "market",
-  "Price": "Check website",
+  "Price": "Free",
   "Link": "https://www.instagram.com/p/DhN0B3IAI3H/",
   "Description": "An end-of-year market by Buffet Collections and PanProjekt featuring selected vintage and second-hand tableware, home décor, and unique objects at special prices, including items for 2,000 and 5,000 AMD and newly discounted pieces.\n\nTraditional tea from a samovar will be served.\n\nAll proceeds support creative and educational projects by PanProjekt studio students.",
   "Status": "✅ Live",
