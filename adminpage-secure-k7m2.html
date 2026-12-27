@@ -582,7 +582,7 @@ function fmtUntil(raw){
 function fmtTime(raw){
   if(!raw) return '';
   const s=String(raw);
-  if(s.startsWith('1899-12-30T')){const d=new Date(s);let h=d.getUTCHours(),m=d.getUTCMinutes();const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap;}
+  if(/^1899-12-(29|30|31)T/.test(s)){/* a Sheets time cell: Yerevan's 1899 clock ran 2h58 ahead of UTC */const d=new Date(s),t=(d.getUTCHours()*60+d.getUTCMinutes()+178)%1440;let h=Math.floor(t/60),m=t%60;const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap;}
   return s;
 }
 

@@ -908,7 +908,7 @@ function parseSheetTime(raw){
   if(raw==null)return'';let s=String(raw).trim();if(!s)return'';
   const fmt=(h24,min)=>{const ap=h24>=12?'PM':'AM';let h=h24%12;if(h===0)h=12;return min?`${h}:${String(min).padStart(2,'0')} ${ap}`:`${h} ${ap}`;};
   const one=(p)=>{const m=String(p).trim().match(/(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(am|pm|a\.m\.|p\.m\.)?/i);if(!m)return'';let h=parseInt(m[1],10),min=m[2]?parseInt(m[2],10):0;const ap=m[3]?m[3].toLowerCase().replace(/\./g,''):'';if(ap==='am'){if(h===12)h=0;}else if(ap==='pm'){if(h!==12)h+=12;}if(h>23)h=h%24;return fmt(h,min);};
-  if(/^1899-12-30T/.test(s)){const d=new Date(s);return fmt(d.getUTCHours(),d.getUTCMinutes());}
+  if(/^1899-12-(29|30|31)T/.test(s)){/* a Sheets time cell: Yerevan's 1899 clock ran 2h58 ahead of UTC */const d=new Date(s),t=(d.getUTCHours()*60+d.getUTCMinutes()+178)%1440;return fmt(Math.floor(t/60),t%60);}
   const parts=s.split(/\s*(?:–|—|-|to|until)\s*/i);
   const out=parts.map(one).filter(Boolean);
   if(out.length>=2)return`${out[0]} – ${out[1]}`;
