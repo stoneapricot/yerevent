@@ -1,5 +1,21 @@
 [
  {
+  "name": "DARK COFFEE",
+  "Date": "2026-12-26T20:00:00.000Z",
+  "Time": "",
+  "City": "Other",
+  "Place": "Tsaghkadzor Ski Resort",
+  "Type": "ski",
+  "Price": "Check website",
+  "Link": "https://www.instagram.com/p/DhaxG1fNc4p/",
+  "Description": "Enjoy your Sunday with DARK COFFEE at Winter Club. Good music, mountain views & après-ski vibes 🗻🎧",
+  "Status": "✅ Live",
+  "Completeness": "⚠️ Missing: Time",
+  "source": "",
+  "": "",
+  "until": ""
+ },
+ {
   "name": "New Year Market: Oh No! I Forgot to Buy a Gift",
   "Date": "2024-12-28T20:00:00.000Z",
   "Time": "7 PM – 11 PM",
@@ -1450,7 +1466,7 @@
   "Link": "https://www.instagram.com/p/DhXtOicBOk-/",
   "Description": "Aram Khachaturian Concert Hall\n\nYerevan — at the heart of a musical celebration!\n\nThe Armenian National Philharmonic Orchestra presents the \"YEREVAN GALA\" concert, which brings together the cultural spirit of the capital, the charm of classical music, and a sense of grand celebration.\n\nAn evening destined to become one of the musical highlights of the New Year season.\n\nOrganizer: Armenian National Philharmonic Orchestra",
   "Status": "✅ Live",
-  "Completeness": "⚠️ Missing: Link",
+  "Completeness": "✅ Complete",
   "source": "",
   "": "",
   "until": ""
@@ -1594,7 +1610,7 @@
   "Link": "https://www.instagram.com/p/DhSLoIpxDEg/",
   "Description": "DRRED | STEEZE — JANUARY 04. Starting the new year with Drred & STEEZE behind the decks at The Gate. Two DJs, one dancefloor and a night full of energy. Get ready to kick off 2027 the right way. Date: January 04. Time: 23:00–03:00. Location: Sayat-Nova 2/8. For more information & table reservations: +374 93 150 051. See you behind the gate.",
   "Status": "✅ Live",
-  "Completeness": "⚠️ Missing: Time",
+  "Completeness": "✅ Complete",
   "source": "",
   "": "",
   "until": ""
