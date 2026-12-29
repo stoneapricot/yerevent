@@ -589,10 +589,12 @@ footer{background:#1f0d15;color:rgba(252,204,132,0.45);margin-top:0;font-family:
   .day-popup{width:calc(100vw - 88px);height:100vh;max-height:100vh;border-radius:0;}
   .day-popup-header{padding:12px 14px 10px;flex-shrink:0;}
   .day-popup-date{font-size:1rem;}
-  .day-popup-content{display:flex;flex-direction:column;flex:1;overflow:hidden;min-height:0;}
-  .day-map-col{flex:0 0 180px;border-right:none;border-bottom:1px solid var(--border);}
-  #dayMap{height:180px;}
-  .day-list-col{flex:1;overflow-y:auto;padding:10px 12px;min-height:0;}
+  /* the map scrolls away together with the list, so the events get the whole screen */
+  .day-popup-content{display:block;flex:1;overflow-y:auto;min-height:0;}
+  .day-map-col{height:180px;border-right:none;border-bottom:1px solid var(--border);}
+  #dayMap{height:180px;min-height:0;}
+  .day-list-col{overflow:visible;padding:10px 12px;}
+  .day-event-name{white-space:normal;}
 
   /* Detail modal */
   .overlay{padding:0;}
@@ -1351,6 +1353,7 @@ function openDayModal(dateStr){
     body.insertBefore(b,body.firstChild);
   }
   document.getElementById('dayOverlay').classList.add('open');
+  body.parentElement.scrollTop=0;
   document.getElementById('dayNavPrev').style.display='flex';
   document.getElementById('dayNavNext').style.display='flex';
   let sessionId=++dayMapMarkerId;
@@ -1374,7 +1377,7 @@ function openDayModal(dateStr){
           marker.bindPopup(`<div class="map-popup-name">${esc(ev.name)}</div><div class="map-popup-meta">${ev.time?'🕐 '+esc(ev.time):''}${ev.location?' · 📍 '+esc(ev.location):''}</div><span class="map-popup-tag" style="color:${s.color};background:${s.color}22;">${ev.type}</span><button class="map-popup-btn" id="daymapbtn-${mid}">View event →</button>`);
           marker.on('popupopen',()=>{
             rowEls.forEach(r=>r.classList.remove('highlighted'));
-            if(rowEls[idx]){rowEls[idx].classList.add('highlighted');rowEls[idx].scrollIntoView({block:'nearest',behavior:'smooth'});}
+            if(rowEls[idx]){rowEls[idx].classList.add('highlighted');/* on phones that would scroll the map itself away */if(getComputedStyle(body).overflowY!=='visible')rowEls[idx].scrollIntoView({block:'nearest',behavior:'smooth'});}
             setTimeout(()=>{const btn=document.getElementById(`daymapbtn-${mid}`);if(btn)btn.onclick=()=>{document.getElementById('backBtn').style.display='inline-flex';document.getElementById('detailOverlay').classList.add('open');openDetail(ev);};},50);
           });
           marker.on('popupclose',()=>{if(rowEls[idx])rowEls[idx].classList.remove('highlighted');});
