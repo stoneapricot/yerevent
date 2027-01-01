@@ -2,7 +2,7 @@
  {
   "name": "Tribute to Hans Zimmer: Mystery Ensemble",
   "Date": "2027-01-28T20:00:00.000Z",
-  "Time": "19:30",
+  "Time": "7:30 PM",
   "City": "Yerevan",
   "Place": "National Centre of Chamber Music",
   "Type": "concert",
@@ -18,7 +18,7 @@
  {
   "name": "Armenian New Year and Christmas",
   "Date": "2027-01-16T20:00:00.000Z",
-  "Time": "1899-12-30T17:32:00.000Z",
+  "Time": "8:30 PM",
   "City": "Yerevan",
   "Place": "Armenian National Opera and Ballet Theatre",
   "Type": "christmas",
@@ -34,7 +34,7 @@
  {
   "name": "Paradiso: Paul Melnichuk",
   "Date": "2027-01-02T20:00:00.000Z",
-  "Time": "1899-12-30T20:02:00.000Z",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "nightlife",
@@ -50,7 +50,7 @@
  {
   "name": "Karen Shahbazyan & Dicere6",
   "Date": "2027-01-01T20:00:00.000Z",
-  "Time": "1899-12-30T20:02:00.000Z",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "nightlife",
@@ -96,8 +96,8 @@
   "until": ""
  },
  {
-  "name": "@mhergalstyan b2b @tommyfingerjr",
-  "Date": "2026-12-31T20:00:00.000Z",
+  "name": "Meyer b2b Tommy Finger Jr",
+  "Date": "January 1, 2027",
   "Time": "",
   "City": "Yerevan",
   "Place": "",
@@ -146,7 +146,7 @@
  {
   "name": "Tricolor Yerevan Run: Special Edition for the 35th Anniversary of the Armed Forces of the Republic of Armenia",
   "Date": "2027-01-27T20:00:00.000Z",
-  "Time": "1899-12-30T10:02:00.000Z",
+  "Time": "1 PM",
   "City": "Yerevan",
   "Place": "Hrazdan Gorge, near Florence Restaurant",
   "Type": "activities",
@@ -162,7 +162,7 @@
  {
   "name": "Ararat-Armenia vs Celje (UEFA Europa League)",
   "Date": "2027-01-20T20:00:00.000Z",
-  "Time": "1899-12-30T18:47:00.000Z",
+  "Time": "9:45 PM",
   "City": "Yerevan",
   "Place": "Vazgen Sargsyan Republican Stadium",
   "Type": "sports",
@@ -178,7 +178,7 @@
  {
   "name": "B'Nur Pastry Workshop: Part 2",
   "Date": "2027-01-09T20:00:00.000Z",
-  "Time": "1899-12-30T11:02:00.000Z",
+  "Time": "2 PM",
   "City": "Yerevan",
   "Place": "Backyard",
   "Type": "educational",
@@ -194,7 +194,7 @@
  {
   "name": "FEBRUARY 13 | EQUINOX: FESTIVAL | 2027",
   "Date": "2027-02-12T20:00:00.000Z",
-  "Time": "16:00",
+  "Time": "4 PM",
   "City": "Yerevan",
   "Place": "Eventhub Yerevan",
   "Type": "festival",
@@ -210,7 +210,7 @@
  {
   "name": "Organ Music Concert",
   "Date": "2027-01-22T20:00:00.000Z",
-  "Time": "1899-12-30T16:02:00.000Z",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Komitas Chamber Music Hall",
   "Type": "concert",
@@ -226,7 +226,7 @@
  {
   "name": "Densel",
   "Date": "2027-01-02T20:00:00.000Z",
-  "Time": "1899-12-30T19:02:00.000Z",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -242,7 +242,7 @@
  {
   "name": "Nebell",
   "Date": "2027-01-01T20:00:00.000Z",
-  "Time": "1899-12-30T19:02:00.000Z",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -258,7 +258,7 @@
  {
   "name": "New Year welcome at Rambalkoshe",
   "Date": "2026-12-30T20:00:00.000Z",
-  "Time": "1899-12-30T15:02:00.000Z",
+  "Time": "6 PM",
   "City": "Other",
   "Place": "Rambalkoshe gallery, Getapnya 102, Dilijan",
   "Type": "new year",
@@ -290,7 +290,7 @@
  {
   "name": "New Year's Eve Concert at Shahumyan Square",
   "Date": "2026-12-30T20:00:00.000Z",
-  "Time": "1899-12-30T20:02:00.000Z",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Shahumyan Square",
   "Type": "new year",
@@ -306,7 +306,7 @@
  {
   "name": "New Year's Eve at Bar 13",
   "Date": "2026-12-30T20:00:00.000Z",
-  "Time": "1899-12-30T19:02:00.000Z",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Bar 13",
   "Type": "new year",
@@ -338,7 +338,7 @@
  {
   "name": "A • Eclectic Jazz",
   "Date": "2026-12-29T20:00:00.000Z",
-  "Time": "1899-12-30T19:02:00.000Z",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "concert",
@@ -354,7 +354,7 @@
  {
   "name": "Liparit Avetisyan",
   "Date": "2027-01-25T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Aram Khachaturian Concert Hall",
   "Type": "concert",
@@ -370,7 +370,7 @@
  {
   "name": "House Without Borders",
   "Date": "2027-01-15T20:00:00.000Z",
-  "Time": "1899-12-30T17:02:00.000Z",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Banderego Bar",
   "Type": "nightlife",
@@ -450,7 +450,7 @@
  {
   "name": "Karina Arustamyan & The Band",
   "Date": "2026-12-30T20:00:00.000Z",
-  "Time": "1899-12-30T19:02:00.000Z",
+  "Time": "10 PM",
   "City": "Other",
   "Place": "Green Door by Dili Town",
   "Type": "new year",
@@ -482,7 +482,7 @@
  {
   "name": "New Year Fair Concert with Karina Arustamyan and The Band",
   "Date": "2026-12-29T20:00:00.000Z",
-  "Time": "1899-12-30T16:32:00.000Z",
+  "Time": "7:30 PM",
   "City": "Yerevan",
   "Place": "Shahumyan Square New Year Fair",
   "Type": "new year",
@@ -530,7 +530,7 @@
  {
   "name": "One Last Party Before the New Year",
   "Date": "2026-12-29T20:00:00.000Z",
-  "Time": "1899-12-30T16:02:00.000Z",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Backyard",
   "Type": "new year",
@@ -546,7 +546,7 @@
  {
   "name": "Midnight Avenue & The UltraViolet",
   "Date": "2026-12-31T20:00:00.000Z",
-  "Time": "1899-12-29T22:02:00.000Z",
+  "Time": "1 AM",
   "City": "Yerevan",
   "Place": "Ulikhanyan Club",
   "Type": "new year",
@@ -610,7 +610,7 @@
  {
   "name": "Shahumyan Park New Year Fair",
   "Date": "2026-12-27T20:00:00.000Z",
-  "Time": "1899-12-30T09:02:00.000Z",
+  "Time": "12 PM",
   "City": "Yerevan",
   "Place": "Yerevan 2750th Anniversary Park",
   "Type": "new year",
@@ -626,7 +626,7 @@
  {
   "name": "Christmas Exhibition",
   "Date": "2027-01-05T20:00:00.000Z",
-  "Time": "1899-12-30T16:02:00.000Z",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "13:20 (Nalbandyan 43/3)",
   "Type": "exhibition",
@@ -642,7 +642,7 @@
  {
   "name": "DARK COFFEE",
   "Date": "2026-12-26T20:00:00.000Z",
-  "Time": "12:00-17:30",
+  "Time": "12 PM – 5:30 PM",
   "City": "Other",
   "Place": "Tsaghkadzor Ski Resort",
   "Type": "ski",
@@ -706,7 +706,7 @@
  {
   "name": "After Hours: Arni Rock & Hayk Apricota",
   "Date": "2026-12-31T20:00:00.000Z",
-  "Time": "00:30",
+  "Time": "12:30 AM",
   "City": "Yerevan",
   "Place": "Serena",
   "Type": "new year",
@@ -738,7 +738,7 @@
  {
   "name": "Christmas TangoKiz",
   "Date": "2026-12-26T20:00:00.000Z",
-  "Time": "1899-12-30T14:02:00.000Z",
+  "Time": "5 PM",
   "City": "Yerevan",
   "Place": "Common Ground Books & Spirits",
   "Type": "christmas",
@@ -786,7 +786,7 @@
  {
   "name": "First Night of 2027",
   "Date": "2026-12-31T20:00:00.000Z",
-  "Time": "1899-12-29T23:02:00.000Z",
+  "Time": "2 AM",
   "City": "Yerevan",
   "Place": "Illusion",
   "Type": "new year",
@@ -802,7 +802,7 @@
  {
   "name": "2027 NYE Party",
   "Date": "2026-12-31T20:00:00.000Z",
-  "Time": "1899-12-29T22:02:00.000Z",
+  "Time": "1 AM",
   "City": "Yerevan",
   "Place": "Calumet Ethnic Lounge Bar",
   "Type": "new year",
@@ -818,7 +818,7 @@
  {
   "name": "A New Year's Affair at Process",
   "Date": "2026-12-30T20:00:00.000Z",
-  "Time": "1899-12-29T22:02:00.000Z",
+  "Time": "1 AM",
   "City": "Yerevan",
   "Place": "Process",
   "Type": "new year",
@@ -898,7 +898,7 @@
  {
   "name": "Pareidolia Farewell Concert",
   "Date": "2026-12-23T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "The Venue",
   "Type": "concert",
@@ -930,7 +930,7 @@
  {
   "name": "Evening Run",
   "Date": "2026-12-22T20:00:00.000Z",
-  "Time": "18:30",
+  "Time": "6:30 PM",
   "City": "Yerevan",
   "Place": "Karen Demirchyan Sports and Concerts Complex",
   "Type": "sports",
@@ -962,7 +962,7 @@
  {
   "name": "Free Market",
   "Date": "2026-12-20T20:00:00.000Z",
-  "Time": "16:00",
+  "Time": "4 PM",
   "City": "Yerevan",
   "Place": "FamilySearch Center",
   "Type": "market",
@@ -978,7 +978,7 @@
  {
   "name": "The Christmas Miracle",
   "Date": "2026-12-20T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "National Centre of Chamber Music",
   "Type": "christmas",
@@ -1010,7 +1010,7 @@
  {
   "name": "Sheverse Concert",
   "Date": "2026-12-19T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "The Venue",
   "Type": "concert",
@@ -1026,7 +1026,7 @@
  {
   "name": "Kouchi Blues",
   "Date": "2026-12-19T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "concert",
@@ -1058,7 +1058,7 @@
  {
   "name": "Narek Simonian",
   "Date": "2026-12-18T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Backyard",
   "Type": "concert",
@@ -1074,7 +1074,7 @@
  {
   "name": "Hessiless All Night Long",
   "Date": "2026-12-18T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "nightlife",
@@ -1106,7 +1106,7 @@
  {
   "name": "Achilla: DJ Set",
   "Date": "2026-12-18T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -1138,7 +1138,7 @@
  {
   "name": "Henna Onna",
   "Date": "2026-12-17T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Backyard",
   "Type": "nightlife",
@@ -1154,7 +1154,7 @@
  {
   "name": "Armenian Groovoyage: D.Zúk & Jacob",
   "Date": "2026-12-17T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -1170,7 +1170,7 @@
  {
   "name": "Ani Yavrents & Fleur d'Orange",
   "Date": "2026-12-17T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "nightlife",
@@ -1202,7 +1202,7 @@
  {
   "name": "Kruzhochki Run",
   "Date": "2026-12-16T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Karen Demirchyan Sports and Concerts Complex",
   "Type": "sports",
@@ -1218,7 +1218,7 @@
  {
   "name": "Lush & Yak Yak Yak",
   "Date": "2026-12-16T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Backyard",
   "Type": "concert",
@@ -1234,7 +1234,7 @@
  {
   "name": "Tabule Band: Jazz, Funk, Fusion",
   "Date": "2026-12-16T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "concert",
@@ -1282,7 +1282,7 @@
  {
   "name": "Parajanov – Pasolini – Fellini – Guerra: Director, Screenwriter as an Artist",
   "Date": "2026-12-14T20:00:00.000Z",
-  "Time": "18:30",
+  "Time": "6:30 PM",
   "City": "Yerevan",
   "Place": "Sergei Parajanov Museum",
   "Type": "exhibition",
@@ -1298,7 +1298,7 @@
  {
   "name": "Open Decks",
   "Date": "2026-12-14T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -1314,7 +1314,7 @@
  {
   "name": "Yervand Yerkanyan 75",
   "Date": "2026-12-13T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "National Centre of Chamber Music",
   "Type": "concert",
@@ -1330,7 +1330,7 @@
  {
   "name": "Christmas Songs",
   "Date": "2026-12-13T20:00:00.000Z",
-  "Time": "18:00",
+  "Time": "6 PM",
   "City": "Yerevan",
   "Place": "Amiryan 26, Yerevan, Armenia",
   "Type": "christmas",
@@ -1346,7 +1346,7 @@
  {
   "name": "Pre-Holiday Market",
   "Date": "2026-12-12T20:00:00.000Z",
-  "Time": "15:00",
+  "Time": "3 PM",
   "City": "Yerevan",
   "Place": "Spot",
   "Type": "market",
@@ -1362,7 +1362,7 @@
  {
   "name": "Rena De Duo",
   "Date": "2026-12-12T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "concert",
@@ -1410,7 +1410,7 @@
  {
   "name": "Inturist, Pepsi Kolya & Yakyakyak",
   "Date": "2026-12-11T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "nightlife",
@@ -1442,7 +1442,7 @@
  {
   "name": "Scruniversal: Henna Onna, Scruscru, Cipcura",
   "Date": "2026-12-10T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "nightlife",
@@ -1458,7 +1458,7 @@
  {
   "name": "Live Jazz: Davit Petrosyan & Karen Grigoryan",
   "Date": "2026-12-10T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Backyard",
   "Type": "concert",
@@ -1506,7 +1506,7 @@
  {
   "name": "Bottle Cap Sorting for Recycling",
   "Date": "2026-12-08T20:00:00.000Z",
-  "Time": "18:00",
+  "Time": "6 PM",
   "City": "Yerevan",
   "Place": "Green Green Eco Center",
   "Type": "social",
@@ -1522,7 +1522,7 @@
  {
   "name": "Grigor Khanjyan: Book Illustrations",
   "Date": "2026-12-08T20:00:00.000Z",
-  "Time": "15:00",
+  "Time": "3 PM",
   "City": "Yerevan",
   "Place": "National Library of Armenia",
   "Type": "exhibition",
@@ -1554,7 +1554,7 @@
  {
   "name": "Artisanal Intelligence",
   "Date": "2026-12-07T20:00:00.000Z",
-  "Time": "17:00",
+  "Time": "5 PM",
   "City": "Yerevan",
   "Place": "AHA Collective",
   "Type": "exhibition",
@@ -1570,7 +1570,7 @@
  {
   "name": "Tchaikovsky: Symphony No. 6 “Pathétique”",
   "Date": "2026-12-06T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Armenian National Opera and Ballet Theatre",
   "Type": "concert",
@@ -1586,7 +1586,7 @@
  {
   "name": "Botanichesky Longrun",
   "Date": "2026-12-05T20:00:00.000Z",
-  "Time": "10:00",
+  "Time": "10 AM",
   "City": "Yerevan",
   "Place": "Yerevan Botanical Garden",
   "Type": "sports",
@@ -1634,7 +1634,7 @@
  {
   "name": "Teádor Monk: All Night Long",
   "Date": "2026-12-04T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "nightlife",
@@ -1650,7 +1650,7 @@
  {
   "name": "Deux M DJ Set",
   "Date": "2026-12-04T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -1698,7 +1698,7 @@
  {
   "name": "Shoushi Kouchi Blues: Live Music",
   "Date": "2026-12-02T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "concert",
@@ -1730,7 +1730,7 @@
  {
   "name": "Morning Run",
   "Date": "2026-12-01T20:00:00.000Z",
-  "Time": "07:00",
+  "Time": "7 AM",
   "City": "Yerevan",
   "Place": "Yerevan Botanical Garden",
   "Type": "sports",
@@ -1746,7 +1746,7 @@
  {
   "name": "Night Found Solo Exhibition Opening",
   "Date": "2026-12-01T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "exhibition",
@@ -1762,7 +1762,7 @@
  {
   "name": "Armat DJ School Party",
   "Date": "2026-11-30T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -1810,7 +1810,7 @@
  {
   "name": "Live Music: Arus",
   "Date": "2026-11-28T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "concert",
@@ -1842,7 +1842,7 @@
  {
   "name": "Same & Nebell",
   "Date": "2026-11-27T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "nightlife",
@@ -1858,7 +1858,7 @@
  {
   "name": "Cosmos Hakimian DJ Set",
   "Date": "2026-11-27T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -1906,7 +1906,7 @@
  {
   "name": "Konstantin Abgaryants & Aleksandr Darbinyan",
   "Date": "2026-11-25T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "concert",
@@ -1938,7 +1938,7 @@
  {
   "name": "Space Monkey: DJ Set",
   "Date": "2026-11-24T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -2002,7 +2002,7 @@
  {
   "name": "The Gate: Deep Face & DJ Anya",
   "Date": "2027-01-01T20:00:00.000Z",
-  "Time": "1899-12-30T20:02:00.000Z",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "The Gate",
   "Type": "nightlife",
@@ -2066,7 +2066,7 @@
  {
   "name": "Anna Mayilyan Vocal Trio",
   "Date": "2027-01-13T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Aram Khachaturian House-Museum",
   "Type": "concert",
@@ -2098,7 +2098,7 @@
  {
   "name": "Yerevan Gala",
   "Date": "2027-01-11T20:00:00.000Z",
-  "Time": "19:30",
+  "Time": "7:30 PM",
   "City": "Yerevan",
   "Place": "Aram Khachaturian Concert Hall",
   "Type": "concert",
@@ -2114,7 +2114,7 @@
  {
   "name": "\"HOME ALONE\" | Featuring a live performance by the Philharmonic Orchestra and a screening of beloved scenes from the film.",
   "Date": "2027-01-08T20:00:00.000Z",
-  "Time": "16:00",
+  "Time": "4 PM",
   "City": "Yerevan",
   "Place": "Aram Khachaturian Concert Hall",
   "Type": "christmas",
@@ -2162,7 +2162,7 @@
  {
   "name": "SOUND OF CHRISTMAS | \"BARBAR\"",
   "Date": "2027-01-06T20:00:00.000Z",
-  "Time": "19:30",
+  "Time": "7:30 PM",
   "City": "Yerevan",
   "Place": "Aram Khachaturian Concert Hall",
   "Type": "christmas",
@@ -2194,7 +2194,7 @@
  {
   "name": "Christmas – Spiritual and Classical Concert",
   "Date": "2027-01-05T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Aram Khachaturian Concert Hall",
   "Type": "christmas",
@@ -2210,7 +2210,7 @@
  {
   "name": "Terror Night Vol. 1",
   "Date": "2027-01-05T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "ToneLab Studio",
   "Type": "concert",
@@ -2258,7 +2258,7 @@
  {
   "name": "Nebell, Same, Hessiless",
   "Date": "2027-01-02T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "House of Writers",
   "Type": "nightlife",
@@ -2290,7 +2290,7 @@
  {
   "name": "Dandagh Artasahmanyan",
   "Date": "2027-01-01T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Bak75",
   "Type": "new year",
@@ -2306,7 +2306,7 @@
  {
   "name": "Winter DiliRock",
   "Date": "2027-01-01T20:00:00.000Z",
-  "Time": "18:00",
+  "Time": "6 PM",
   "City": "Other",
   "Place": "Dilijan",
   "Type": "festival",
@@ -2322,7 +2322,7 @@
  {
   "name": "Hov Live, Is, Mikkkkro, St Nuriar and Qi",
   "Date": "2027-01-01T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "House of Writers",
   "Type": "nightlife",
@@ -2338,7 +2338,7 @@
  {
   "name": "Christmas Night",
   "Date": "2027-01-01T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "The Gate Club",
   "Type": "christmas",
@@ -2354,7 +2354,7 @@
  {
   "name": "The Theater: Cioz",
   "Date": "2027-01-01T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Teryan 91",
   "Type": "nightlife",
@@ -2370,7 +2370,7 @@
  {
   "name": "New Year Night: DJ Edgar & DJ Musa",
   "Date": "2026-12-31T20:00:00.000Z",
-  "Time": "01:30",
+  "Time": "1:30 AM",
   "City": "Yerevan",
   "Place": "Aura Lounge",
   "Type": "new year",
@@ -2386,7 +2386,7 @@
  {
   "name": "New Year Party",
   "Date": "2026-12-31T20:00:00.000Z",
-  "Time": "01:00",
+  "Time": "1 AM",
   "City": "Yerevan",
   "Place": "Tom Collins",
   "Type": "new year",
@@ -2402,7 +2402,7 @@
  {
   "name": "Winter DiliRock",
   "Date": "2026-12-31T20:00:00.000Z",
-  "Time": "11:00",
+  "Time": "11 AM",
   "City": "Other",
   "Place": "Dilijan",
   "Type": "festival",
@@ -2418,7 +2418,7 @@
  {
   "name": "New Year ClubNight",
   "Date": "2026-12-31T20:00:00.000Z",
-  "Time": "01:00",
+  "Time": "1 AM",
   "City": "Yerevan",
   "Place": "Bak75",
   "Type": "new year",
@@ -2450,7 +2450,7 @@
  {
   "name": "New Year: Estilo Español",
   "Date": "2026-12-30T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Centro Hispano",
   "Type": "new year",
@@ -2498,7 +2498,7 @@
  {
   "name": "New Year's Eve: Sona Ghulkasyan & Karen Grigoryan Quartet",
   "Date": "2026-12-30T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Camilla Yerevan",
   "Type": "new year",
@@ -2546,7 +2546,7 @@
  {
   "name": "Tiki Paradiso 2027",
   "Date": "2026-12-30T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "new year",
@@ -2562,7 +2562,7 @@
  {
   "name": "New Year’s Night",
   "Date": "2026-12-30T20:00:00.000Z",
-  "Time": "01:00",
+  "Time": "1 AM",
   "City": "Yerevan",
   "Place": "House of Writers",
   "Type": "new year",
@@ -2578,7 +2578,7 @@
  {
   "name": "Jazz-Folk: Vahagn Hayrapetyan and Armenian Colors",
   "Date": "2026-12-30T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Armenian National Opera and Ballet Theatre",
   "Type": "new year",
@@ -2610,7 +2610,7 @@
  {
   "name": "New Year 2027: MOCT x RAMBALKOSHE",
   "Date": "2026-12-30T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Hayfilm",
   "Type": "new year",
@@ -2642,7 +2642,7 @@
  {
   "name": "Vienna Gala",
   "Date": "2026-12-29T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Aram Khachaturian Concert Hall",
   "Type": "concert",
@@ -2658,7 +2658,7 @@
  {
   "name": "Ice Rink Party: DJ Gogoo",
   "Date": "2026-12-29T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Gazprom Armenia Educational-Sport Complex",
   "Type": "new year",
@@ -2674,7 +2674,7 @@
  {
   "name": "Grogue and Onkomysh",
   "Date": "2026-12-29T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Muha",
   "Type": "concert",
@@ -2706,7 +2706,7 @@
  {
   "name": "New Year Party: Vessbroz & Shant Ko",
   "Date": "2026-12-29T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "The Gate Club",
   "Type": "new year",
@@ -2722,7 +2722,7 @@
  {
   "name": "Radiohead Tribute Concert",
   "Date": "2026-12-28T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "ToneLab Studio",
   "Type": "concert",
@@ -2738,7 +2738,7 @@
  {
   "name": "Vienna Gala",
   "Date": "2026-12-27T20:00:00.000Z",
-  "Time": "20:30",
+  "Time": "8:30 PM",
   "City": "Yerevan",
   "Place": "One & Only Theatre, Seven Visions Resort and Places, The Dvin",
   "Type": "concert",
@@ -2754,7 +2754,7 @@
  {
   "name": "New Year Masquerade Party",
   "Date": "2026-12-26T20:00:00.000Z",
-  "Time": "18:00",
+  "Time": "6 PM",
   "City": "Yerevan",
   "Place": "Pul",
   "Type": "new year",
@@ -2770,7 +2770,7 @@
  {
   "name": "Vintage & Second Hand Market",
   "Date": "2026-12-26T20:00:00.000Z",
-  "Time": "12:00",
+  "Time": "12 PM",
   "City": "Yerevan",
   "Place": "PanProjekt Art Studio & Multidisciplinary Art Centre",
   "Type": "market",
@@ -2786,7 +2786,7 @@
  {
   "name": "Aki Fest: Christmas Edition",
   "Date": "2026-12-26T20:00:00.000Z",
-  "Time": "12:00",
+  "Time": "12 PM",
   "City": "Yerevan",
   "Place": "Aki Fest",
   "Type": "christmas",
@@ -2834,7 +2834,7 @@
  {
   "name": "Christmas Special: Rafael Petrossian Trio",
   "Date": "2026-12-26T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Varpet",
   "Type": "christmas",
@@ -2850,7 +2850,7 @@
  {
   "name": "DJ JOG",
   "Date": "2026-12-26T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Bak75",
   "Type": "nightlife",
@@ -2866,7 +2866,7 @@
  {
   "name": "Pablo G: Vinyl Session",
   "Date": "2026-12-26T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -2882,7 +2882,7 @@
  {
   "name": "Artyom Manukyan and Shhau",
   "Date": "2026-12-25T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Backyard",
   "Type": "concert",
@@ -2914,7 +2914,7 @@
  {
   "name": "Clubnight",
   "Date": "2026-12-25T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "House of Writers",
   "Type": "nightlife",
@@ -2930,7 +2930,7 @@
  {
   "name": "Tonelab Christmas Fest",
   "Date": "2026-12-25T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "ToneLab Studio",
   "Type": "christmas",
@@ -2962,7 +2962,7 @@
  {
   "name": "Christmas Market",
   "Date": "2026-12-25T20:00:00.000Z",
-  "Time": "15:00",
+  "Time": "3 PM",
   "City": "Yerevan",
   "Place": "Varpet",
   "Type": "christmas",
@@ -2978,7 +2978,7 @@
  {
   "name": "Paradigm: Thimble",
   "Date": "2026-12-25T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Hayfilm",
   "Type": "nightlife",
@@ -2994,7 +2994,7 @@
  {
   "name": "Bhadlle",
   "Date": "2026-12-25T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -3010,7 +3010,7 @@
  {
   "name": "New Year Warm-Up: FGF, Pilibboss & Reeuq",
   "Date": "2026-12-25T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "new year",
@@ -3026,7 +3026,7 @@
  {
   "name": "Hayk Mirzoyan",
   "Date": "2026-12-24T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Backyard",
   "Type": "concert",
@@ -3058,7 +3058,7 @@
  {
   "name": "The Rafael Petrossian Trio",
   "Date": "2026-12-24T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Varpet",
   "Type": "concert",
@@ -3074,7 +3074,7 @@
  {
   "name": "New Year Art Market",
   "Date": "2026-12-24T20:00:00.000Z",
-  "Time": "11:00",
+  "Time": "11 AM",
   "City": "Yerevan",
   "Place": "Arar Gallery",
   "Type": "new year",
@@ -3106,7 +3106,7 @@
  {
   "name": "SXCM w/ KRL MX & PER PLEKS",
   "Date": "2026-12-24T20:00:00.000Z",
-  "Time": "23:59",
+  "Time": "11:59 PM",
   "City": "Yerevan",
   "Place": "Hayfilm",
   "Type": "nightlife",
@@ -3122,7 +3122,7 @@
  {
   "name": "Stardust: Volodymyr Gnatenko",
   "Date": "2026-12-24T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "How",
   "Type": "nightlife",
@@ -3138,7 +3138,7 @@
  {
   "name": "New Year Warm-Up: Ayvazovsky & Erik Dallakyan",
   "Date": "2026-12-24T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "new year",
@@ -3154,7 +3154,7 @@
  {
   "name": "Tonelab Christmas Fest",
   "Date": "2026-12-24T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "ToneLab Studio",
   "Type": "christmas",
@@ -3170,7 +3170,7 @@
  {
   "name": "Henna Onna",
   "Date": "2026-12-24T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -3538,7 +3538,7 @@
  {
   "name": "No Electricity Night",
   "Date": "2026-12-04T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "House of Margot",
   "Type": "concert",
@@ -3618,7 +3618,7 @@
  {
   "name": "SHÓK: DJ Set",
   "Date": "2026-12-03T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "concert",
@@ -3666,7 +3666,7 @@
  {
   "name": "What Is Inclusivity?",
   "Date": "2026-12-03T20:00:00.000Z",
-  "Time": "13:00",
+  "Time": "1 PM",
   "City": "Yerevan",
   "Place": "HayArt Center",
   "Type": "educational",
@@ -3682,7 +3682,7 @@
  {
   "name": "Setter",
   "Date": "2026-12-03T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "13:20 Bar",
   "Type": "nightlife",
@@ -3714,7 +3714,7 @@
  {
   "name": "Friends Bartending: Eduard Giria",
   "Date": "2026-12-03T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "social",
@@ -3730,7 +3730,7 @@
  {
   "name": "MOCT: Mtvare, Kamunts, Hopdop",
   "Date": "2026-12-03T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Hayfilm",
   "Type": "nightlife",
@@ -4114,7 +4114,7 @@
  {
   "name": "DJ Set: Tindrum",
   "Date": "2026-11-21T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Varpet",
   "Type": "concert",
@@ -4178,7 +4178,7 @@
  {
   "name": "Outdoor Swap and Garage Sale",
   "Date": "2026-11-28T20:00:00.000Z",
-  "Time": "12:00",
+  "Time": "12 PM",
   "City": "Yerevan",
   "Place": "Letters and Numbers Coworking Coffee Shop",
   "Type": "social",
@@ -4210,7 +4210,7 @@
  {
   "name": "Artyom Manukyan & Shhau",
   "Date": "2026-11-20T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Varpet",
   "Type": "concert",
@@ -4226,7 +4226,7 @@
  {
   "name": "Decay & Keshabyan",
   "Date": "2026-11-20T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "nightlife",
@@ -4242,7 +4242,7 @@
  {
   "name": "Jägermeister Weekend: DIANA’s",
   "Date": "2026-11-20T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -4258,7 +4258,7 @@
  {
   "name": "PABLO G: Hip-Hop Cassette DJ Set",
   "Date": "2026-11-20T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Spot",
   "Type": "nightlife",
@@ -4274,7 +4274,7 @@
  {
   "name": "Nobody's Watching: The Lo-Fi Dance Party",
   "Date": "2026-11-20T20:00:00.000Z",
-  "Time": "20:30",
+  "Time": "8:30 PM",
   "City": "Yerevan",
   "Place": "The Venue",
   "Type": "social",
@@ -4290,7 +4290,7 @@
  {
   "name": "ArAr Selected: andmiro",
   "Date": "2026-11-20T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Arar Gallery",
   "Type": "exhibition",
@@ -4306,7 +4306,7 @@
  {
   "name": "Run & Brunch × Zielinski & Rozen",
   "Date": "2026-11-20T20:00:00.000Z",
-  "Time": "09:30",
+  "Time": "9:30 AM",
   "City": "Yerevan",
   "Place": "The Academy",
   "Type": "social",
@@ -4338,7 +4338,7 @@
  {
   "name": "Louisa Bosabalian: The Singer's Return",
   "Date": "2026-11-25T20:00:00.000Z",
-  "Time": "17:00",
+  "Time": "5 PM",
   "City": "Yerevan",
   "Place": "Komitas Museum-Institute",
   "Type": "exhibition",
@@ -4354,7 +4354,7 @@
  {
   "name": "About Each Other: Graphic Novels",
   "Date": "2026-11-25T20:00:00.000Z",
-  "Time": "17:00",
+  "Time": "5 PM",
   "City": "Yerevan",
   "Place": "State Academy of Fine Arts of Armenia",
   "Type": "exhibition",
@@ -4386,7 +4386,7 @@
  {
   "name": "Instinct and Mind",
   "Date": "2026-11-30T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Buzand 3/1",
   "Type": "exhibition",
@@ -4402,7 +4402,7 @@
  {
   "name": "Autumn Colors Exhibition",
   "Date": "2026-11-24T20:00:00.000Z",
-  "Time": "12:00",
+  "Time": "12 PM",
   "City": "Yerevan",
   "Place": "Hovhannes Toumanian Museum",
   "Type": "exhibition",
@@ -4418,7 +4418,7 @@
  {
   "name": "Davit Depoyan: Solo Exhibition & Sale",
   "Date": "2026-11-21T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Pyunik Development Centre",
   "Type": "exhibition",
@@ -4434,7 +4434,7 @@
  {
   "name": "One Painting, One Story: Mikhail Vrubel",
   "Date": "2026-11-19T20:00:00.000Z",
-  "Time": "11:00",
+  "Time": "11 AM",
   "City": "Yerevan",
   "Place": "Museum of Russian Art",
   "Type": "exhibition",
@@ -4450,7 +4450,7 @@
  {
   "name": "Artur Manukyan: Multidimensional Forms",
   "Date": "2026-11-18T20:00:00.000Z",
-  "Time": "18:00",
+  "Time": "6 PM",
   "City": "Yerevan",
   "Place": "Martiros Saryan House-Museum",
   "Type": "exhibition",
@@ -4642,7 +4642,7 @@
  {
   "name": "Yerevan Wind Orchestra in Kapan",
   "Date": "2026-11-12T20:00:00.000Z",
-  "Time": "18:00",
+  "Time": "6 PM",
   "City": "Kapan",
   "Place": "",
   "Type": "concert",
@@ -4674,7 +4674,7 @@
  {
   "name": "Magical Melodies",
   "Date": "2026-11-26T20:00:00.000Z",
-  "Time": "14:30",
+  "Time": "2:30 PM",
   "City": "Gyumri",
   "Place": "Gyumri State Orchestra of Folk Instruments",
   "Type": "concert",
@@ -4994,7 +4994,7 @@
  {
   "name": "The Best of ABBA | Armenian National Philharmonic Orchestra",
   "Date": "2026-11-11T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Aram Khachaturian Concert Hall",
   "Type": "concert",
@@ -5074,7 +5074,7 @@
  {
   "name": "MOCT: Nene H & Timur Basha",
   "Date": "2026-11-12T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Hayfilm",
   "Type": "nightlife",
@@ -5106,7 +5106,7 @@
  {
   "name": "Pablo G: DJ Set",
   "Date": "2026-11-06T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -5138,7 +5138,7 @@
  {
   "name": "Karen Shahbazyan Invites DJ Strip",
   "Date": "2026-11-06T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "nightlife",
@@ -5250,7 +5250,7 @@
  {
   "name": "Boo MTB Challenge",
   "Date": "November 7, 2026",
-  "Time": "11:00",
+  "Time": "11 AM",
   "City": "Yerevan",
   "Place": "Boo Mountain Bike Park",
   "Type": "sports",
@@ -5266,7 +5266,7 @@
  {
   "name": "Ascent to Mt. Ara from the Northern Route",
   "Date": "2026-11-06T20:00:00.000Z",
-  "Time": "08:00",
+  "Time": "8 AM",
   "City": "Yerevan",
   "Place": "Martiros Saryan Park",
   "Type": "activities",
@@ -5298,7 +5298,7 @@
  {
   "name": "The Music Corner Sessions: DJ in the House",
   "Date": "2026-11-05T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "House of Margot",
   "Type": "concert",
@@ -5330,7 +5330,7 @@
  {
   "name": "3 Years of Stardust",
   "Date": "2026-11-05T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "How",
   "Type": "nightlife",
@@ -5346,7 +5346,7 @@
  {
   "name": "Samsara Community: Third Edition",
   "Date": "November 6, 2026",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Ora Bar",
   "Type": "nightlife",
@@ -5394,7 +5394,7 @@
  {
   "name": "Artsakh State Jazz Orchestra",
   "Date": "2026-11-03T20:00:00.000Z",
-  "Time": "20:30",
+  "Time": "8:30 PM",
   "City": "Yerevan",
   "Place": "Ulikhanyan Club",
   "Type": "concert",
@@ -5426,7 +5426,7 @@
  {
   "name": "Esthetic Joys Pool Tournament",
   "Date": "November 4, 2026",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "social",
@@ -5458,7 +5458,7 @@
  {
   "name": "Tim Burton’s Universe: Mystery Ensemble",
   "Date": "2026-10-29T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "National Centre of Chamber Music",
   "Type": "concert",
@@ -5746,7 +5746,7 @@
  {
   "name": "Halloween: Arni Rock and Hellobarevprivet",
   "Date": "2026-10-30T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Yerevan Botanical Garden",
   "Type": "social",
@@ -5762,7 +5762,7 @@
  {
   "name": "Nemra",
   "Date": "2026-10-29T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Yerevan 2750th Anniversary Park",
   "Type": "social",
@@ -5778,7 +5778,7 @@
  {
   "name": "Sasha Lenivec b2b Densel",
   "Date": "2026-10-29T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Process Bar",
   "Type": "nightlife",
@@ -5794,7 +5794,7 @@
  {
   "name": "Halloween Weekend: Nebell",
   "Date": "2026-10-29T20:00:00.000Z",
-  "Time": "22:00",
+  "Time": "10 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "social",
@@ -5810,7 +5810,7 @@
  {
   "name": "Shat Lav Sound System",
   "Date": "2026-10-28T20:00:00.000Z",
-  "Time": "21:00",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Forty44",
   "Type": "nightlife",
@@ -5826,7 +5826,7 @@
  {
   "name": "Star Wars and The Planets | Armenian State Symphony Orchestra",
   "Date": "2026-10-27T20:00:00.000Z",
-  "Time": "19:30",
+  "Time": "7:30 PM",
   "City": "Yerevan",
   "Place": "Aram Khachaturian Concert Hall",
   "Type": "concert",
@@ -5842,7 +5842,7 @@
  {
   "name": "The Snake and the Bird: Charlotte Sarian",
   "Date": "2026-10-27T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": ":DDD Kunst House & Sleepover Artist Residency Yerevan",
   "Type": "concert",
@@ -5858,7 +5858,7 @@
  {
   "name": "Victory Park Run",
   "Date": "2026-10-26T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Victory Park",
   "Type": "activities",
@@ -6034,7 +6034,7 @@
  {
   "name": "Indoor Bouldering Sessions",
   "Date": "October 20, 2026",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Ver Var Climbing",
   "Type": "sports",
@@ -6066,7 +6066,7 @@
  {
   "name": "SanBurn",
   "Date": "2026-10-22T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Backyard",
   "Type": "concert",
@@ -6082,7 +6082,7 @@
  {
   "name": "Karina Saakyan",
   "Date": "2026-10-22T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "Process Bar",
   "Type": "nightlife",
@@ -6114,7 +6114,7 @@
  {
   "name": "ROUK / 4596: House and More",
   "Date": "2026-10-22T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "13:20 Bar",
   "Type": "nightlife",
@@ -6178,7 +6178,7 @@
  {
   "name": "DJ Meets Orchestra",
   "Date": "2026-10-22T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Aram Khachaturian Concert Hall",
   "Type": "concert",
@@ -6242,7 +6242,7 @@
  {
   "name": "SXCM w/ Uväll",
   "Date": "October 23, 2026",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "The House of Writers",
   "Type": "nightlife",
@@ -7186,7 +7186,7 @@
  {
   "name": "Larry Hammett & Gyumri State Symphony Orchestra",
   "Date": "2026-09-21T20:00:00.000Z",
-  "Time": "18:00",
+  "Time": "6 PM",
   "City": "Gyumri",
   "Place": "Gyumri Technology Center",
   "Type": "concert",
@@ -7218,7 +7218,7 @@
  {
   "name": "The HOW Reopening",
   "Date": "2026-09-24T20:00:00.000Z",
-  "Time": "23:00",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "House of Writers",
   "Type": "nightlife",
@@ -7234,7 +7234,7 @@
  {
   "name": "Garou: The Best Of",
   "Date": "2026-09-21T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Karen Demirchyan Sports and Concerts Complex",
   "Type": "concert",
@@ -7250,7 +7250,7 @@
  {
   "name": "Ruben Hakhverdyan",
   "Date": "2026-09-21T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Hin Ani Music Hall",
   "Type": "concert",
@@ -7282,7 +7282,7 @@
  {
   "name": "Lezvani Takeover: Teádor Monk & Tiny Vinyl Store",
   "Date": "2026-09-20T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Yerevan",
   "Place": "Esthetic Joys Embassy",
   "Type": "nightlife",
@@ -7314,7 +7314,7 @@
  {
   "name": "World Cleanup Day Across Yerevan",
   "Date": "2026-09-19T20:00:00.000Z",
-  "Time": "11:30",
+  "Time": "11:30 AM",
   "City": "Yerevan",
   "Place": "",
   "Type": "social",
@@ -7330,7 +7330,7 @@
  {
   "name": "Henna Onna",
   "Date": "2026-09-19T20:00:00.000Z",
-  "Time": "20:00",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Backyard",
   "Type": "concert",
@@ -7346,7 +7346,7 @@
  {
   "name": "Wine & Chess",
   "Date": "2026-09-19T20:00:00.000Z",
-  "Time": "18:00",
+  "Time": "6 PM",
   "City": "Yerevan",
   "Place": "DV Wine Library",
   "Type": "social",
@@ -7362,7 +7362,7 @@
  {
   "name": "Nemra",
   "Date": "September 20, 2026",
-  "Time": "18:30",
+  "Time": "6:30 PM",
   "City": "Yerevan",
   "Place": "Freedom Square",
   "Type": "concert",
@@ -7378,7 +7378,7 @@
  {
   "name": "Dilichella Voske Ashun Fest",
   "Date": "2026-09-19T20:00:00.000Z",
-  "Time": "19:00",
+  "Time": "7 PM",
   "City": "Other",
   "Place": "Dilijan Resort",
   "Type": "concert",
@@ -7442,7 +7442,7 @@
  {
   "name": "Siamese Elephants",
   "Date": "2026-08-21T20:00:00.000Z",
-  "Time": "1899-12-30T17:02:00.000Z",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Tonelab Studio, Koryun 19a/35",
   "Type": "concert",
@@ -7474,7 +7474,7 @@
  {
   "name": "Yerevan Gala – Khachaturian Rooftop Opening Concert",
   "Date": "2026-07-26T20:00:00.000Z",
-  "Time": "1899-12-30T18:02:00.000Z",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Khachaturian Rooftop",
   "Type": "concert",
@@ -7490,7 +7490,7 @@
  {
   "name": "BAR & BAK Night: Katishko, IceChain, Shhau, Kancheli, Redping",
   "Date": "2026-07-16T20:00:00.000Z",
-  "Time": "1899-12-30T20:02:00.000Z",
+  "Time": "11 PM",
   "City": "Yerevan",
   "Place": "BAR & BAK",
   "Type": "nightlife",
@@ -7506,7 +7506,7 @@
  {
   "name": "Rise & Shine Vol. 6 at Tonelab",
   "Date": "2026-07-23T20:00:00.000Z",
-  "Time": "1899-12-30T17:02:00.000Z",
+  "Time": "8 PM",
   "City": "Yerevan",
   "Place": "Tonelab, Koryun 19a",
   "Type": "concert",
@@ -7554,7 +7554,7 @@
  {
   "name": "AYO Meet Up Yerevan",
   "Date": "2026-07-10T20:00:00.000Z",
-  "Time": "1899-12-30T15:02:00.000Z",
+  "Time": "6 PM",
   "City": "Yerevan",
   "Place": "Egopile Space (Moskovyan St, 31/114)",
   "Type": "social",
@@ -7570,7 +7570,7 @@
  {
   "name": "HOGH ARTHUN",
   "Date": "2026-07-25T20:00:00.000Z",
-  "Time": "1899-12-30T18:02:00.000Z",
+  "Time": "9 PM",
   "City": "Yerevan",
   "Place": "Botanical Garden",
   "Type": "concert",
@@ -7586,7 +7586,7 @@
  {
   "name": "AYO Meet Up Yerevan",
   "Date": "2026-07-10T20:00:00.000Z",
-  "Time": "1899-12-30T15:02:00.000Z",
+  "Time": "6 PM",
   "City": "Yerevan",
   "Place": "Egopile Space (Moskovyan St, 31/114)",
   "Type": "social",
@@ -7666,7 +7666,7 @@
  {
   "name": "Vardavar Concert",
   "Date": "July 12, 2026",
-  "Time": "12 PM-8 PM",
+  "Time": "12 PM – 8 PM",
   "City": "Yerevan",
   "Place": "Republic Square",
   "Type": "festival",
@@ -7794,7 +7794,7 @@
  {
   "name": "Ruben Shahverdyan: Nakhshapatum",
   "Date": "2026-07-06T20:00:00.000Z",
-  "Time": "1899-12-30T15:32:00.000Z",
+  "Time": "6:30 PM",
   "City": "Yerevan",
   "Place": "National Gallery of Armenia",
   "Type": "art",
