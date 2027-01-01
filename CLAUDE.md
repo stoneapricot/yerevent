@@ -228,3 +228,14 @@ A second reader that compares events with the posts they came from.
 - No credits or Claude unreachable: posts stay `new` and are read later.
 - Sources in the group `regional` are paused. `scanRegional` reads their last
   7 days, run by hand when Anna asks for it.
+
+## Times
+
+- The sheet's `Time` column is **plain text** ("8 PM", "8:30 PM – 11 PM"). Every
+  write goes through `normalizeEventTime`, into a cell formatted as text:
+  otherwise Google Sheets makes a clock cell of it, which arrives as
+  `1899-12-30T20:02:00Z` and means 11 PM (Yerevan was 2 h 58 min ahead of UTC then).
+- `readTime_` and its `clock*` helpers are the same code in `index.html`, the
+  admin and the backend. Change all three together, and never parse a time elsewhere.
+- `ykUnsupported_` wants the very hour in the post; "8 January" doesn't prove 8 PM.
+- `fixAllTimes()` cleans the whole column again; `fixAllTimes(true)` only lists.

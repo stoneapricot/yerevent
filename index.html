@@ -906,16 +906,50 @@ function parseSheetDate(raw){
   if(sm){let[_,d,m,y]=sm;if(y.length===2)y='20'+y;return`${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;}
   const cleaned=s.replace(/(\d)\s*[-–—]\s*(?:[A-Za-z]+\s+)?\d{1,2}(?!\d)/,'$1');/* a range starts on its first day */const d=new Date(cleaned);if(!isNaN(d))return toDateStr(d);return'';
 }
-function parseSheetTime(raw){
-  if(raw==null)return'';let s=String(raw).trim();if(!s)return'';
-  const fmt=(h24,min)=>{const ap=h24>=12?'PM':'AM';let h=h24%12;if(h===0)h=12;return min?`${h}:${String(min).padStart(2,'0')} ${ap}`:`${h} ${ap}`;};
-  const one=(p)=>{const m=String(p).trim().match(/(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(am|pm|a\.m\.|p\.m\.)?/i);if(!m)return'';let h=parseInt(m[1],10),min=m[2]?parseInt(m[2],10):0;const ap=m[3]?m[3].toLowerCase().replace(/\./g,''):'';if(ap==='am'){if(h===12)h=0;}else if(ap==='pm'){if(h!==12)h+=12;}if(h>23)h=h%24;return fmt(h,min);};
-  if(/^1899-12-30T/.test(s)){const d=new Date(s);return fmt(d.getUTCHours(),d.getUTCMinutes());}
-  const parts=s.split(/\s*(?:–|—|-|to|until)\s*/i);
-  const out=parts.map(one).filter(Boolean);
-  if(out.length>=2)return`${out[0]} – ${out[1]}`;
-  if(out.length===1)return out[0];
-  return s;
+/* Reading a time, the same on the site, in the admin and in the backend.
+   A time cell of the sheet arrives as a moment in 1899, when Yerevan was
+   2 h 58 min ahead of UTC: 1899-12-30T20:02:00Z is 11 PM. */
+function clockText_(min) {
+  min = ((min % 1440) + 1440) % 1440;
+  var h = Math.floor(min / 60), m = min % 60;
+  return (h % 12 || 12) + (m ? ':' + (m < 10 ? '0' : '') + m : '') + (h >= 12 ? ' PM' : ' AM');
+}
+function clockCell_(d) { return clockText_(Math.round(d.getTime() / 60000) + (d.getUTCFullYear() < 1900 ? 178 : 240)); }
+/* every time in a text: h, m, ap ("a", "p" or ""), and how sure it is a time (2: 8 PM or 20:00, 1: 20.00, 0: a bare number) */
+function clockAll_(text) {
+  var s = String(text).normalize('NFKC').replace(/[\ufe0f\u20e3]/g, '').replace(/[\u0589\u2236]/g, ':'), out = [], x;
+  var re = /(^|[^\d.:,\/])(\d{1,2})(?:([:.])(\d{2})(?::\d{2})?)?(?!\d|[:.,\/]\d)(?:\s*([ap])\.?\s?m\b)?/gi;
+  while ((x = re.exec(s))) {
+    var h = Number(x[2]), m = Number(x[4] || 0), ap = (x[5] || '').toLowerCase();
+    if (h > 24 || m > 59 || (ap && !h)) continue;
+    if (h > 12) ap = '';
+    out.push({ h: h % 24, m: m, ap: ap, sure: ap || x[3] === ':' ? 2 : x[3] ? 1 : 0, half: !ap && h >= 1 && h <= 12 && x[2].charAt(0) !== '0' });
+  }
+  return out;
+}
+function clockMin_(t, ap) { ap = ap || t.ap; return (ap ? t.h % 12 + (ap === 'p' ? 12 : 0) : t.h) * 60 + t.m; }
+/* "7–10 PM" is 7 PM to 10 PM, "11–2 PM" is 11 AM to 2 PM, "9 PM – 2" ends at 2 AM */
+function clockRange_(a, b) {
+  var s = clockMin_(a), e = clockMin_(b);
+  if (!a.ap && a.half && b.ap) { s = clockMin_(a, b.ap); if (s >= e) s = clockMin_(a, b.ap === 'p' ? 'a' : 'p'); }
+  else if (a.ap && !b.ap && b.half) {
+    var gap = function (ap) { return (clockMin_(b, ap) - s + 1440) % 1440 || 1440; };
+    e = clockMin_(b, gap('a') < gap('p') ? 'a' : 'p');
+  }
+  return [s, e];
+}
+function readTime_(raw) {
+  if (raw == null) return '';
+  if (Object.prototype.toString.call(raw) === '[object Date]') return isNaN(raw) ? '' : clockCell_(raw);
+  var s = String(raw).trim();
+  if (!s) return '';
+  if (/^18\d\d-\d\d-\d\dT/.test(s)) return clockCell_(new Date(s));
+  var t = s.split(/\s*(?:[–—-]|\bto\b|\buntil\b|\btill\b)\s*/i).map(function (p) {
+    return clockAll_(p).sort(function (a, b) { return b.sure - a.sure; })[0];
+  }).filter(Boolean);
+  if (!t.length) return /\bmidnight\b/i.test(s) ? '12 AM' : /\bnoon\b/i.test(s) ? '12 PM' : s;
+  if (t.length === 1) return clockText_(clockMin_(t[0]));
+  return clockRange_(t[0], t[1]).map(clockText_).join(' – ');
 }
 function formatPrice(raw){
   const s=String(raw==null?'':raw).trim();
@@ -932,7 +966,7 @@ function normaliseEvent(raw){
   let rawDate=rawDateVal;
   if(/^\d{4}-\d{2}-\d{2}T/.test(rawDateVal)&&dateStr){const[y,m,d]=dateStr.split('-');rawDate=`${MONTHS_LONG[parseInt(m)-1]} ${parseInt(d)}, ${y}`;}
   const lat=parseFloat(raw['Lat']!==undefined?raw['Lat']:raw['lat']),lng=parseFloat(raw['Lng']!==undefined?raw['Lng']:raw['lng']);
-  return{name:raw['name']||'',date:dateStr,rawDate,time:parseSheetTime(raw['Time']),city:raw['City']||'',
+  return{name:raw['name']||'',date:dateStr,rawDate,time:readTime_(raw['Time']),city:raw['City']||'',
     location:raw['Place']||'',type:(raw['Type']||'').toLowerCase(),price:formatPrice(raw['Price']),
     link:raw['Link']||'',description:raw['Description']||'',
     image:raw['image']||raw['Image']||'',
@@ -2628,9 +2662,12 @@ function switchView(v){
 
 function addToGCal(ev){
   if(!ev)return;const dateCompact=ev.date.replace(/-/g,'');let dates=`${dateCompact}/${dateCompact}`;
-  if(ev.time){const parts=ev.time.split(/[–—]/).map(s=>s.trim());const toISO=(dateStr,timeStr)=>{const d=new Date(`${dateStr} ${timeStr}`);if(isNaN(d))return null;return d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';};const start=toISO(ev.date,parts[0]);const end=parts[1]?toISO(ev.date,parts[1]):start;if(start)dates=`${start}/${end||start}`;}
+  /* Yerevan time, whatever the visitor's own clock says; a party that ends after midnight ends the next day */
+  const ts=(ev.time||'').split(/[–—]/).map(s=>clockAll_(s)[0]).filter(Boolean).map(t=>clockMin_(t));
+  if(ts.length){const at=(min,add)=>{const d=new Date(Date.UTC(+ev.date.slice(0,4),+ev.date.slice(5,7)-1,+ev.date.slice(8,10)+add,0,min));return d.toISOString().replace(/[-:]/g,'').slice(0,15);};
+    dates=`${at(ts[0],0)}/${ts.length>1?at(ts[1],ts[1]<=ts[0]?1:0):at(ts[0],0)}`;}
   const details=[ev.time?`🕐 ${ev.time}`:'',ev.description?ev.description:'',ev.link?`🔗 More info: ${ev.link}`:''].filter(Boolean).join('\n\n');
-  const params=new URLSearchParams({action:'TEMPLATE',text:ev.name,dates,details,location:ev.location?`${ev.location}${ev.city?', '+ev.city:''}, Armenia`:''});
+  const params=new URLSearchParams({action:'TEMPLATE',text:ev.name,dates,ctz:'Asia/Yerevan',details,location:ev.location?`${ev.location}${ev.city?', '+ev.city:''}, Armenia`:''});
   window.open(`https://calendar.google.com/calendar/render?${params}`,'_blank');
 }
 
